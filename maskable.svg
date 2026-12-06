@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" shape-rendering="geometricPrecision">
+  <rect width="1024" height="1024" fill="#0D0C0A"/>
+  <g transform="translate(512.000 512.000) scale(0.7169289) translate(-512.000 -504.000)">
+  <g transform="translate(84.893 565.136) scale(0.2589201 -0.2589201)">
+    <path d="M269 0V1336H12V1600H826V1336H569V0Z" fill="#D7FF2E"/>
+  </g>
+  <g transform="translate(290.993 565.136) scale(0.2589201 -0.2589201)">
+    <path d="M80 0V1600H772V1336H380V946H752V682H380V264H772V0Z" fill="#D7FF2E"/>
+  </g>
+  <g transform="translate(483.112 565.136) scale(0.2589201 -0.2589201)">
+    <path d="M80 0V1600H772V1336H380V946H752V682H380V264H772V0Z" fill="#D7FF2E"/>
+  </g>
+  <g transform="translate(675.231 565.136) scale(0.2589201 -0.2589201)">
+    <path d="M80 0V1600H466Q690 1600 789.5 1509.5Q889 1419 896 1210Q899 1126 899 1054Q899 982 896 898Q889 690 789.5 599Q690 508 466 508H380V0ZM380 772H466Q529 772 561 801Q593 830 596 882Q599 931 600 992.5Q601 1054 600 1115.5Q599 1177 596 1226Q593 1279 561 1307.5Q529 1336 466 1336H380Z" fill="#D7FF2E"/>
+  </g>
+  <rect x="88.000" y="617.136" width="848.000" height="90.000" fill="#D7FF2E"/>
+  <rect x="846.000" y="617.136" width="90.000" height="240.000" fill="#D7FF2E"/>
+  </g>
+</svg>

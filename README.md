@@ -1,3 +1,5 @@
+<img src="icons/icon-512.png" alt="TEEP icon" width="96">
+
 # TEEP
 
 **A training planner for runners who also lift and fight.** Set a 5K or 10K goal, your free days, strength sessions and other sports, and TEEP builds your weekly schedule by clear training rules, tracks what you actually did, and coaches you on what's next.
