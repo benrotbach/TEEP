@@ -1,4 +1,4 @@
-<img src="icons/icon-512.png" alt="TEEP icon" width="96">
+<img src="icon-512.png" alt="TEEP icon" width="96">
 
 # TEEP
 
