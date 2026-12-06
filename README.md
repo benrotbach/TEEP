@@ -4,7 +4,7 @@
 
 Named after the *teep*, the Muay Thai front kick that controls distance and rhythm in a fight. TEEP does the same for your training week.
 
-**Live demo:** https://YOUR-USERNAME.github.io/teep *(replace after publishing)*
+**Live demo:** https://benrotbach.github.io/TEEP/
 
 ![TEEP on desktop](screenshots/desktop.png)
 
