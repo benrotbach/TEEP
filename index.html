@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0D0C0A">
+<title>TEEP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist+Mono:wght@400;500;600&family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Hybrid Editorial: dark top zone with the bib, lime cut, paper bottom zone.
+   One accent (volt) + neutrals; workout types told apart by letter, outline and hatch, never by colour. */
+:root{
+  --bg:#0D0C0A;--bg-2:#151411;--line-d:#2B2924;--line-d-strong:#5A564C;--ink-d:#EFEBE0;--muted-d:#8F8A7D;
+  --paper:#F1EFE8;--ink:#0D0C0A;--muted:#6A665C;--line:#D4CFC4;--line-strong:#0D0C0A;
+  --accent:#D7FF2E;--on-accent:#0D0C0A;--bad:#FF6B57;
+  --f-display:"Big Shoulders Display","Heebo",sans-serif;--f-he:"Heebo",system-ui,sans-serif;--f-mono:"Geist Mono","IBM Plex Mono",ui-monospace,monospace;
+  --pad:72px;--ease-out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html,body{background:var(--paper);color:var(--ink);font-family:var(--f-he);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;width:100%;overflow-x:clip}
+ul,ol{list-style:none}
+button,select,input,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer;background:none;border:0;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),background-color 140ms ease,color 140ms ease}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font-size:16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.zone-light :focus-visible{outline-color:var(--ink)}
+.n{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.mono{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;font-feature-settings:"zero" 1;font-variant-numeric:tabular-nums}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== DARK ZONE ===== */
+.zone-dark{background:var(--bg);color:var(--ink-d);color-scheme:dark;padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;border-bottom:1px solid var(--line-d)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+.brand i{width:14px;height:14px;background:var(--accent);display:block}
+.demo-tag{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);padding:1px 8px;line-height:1.6}
+.out-note{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:10px;padding-inline-start:22px}
+.status{display:flex;flex-wrap:wrap;gap:4px 28px;font-family:var(--f-mono);font-size:12px;color:var(--muted-d);letter-spacing:.02em}
+.status>span{display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;background:var(--line-d-strong);border-radius:50%;display:inline-block;flex:none}
+.dot.ok{background:var(--accent)}.dot.bad{background:var(--bad)}
+.status button{border:1px solid var(--line-d-strong);padding:2px 10px;font-size:12px;color:var(--ink-d)}
+.loading{padding:56px 0;color:var(--muted-d);font-family:var(--f-mono);font-size:13px}
+
+.hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px;padding:56px 0 32px}
+.hero h1{font-weight:900;font-size:104px;line-height:.92;letter-spacing:-.045em}
+.range{text-align:left;direction:ltr}
+.range .lbl{font-family:var(--f-he);direction:rtl;font-size:12px;letter-spacing:.14em;color:var(--muted-d);margin-bottom:10px;display:block;text-align:left}
+.range .val{direction:rtl;font-family:var(--f-display);font-weight:800;font-size:72px;line-height:.9;letter-spacing:.005em;color:var(--ink-d);white-space:nowrap}
+.range .val em{font-style:normal;color:var(--muted-d);font-weight:700}
+.range .yr{font-family:var(--f-mono);font-size:13px;color:var(--muted-d);margin-top:8px;display:block}
+.navrow{display:flex;gap:16px;align-items:center;margin-bottom:56px}
+.navrow .sp{flex:1}
+.nav{display:flex;border:1px solid var(--line-d-strong);width:max-content}
+.nav button{padding:0 22px;height:44px;display:flex;align-items:center;font-size:14px;font-weight:500;color:var(--ink-d);border-inline-start:1px solid var(--line-d-strong);white-space:nowrap}
+.nav button:first-child{border-inline-start:0}
+.nav button.on{background:var(--ink-d);color:var(--bg);font-weight:700}
+@media(hover:hover) and (pointer:fine){.nav button:not(.on):hover{background:var(--bg-2)}}
+
+.sec-h{display:flex;align-items:baseline;gap:16px;padding-top:14px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em}
+.zone-dark .sec-h{border-top:1px solid var(--ink-d);color:var(--muted-d)}
+.sec-h b{font-family:var(--f-he);font-weight:700;letter-spacing:.02em;font-size:13px}
+.zone-dark .sec-h b{color:var(--ink-d)}
+.tday{display:grid;grid-template-columns:268px 1fr 300px;gap:56px;align-items:stretch;padding:28px 0 48px}
+.bib{position:relative;background:var(--accent);color:var(--on-accent);min-height:344px;display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px 20px}
+.bib i{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--bg)}
+.bib .h1{top:10px;right:10px}.bib .h2{top:10px;left:10px}.bib .h3{bottom:10px;right:10px}.bib .h4{bottom:10px;left:10px}
+.bib .b-top{font-family:var(--f-he);font-size:17px;font-weight:800;letter-spacing:-.01em;display:flex;justify-content:center;min-height:1.4em}
+.bib .b-letter{font-family:var(--f-display);font-weight:900;font-size:260px;line-height:.78;text-align:center;direction:ltr;margin-top:6px}
+.bib .b-letter.b{color:transparent;-webkit-text-stroke:5px var(--on-accent)}
+.bib .b-letter.mt{font-size:200px;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:4px var(--on-accent);background-image:repeating-linear-gradient(-45deg,var(--on-accent) 0 4px,transparent 4px 12px);-webkit-background-clip:text;background-clip:text;paint-order:stroke fill}
+.bib .b-letter.rest{font-weight:700;opacity:.55;font-size:150px;overflow:hidden}
+.bib .b-bot{font-family:var(--f-mono);font-weight:600;font-size:15px;display:flex;justify-content:space-between;border-top:2px solid var(--on-accent);padding-top:10px;direction:ltr}
+.bib .b-bot span:last-child{font-family:var(--f-he);direction:rtl}
+.t-main{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.eyebrow{font-family:var(--f-he);font-size:14px;font-weight:500;color:var(--muted-d);display:flex;gap:14px;align-items:center}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--accent)}
+.eyebrow .n{color:var(--ink-d)}
+.t-main h2{font-weight:900;font-size:clamp(60px,7.4vw,116px);line-height:.9;letter-spacing:-.045em;margin:20px 0 0;text-wrap:balance}
+.t-det{display:grid;gap:14px}
+.t-det .sub{font-size:17px;color:var(--muted-d);position:relative;padding-inline-start:20px}
+.t-det .sub:before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:8px;height:8px;background:var(--accent)}
+.t-det ul{display:grid;gap:6px;font-size:17px;color:var(--ink-d)}
+.t-det li{position:relative;padding-inline-start:20px}
+.t-det li:before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:8px;height:8px;background:var(--accent)}
+.t-det .note{font-size:15px;color:var(--ink-d);border-inline-start:2px solid var(--accent);padding-inline-start:12px}
+.panel{border-top:1px solid var(--line-d);padding-top:12px;font-size:15px;color:var(--ink-d);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.panel b{font-weight:700}
+.panel .lab{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--muted-d)}
+.panel input{width:5.2em;height:40px;background:transparent;border:0;border-bottom:1px solid var(--line-d-strong);color:var(--ink-d);font-family:var(--f-mono);font-size:18px;text-align:center}
+.panel input:focus{border-color:var(--accent);outline:none}
+.panel .seg{display:flex;border:1px solid var(--line-d-strong)}
+.panel .seg button{height:36px;padding:0 12px;font-size:14px;color:var(--ink-d);border-inline-start:1px solid var(--line-d-strong)}
+.panel .seg button:first-child{border-inline-start:0}
+.panel .seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);font-weight:700}
+.panel .btn{height:36px;padding:0 14px;border:1px solid var(--line-d-strong);font-size:14px;color:var(--ink-d)}
+.panel .hr{font-family:var(--f-mono);font-size:13px;color:var(--muted-d);width:100%}
+.amOk{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+.actions{display:flex;flex-direction:column;justify-content:flex-end;gap:28px}
+.done{display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 24px;border:2px solid var(--accent);background:transparent;color:var(--accent);font-weight:800;font-size:22px;cursor:pointer;letter-spacing:-.01em;user-select:none;-webkit-user-select:none;transition:background-color 140ms ease,color 140ms ease,transform 140ms var(--ease-out)}
+.done:active{transform:scale(.98)}
+.done input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2px solid currentColor;margin:0;display:grid;place-items:center;cursor:pointer;flex:none}
+.done input:checked::after{content:"";width:12px;height:12px;background:currentColor}
+.done:has(input:checked){background:var(--accent);color:var(--on-accent)}
+@media(hover:hover) and (pointer:fine){.done:hover{background:var(--accent);color:var(--on-accent)}}
+.swap label{display:block;font-size:12px;letter-spacing:.1em;color:var(--muted-d);margin-bottom:8px}
+.swap select{width:100%;height:48px;background:transparent;border:0;border-bottom:1px solid var(--line-d-strong);font-size:16px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23EFEBE0' stroke-width='1.6'/%3E%3C/svg%3E");background-position:left 2px center;background-repeat:no-repeat;cursor:pointer;color:var(--ink-d)}
+.swap select option{background:var(--bg-2);color:var(--ink-d)}
+
+/* ===== LIME CUT ===== */
+.week-band{background:var(--accent);color:var(--on-accent)}
+.week-band .sec-h{border:0;padding:18px 0;color:var(--on-accent)}
+.week-band .sec-h b{font-weight:800;font-size:15px}
+.week-band .sec-h span{color:rgba(13,12,10,.5);font-weight:500}
+
+/* ===== LIGHT ZONE ===== */
+.zone-light{background:var(--paper);color:var(--ink);color-scheme:light}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:2px solid var(--ink)}
+.day{display:grid;grid-template-rows:auto auto 1fr;min-height:290px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform 140ms var(--ease-out);padding:18px 18px 20px;border-inline-start:1px solid var(--line);position:relative;background:var(--paper);text-align:start;color:var(--ink)}
+.day:first-child{border-inline-start:0}
+.day.sel:not(.today){box-shadow:inset 0 0 0 2px var(--ink)}
+.day:active{transform:scale(.985)}
+@media(hover:hover) and (pointer:fine){.day:not(.today):not(.sel):hover{background:#E9E6DD}}
+.d-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.d-name{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.d-date{font-size:13px;color:var(--muted)}
+.code{font-family:var(--f-display);font-weight:900;font-size:104px;line-height:.9;direction:ltr;height:94px;display:flex;align-items:flex-end;justify-content:flex-end;margin:40px 0 28px;letter-spacing:.01em;position:relative}
+.d-bot{align-self:end}
+.code.a{color:var(--ink)}
+.code.b{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.code.mt{font-size:96px;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:2.5px var(--ink);background-image:repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 6px);-webkit-background-clip:text;background-clip:text;paint-order:stroke fill;}
+.code.r{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:6px;text-underline-offset:12px;text-decoration-skip-ink:none}
+.code.rest{color:#B0AA9C;font-weight:700}
+.d-title{font-weight:700;font-size:16px;line-height:1.25;letter-spacing:-.005em}
+.d-place{font-size:13px;color:var(--muted);margin-top:4px}
+.d-ok{font-family:var(--f-mono);font-size:12px;font-weight:600;margin-top:8px}
+.d-mv{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:4px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;border:1px solid var(--ink);padding:1px 7px;color:var(--ink)}
+.tag.q{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.day.today{background:var(--accent);color:var(--on-accent);border-inline-start-color:var(--accent)}
+.day.today + .day{border-inline-start-color:var(--accent)}
+.day.today .d-date,.day.today .d-place{color:rgba(13,12,10,.65)}
+.day.today .code.b{-webkit-text-stroke:2.5px var(--on-accent)}
+.day.today .tag{border-color:var(--on-accent);background:var(--on-accent);color:var(--accent)}
+.day.today .code.r{text-decoration-color:var(--on-accent)}
+
+.legend{display:flex;flex-wrap:wrap;gap:12px 32px;margin:20px 0 8px}
+.legend li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink)}
+.chip{font-family:var(--f-mono);font-size:12px;font-weight:600;min-width:34px;height:26px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);color:var(--ink);direction:ltr;background:var(--paper)}
+.chip.a{background:var(--ink);color:var(--paper)}
+.chip.mt{background:repeating-linear-gradient(-45deg,var(--paper) 0 3px,var(--ink) 3px 4.5px);color:var(--ink);font-weight:700;text-shadow:-1px 0 0 var(--paper),1px 0 0 var(--paper),0 -1px 0 var(--paper),0 1px 0 var(--paper)}
+.chip.r{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip.rest{border-style:dashed;border-color:#B0AA9C;color:var(--muted)}
+
+.warns{display:grid;gap:8px;margin-top:20px}
+.warn{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border:1px solid var(--ink);padding:12px 16px;font-size:15px;background:var(--paper)}
+.warn>span:first-child{position:relative;padding-inline-start:22px}
+.warn>span:first-child:before{content:"";position:absolute;inset-inline-start:0;top:.5em;width:10px;height:10px;background:var(--accent);outline:1px solid var(--ink)}
+.warn button{height:36px;padding:0 14px;border:1.5px solid var(--ink);font-size:14px;font-weight:700}
+.warn input{width:6em;height:36px;border:0;border-bottom:2px solid var(--ink);background:transparent;font-family:var(--f-mono);text-align:center}
+
+.ask-sec{border-bottom:1px solid var(--line);padding:56px 0 40px}
+.ask-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:18px}
+.ask-head p{font-size:15px;color:var(--muted)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.presets button{height:40px;padding:0 16px;border:1.5px solid var(--ink);font-size:14px;font-weight:600}
+@media(hover:hover) and (pointer:fine){.presets button:hover{background:var(--ink);color:var(--paper)}}
+.ask{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+.ask .q-mark{font-family:var(--f-display);font-weight:900;font-size:48px;line-height:1;color:var(--on-accent);background:var(--accent);width:68px;height:68px;display:flex;align-items:center;justify-content:center;direction:ltr}
+.ask input{background:transparent;border:0;border-bottom:2px solid var(--ink);height:68px;font-size:26px;font-weight:500;outline:none;letter-spacing:-.01em;color:var(--ink)}
+.ask input::placeholder{color:var(--muted)}
+.ask input:focus{border-color:var(--accent)}
+.ask button{height:68px;padding:0 44px;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:22px;letter-spacing:-.01em}
+.out{white-space:pre-wrap;margin-top:28px;font-size:17px;line-height:1.7;max-width:70ch;border-inline-start:2px solid var(--ink);padding-inline-start:20px}
+.out:empty{display:none}
+.out.busy{color:var(--muted);font-family:var(--f-mono);font-size:13px}
+
+.cols{display:grid;grid-template-columns:7fr 5fr;gap:96px;padding:72px 0 56px}
+.h2x{font-weight:900;font-size:56px;line-height:1;letter-spacing:-.04em;margin-bottom:28px;padding-bottom:20px;border-bottom:2px solid var(--ink);display:flex;align-items:baseline;justify-content:space-between;color:var(--ink)}
+.h2x span{font-family:var(--f-mono);font-size:12px;font-weight:400;letter-spacing:.06em;color:var(--muted)}
+.ask-head .h2x{border:0;padding:0;margin:0;gap:16px}
+.run{display:grid;grid-template-columns:104px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.r-date{display:flex;flex-direction:column;gap:2px}
+.r-date .mono{font-size:30px;font-weight:500;line-height:1;letter-spacing:-.04em;text-align:right;color:var(--ink);align-self:flex-start}
+.r-date small{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.r-body h3{font-weight:700;font-size:22px;line-height:1.2;letter-spacing:-.015em;color:var(--ink)}
+.r-body p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.run.q .r-date .mono{box-shadow:inset 0 -.22em 0 var(--accent)}
+.run.q .r-body h3:before{content:"";display:inline-block;width:10px;height:10px;background:var(--accent);margin-inline-end:10px;vertical-align:middle}
+.rules li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.45}
+.r-no{font-size:13px;color:var(--ink);padding-top:5px;text-align:right;font-weight:600}
+.r-no:after{content:"";display:block;width:14px;height:4px;background:var(--accent);margin:5px 0 0 auto}
+.foot{font-size:14px;color:var(--muted);margin-top:28px;max-width:52ch;line-height:1.65}
+.end{border-top:2px solid var(--ink);min-height:72px;display:flex;align-items:center;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.08em;padding-bottom:env(safe-area-inset-bottom,0px)}
+
+/* ===== SETUP (paper) ===== */
+.setup{max-width:860px;padding:56px 0 80px}
+.setup h2{font-weight:900;font-size:clamp(56px,8vw,104px);line-height:.9;letter-spacing:-.045em;margin-bottom:14px}
+.setup .sub{color:var(--muted);font-size:17px;margin-bottom:28px;max-width:56ch}
+.setup fieldset{border:0;border-top:2px solid var(--ink);padding:20px 0 32px;display:grid;gap:16px}
+.setup legend{font-weight:900;font-size:34px;line-height:1;letter-spacing:-.03em;float:inline-start;width:100%;margin-bottom:8px}
+.setup label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.setup input:not([type=checkbox]),.setup select{height:48px;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:0 2px;width:100%;font-weight:500;font-size:18px}
+.setup select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230D0C0A' stroke-width='1.6'/%3E%3C/svg%3E");background-position:left 2px center;background-repeat:no-repeat}
+.setup input:focus,.setup select:focus{outline:none;box-shadow:inset 0 -3px 0 var(--accent)}
+.setup .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.setup .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.setup .hint{font-size:14px;color:var(--muted);margin-top:-6px}
+.setup .lab{font-weight:600;font-size:15px}
+.check{display:flex!important;align-items:center;gap:12px}
+.check input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:2px solid var(--ink);margin:0;display:grid;place-items:center;flex:none;cursor:pointer}
+.check input:checked{background:var(--accent)}
+.check input:checked::after{content:"";width:10px;height:10px;background:var(--ink)}
+.chips,.seg2{display:flex;flex-wrap:wrap;gap:6px}
+.chips button,.seg2 button{height:42px;padding:0 14px;border:1.5px solid var(--ink);font-size:15px;font-weight:600}
+.chips button[aria-pressed=true],.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.sport{border:1px solid var(--line-strong);padding:16px;display:grid;gap:12px}
+.sport .rm{justify-self:start;height:36px;padding:0 12px;border:1px solid var(--ink);font-size:14px}
+.add{justify-self:start;height:44px;padding:0 18px;border:1.5px dashed var(--ink);font-weight:700}
+.setup details{border-top:2px solid var(--ink);padding:18px 0}
+.setup summary{font-weight:800;font-size:18px;cursor:pointer}
+.setup details[open]>div{display:grid;gap:16px;margin-top:16px}
+.pv{border-top:2px solid var(--ink);padding-top:14px;margin-top:8px}
+.pv .sec-h{padding:0 0 12px}
+.pv .week{border-top:1px solid var(--line)}
+.pv .day{min-height:170px;cursor:default;padding:12px}
+.pv .code{font-size:64px;height:58px;margin:18px 0 16px}
+.pv .code.mt{font-size:58px}
+.msg{margin-top:12px;display:grid;gap:6px}
+.msg p{border:1px solid var(--ink);padding:8px 12px;font-size:15px}
+.actions2{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pri{height:64px;padding:0 36px;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:22px;letter-spacing:-.01em}
+.sec2{height:64px;padding:0 28px;border:2px solid var(--ink);font-weight:700;font-size:18px}
+.err{color:#B42318;font-weight:700;margin-top:12px}
+
+@media (max-width:760px){
+  :root{--pad:20px}
+  .bar{min-height:56px;padding:10px 0;align-items:flex-start}
+  .status{flex-direction:column;gap:2px;font-size:10.5px;align-items:flex-start}
+  .hero{grid-template-columns:1fr;padding:32px 0 24px;gap:20px}
+  .hero h1{font-size:68px}
+  .range{text-align:right;direction:rtl}
+  .range .lbl{text-align:right}
+  .range .val{font-size:52px;direction:rtl;text-align:right}
+  .navrow{flex-direction:column;align-items:stretch;gap:8px;margin-bottom:32px}
+  .navrow .sp{display:none}
+  .nav{width:100%}
+  .nav button{padding:0;flex:1;justify-content:center;font-size:12.5px;height:42px}
+  .tday{grid-template-columns:1fr;gap:28px;padding-bottom:32px}
+  .bib{min-height:0;flex-direction:row;align-items:center;gap:16px;padding:16px 18px;justify-content:space-between}
+  .bib .b-letter{font-size:120px;margin:0;line-height:.8}
+  .bib .b-letter.mt{font-size:96px}
+  .bib .b-letter.rest{font-size:72px}
+  .bib .b-letter.b{-webkit-text-stroke:3px var(--on-accent)}
+  .bib .b-top,.bib .b-bot{flex-direction:column;border:0;padding:0;font-size:12px;gap:0;flex:1}
+  .bib .b-bot{align-items:flex-end}
+  .t-main h2{font-size:60px}
+  .week{grid-template-columns:1fr}
+  .day{min-height:0;gap:16px;border-inline-start:0;border-bottom:1px solid var(--line);padding:14px 4px;display:grid;grid-template-columns:72px 56px 1fr;grid-template-rows:auto;align-items:center}
+  .d-bot{align-self:center}
+  .day:last-child{border-bottom:0}
+  .day.today{padding:14px 12px;border-inline-start:0}
+  .day.today + .day{border-inline-start:0}
+  .d-top{flex-direction:column;gap:0}
+  .code{font-size:48px;height:auto;margin:0;justify-content:center;align-items:center}
+  .code.mt{font-size:40px;margin:0;-webkit-text-stroke:1.8px var(--ink)}
+  .code.b{-webkit-text-stroke:1.8px var(--ink)}
+  .code.r{text-decoration-thickness:4px;text-underline-offset:6px}
+  .pv .day{min-height:0;padding:10px 4px}
+  .pv .code{font-size:40px;height:auto;margin:0}
+  .pv .code.mt{font-size:34px}
+  .ask{grid-template-columns:1fr;gap:12px}
+  .ask .q-mark{display:none}
+  .ask input{font-size:18px;height:56px}
+  .ask button{padding:0;font-size:20px;height:56px;width:100%}
+  .cols{grid-template-columns:1fr;gap:56px;padding-top:48px}
+  .h2x{font-size:40px}
+  .run{grid-template-columns:76px 1fr}.r-date .mono{font-size:24px}
+  .setup .two{grid-template-columns:minmax(0,1fr)}
+  .setup .four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pri,.sec2{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="zone-dark">
+  <div class="wrap">
+    <header class="bar">
+      <div class="brand"><i></i>TEEP<span class="demo-tag" id="demoTag" hidden>מצב הדגמה</span></div>
+      <div class="status"><span id="stStrava"><span class="dot"></span>סטרווה: מתחבר…</span><span id="stSync"><span class="dot"></span>שמירה: במכשיר הזה</span></div>
+    </header>
+    <p class="loading" id="loading">טוען את התוכנית…</p>
+    <div id="appTop" hidden>
+      <section class="hero">
+        <div><h1>TEEP</h1></div>
+        <div class="range"><span class="lbl">שבוע</span><div class="val" id="rangeVal"></div><span class="yr" id="rangeYr"></span></div>
+      </section>
+      <div class="navrow">
+        <nav class="nav" aria-label="ניווט שבוע"><button type="button" id="prev">&rarr; שבוע קודם</button><button type="button" id="now">היום</button><button type="button" id="next">שבוע הבא &larr;</button></nav>
+        <span class="sp"></span>
+        <nav class="nav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="openSet">הגדרות</button></nav>
+      </div>
+      <section>
+        <div class="sec-h"><b id="dayLbl">היום</b><span>01</span></div>
+        <div class="tday" id="hero" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <div class="week-band"><div class="wrap"><div class="sec-h"><b>השבוע</b><span>02</span></div></div></div>
+  <div class="zone-light">
+    <div class="wrap">
+      <div class="week" id="week" aria-label="השבוע"></div>
+      <ul class="legend" id="legend"></ul>
+      <section class="warns" id="warns" aria-live="polite"></section>
+
+      <section class="ask-sec" id="coachBand">
+        <div class="ask-head"><h2 class="h2x">המאמן<span>03</span></h2><p>שואל את Claude עם התוכנית שלך והנתונים מסטרווה.</p></div>
+        <div class="presets">
+          <button type="button" data-q="נתח את האימון האחרון שלי מסטרווה מול מה שתוכנן: מה היה טוב, מה לשפר, ומה האימון הבא.">נתח את האימון האחרון</button>
+          <button type="button" data-q="פספסתי אימון השבוע. איך כדאי לסדר מחדש את שאר השבוע לפי הכללים?">פספסתי אימון, מה עכשיו?</button>
+          <button type="button" data-q="מה המטרה של האימון של היום ועל מה לשים לב בזמן הביצוע?">על מה לשים לב היום?</button>
+        </div>
+        <form class="ask" id="askForm">
+          <div class="q-mark" aria-hidden="true">?</div>
+          <label for="askIn" class="sr">שאלה למאמן</label>
+          <input id="askIn" type="text" enterkeyhint="send" autocomplete="off" placeholder="למשל: הרגליים כבדות מאתמול, לרוץ היום?">
+          <button type="submit" id="askBtn">שאל</button>
+        </form>
+        <div class="out" id="out" aria-live="polite"></div>
+        <p class="out-note" id="outNote" hidden>תשובה לדוגמה במצב הדגמה</p>
+      </section>
+
+      <section class="cols">
+        <div>
+          <h2 class="h2x">הריצות הקרובות<span>04</span></h2>
+          <ul id="runs"></ul>
+        </div>
+        <div>
+          <h2 class="h2x">הכללים<span>05</span></h2>
+          <ol class="rules" id="rules"></ol>
+          <p class="foot" id="foot"></p>
+        </div>
+      </section>
+      <footer class="end"><span>TEEP</span><span id="endRange"></span></footer>
+    </div>
+  </div>
+</div>
+
+<div class="zone-light" id="setupZone" hidden>
+  <div class="wrap">
+  <section class="setup" id="setup">
+    <h2 id="setTitle">בונים לך תוכנית</h2>
+    <p class="sub">ממלאים פעם אחת, וכל שבוע נבנה מזה. אפשר לשנות בכל רגע מכפתור "הגדרות".</p>
+    <form id="sf" novalidate>
+      <fieldset>
+        <legend>המטרה</legend>
+        <label>שם (לא חובה)<input id="fName" autocomplete="given-name"></label>
+        <div><p class="lab">מרחק</p><div class="seg2" id="fDist"><button type="button" data-v="5">5 ק״מ</button><button type="button" data-v="10">10 ק״מ</button></div></div>
+        <div class="two">
+          <label>זמן יעד<input id="fGoal" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="24:00"></label>
+          <label>הזמן הנוכחי שלך<input id="fCur" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="25:30"></label>
+        </div>
+        <p class="hint">הזמן הנוכחי הוא השיא או המבחן האחרון באותו מרחק. כותבים דקות:שניות, או שעות:דקות:שניות.</p>
+      </fieldset>
+      <fieldset>
+        <legend>ימים וריצות</legend>
+        <p class="lab">ימים פנויים לאימון</p>
+        <div class="chips" id="fDays"></div>
+        <div class="two">
+          <label>ריצות בשבוע<select id="fRuns"><option value="1">1 (שבוע קלה, שבוע איכות)</option><option value="2">2</option><option value="3">3</option></select></label>
+          <label>ריצה קלה ראשונה (ק״מ)<input id="fEasy" type="number" step="0.5" min="2" max="15" inputmode="decimal"></label>
+        </div>
+        <p class="hint">הריצה הקלה מתארכת ב־0.5 ק״מ בכל פעם, עד <span id="capTxt">8</span> ק״מ.</p>
+      </fieldset>
+      <fieldset>
+        <legend>אימוני כוח</legend>
+        <div class="two">
+          <label>כמה בשבוע<select id="fStrN"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label>איפה (לא חובה)<input id="fGym" placeholder="שם חדר הכושר"></label>
+        </div>
+        <div id="splitBox"><p class="lab">חלוקה</p><div class="seg2" id="fSplit"><button type="button" data-v="AB">A/B: עליון ורגליים בנפרד</button><button type="button" data-v="F">גוף מלא</button></div></div>
+        <div class="two" id="abNames">
+          <label>A (בלי רגליים)<input id="fA"></label>
+          <label>B (עם רגליים)<input id="fB"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>ענפים נוספים</legend>
+        <p class="hint">למשל איגרוף תאילנדי, כדורגל או שחייה. הם נשארים בימים הקבועים שלהם.</p>
+        <div id="fSports" style="display:grid;gap:12px"></div>
+        <button type="button" id="addSport" class="add">+ הוסף ענף</button>
+      </fieldset>
+      <fieldset>
+        <legend>דופק</legend>
+        <label>דופק מקסימלי (לא חובה)<input id="fMax" type="number" min="140" max="230" inputmode="numeric" placeholder="למשל 190"></label>
+        <label class="check"><input type="checkbox" id="fZman"> להזין אזורי דופק ידנית (למשל מסטרווה)</label>
+        <div class="four" id="zones" hidden>
+          <label>Z1 עד<input id="z0" type="number" inputmode="numeric"></label>
+          <label>Z2 עד<input id="z1" type="number" inputmode="numeric"></label>
+          <label>Z3 עד<input id="z2" type="number" inputmode="numeric"></label>
+          <label>Z4 עד<input id="z3" type="number" inputmode="numeric"></label>
+        </div>
+        <p class="hint" id="zHint"></p>
+      </fieldset>
+      <fieldset>
+        <legend>מגרש ומסלול</legend>
+        <label class="check"><input type="checkbox" id="fTrack"> יש לי מגרש אתלטיקה לאימוני חזרות</label>
+        <div id="trackBox" style="display:grid;gap:16px">
+          <div class="two">
+            <label>אורך הקפה (מטר)<input id="fLap" type="number" min="100" max="1000" step="50" inputmode="numeric"></label>
+            <label>שם המגרש (לא חובה)<input id="fTName" placeholder="למשל האצטדיון העירוני"></label>
+          </div>
+          <p class="lab">ימים שהמגרש פתוח</p>
+          <div class="chips" id="fOpen"></div>
+        </div>
+        <label>מסלול המבחן<input id="fRoute" placeholder="המסלול הקבוע"></label>
+        <p class="hint" id="noTrackHint">בלי מגרש, את החזרות רצים ברחוב או בפארק לפי ה־GPS בשעון.</p>
+      </fieldset>
+      <details>
+        <summary>מתקדם</summary>
+        <div class="two">
+          <label>הריצה הראשונה בתוכנית<select id="fFirst"><option value="E">קלה</option><option value="Q">איכות</option></select></label>
+          <label>אימון האיכות הראשון<select id="fQs"><option value="0">חזרות קצרות</option><option value="1">חזרות בינוניות</option><option value="2">ריצה בקצב</option><option value="3">מבחן</option></select></label>
+        </div>
+      </details>
+      <div class="pv">
+        <div class="sec-h"><b>השבוע שייבנה</b></div>
+        <div class="week" id="pvWeek"></div>
+        <div class="msg" id="pvMsg"></div>
+      </div>
+      <p class="err" id="sfErr" role="alert"></p>
+      <div class="actions2"><button type="submit" class="pri" id="saveSet">שמור ובנה תוכנית</button><button type="button" class="sec2" id="cancelSet" hidden>ביטול</button></div>
+    </form>
+  </section>
+  </div>
+</div>
+
+<script>
+{
+/*ENGINE*/
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const mk=s=>{const [y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const wk0=d=>add(d,-d.getDay());
+const mmss=s=>{s=Math.round(+s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+pad(m):m)+':'+pad(x)};
+const parseT=v=>{const p=String(v||'').trim().replace(/[.,]/g,':').split(':');if(p.length<2||p.length>3||p.some(x=>!/^\d{1,2}$/.test(x)))return null;const n=p.map(Number);const s=n.length===3?n[0]*3600+n[1]*60+n[2]:n[0]*60+n[1];return n[n.length-1]<60&&s>0?s:null};
+/* per goal distance: reps [target m, total m, sec/km vs goal pace, recovery, length without a track] */
+const LEN={5:{sh:[350,3000,-18,'1:15',400],md:[900,3600,-8,'2:00',1000],tp:[3000,7,12],cap:8},10:{sh:[400,4000,-15,'1:15',400],md:[1500,6000,-6,'2:30',1600],tp:[5000,5,10],cap:12}};
+const SPC={'איגרוף תאילנדי':'MT','קיקבוקס':'KB','איגרוף':'BX','כדורגל':'FB','כדורסל':'BB','שחייה':'SW','אופניים':'BK','יוגה':'YG','טניס':'TN','קרוספיט':'CF','פילאטיס':'PL','ג׳ודו':'JD','ג\'ודו':'JD','BJJ':'BJ','טיפוס':'CL','פאדל':'PD'};
+const sportCode=s=>{const c=String(s.code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3);if(c)return c;const n=String(s.name||'').trim();return SPC[n]||Object.keys(SPC).filter(k=>n.includes(k)).map(k=>SPC[k])[0]||'X'};
+const cyc=(d,n)=>((d+n)%7+7)%7;
+const bi=s=>'ב'+(/^ה/.test(s)?s.slice(1):s);
+
+function buildWeek(C){
+  const T=Array(7).fill(null),sp=C.sports||[],msgs=[];
+  sp.forEach((s,i)=>(s.days||[]).forEach(d=>{if(!T[d])T[d]='S'+i}));
+  for(let d=0;d<7;d++)if(!T[d]&&!C.days[d])T[d]='R';
+  const free=()=>[0,1,2,3,4,5,6].filter(d=>!T[d]);
+  const legs=d=>{const t=T[cyc(d,0)];return !!(t&&t[0]==='S'&&sp[+t.slice(1)]&&sp[+t.slice(1)].legs)};
+  const tr=C.track&&C.track.has;
+  let best=null,bs=-1e9;
+  for(const d of free()){const s=(tr&&C.track.open[d]?10:0)-(legs(d-1)?5:0)-(legs(d+1)?3:0)+(d>=5?1:0)+d/100;if(s>bs){bs=s;best=d}}
+  if(best==null){msgs.push('אין יום פנוי לריצה. סמן לפחות יום אחד כפנוי.');return {T,main:null,msgs}}
+  T[best]='M';
+  const dist=(a,b)=>{const x=Math.abs(a-b);return Math.min(x,7-x)};
+  for(let i=1;i<(C.runs||1);i++){
+    let bd=null,b2=-1e9;
+    for(const d of free()){const runsAt=T.map((t,j)=>t==='M'||t==='X'?j:-1).filter(j=>j>=0);const s=Math.min(...runsAt.map(j=>dist(d,j)))*2-(legs(d-1)?1:0)-d/100;if(s>b2){b2=s;bd=d}}
+    if(bd==null){msgs.push('אין מספיק ימים פנויים ל־'+C.runs+' ריצות.');break}
+    T[bd]='X';
+  }
+  if(!T.includes('R')){const c=[cyc(best,1),cyc(best,-1)].find(d=>!T[d]);const f=free();const r=c!=null?c:f[f.length-1];if(r!=null)T[r]='R';else msgs.push('אין יום מנוחה בשבוע. כדאי לפנות יום.')}
+  const st=C.strength||{n:0};let n=+st.n||0;
+  let F=free();
+  if(n&&st.split==='F'&&F.includes(cyc(best,-1))){T[cyc(best,-1)]='R';F=free()}
+  if(n>F.length){if(n)msgs.push('יש מקום רק ל־'+F.length+' אימוני כוח מתוך '+n+'.');n=F.length}
+  const busy=d=>{const t=T[cyc(d,0)];return !!t&&t!=='R'};
+  while(F.length>n){
+    let w=null,ws=-1;
+    for(const d of F){const s=(busy(d-1)?1:0)+(busy(d+1)?1:0)+(cyc(d,1)===best?.5:0)+d/100;if(s>ws){ws=s;w=d}}
+    T[w]='R';F=free();
+  }
+  const ord=[1,2,3,4,5,6].map(i=>cyc(best,i)).filter(d=>F.includes(d));
+  ord.reverse().forEach((d,i)=>{T[d]=st.split==='F'?'F':(i%2?'B':'A')});
+  for(let d=0;d<7;d++)if((T[d]==='B'||T[d]==='F')&&legs(d+1))T[d]+='W:'+cyc(d,1);
+  return {T,main:best,msgs};
+}
+
+function makeEngine(C){
+  const D=+C.goal.dist,L=LEN[D],W=buildWeek(C),start=mk(C.start),sp=C.sports||[];
+  const hist=(a,d)=>{let v=a[0].sec;for(const e of a)if(mk(e.from)<=d)v=e.sec;return v};
+  const goalSec=d=>hist(C.goals,d),curSec=d=>hist(C.curs,d);
+  const max=C.hr&&+C.hr.max||0;
+  const Z=C.hr&&C.hr.zones?C.hr.zones.map(Number):(max?[.64,.79,.87,.945].map(f=>Math.floor(f*max)):null);
+  const easySec=d=>{const c=curSec(d)/D;const p5=D===5?c:c*0.959;return Math.round(p5*1.4/5)*5};
+  const cap=Math.max(L.cap,+C.easyStart);
+  const easyKm=k=>Math.min(+C.easyStart+0.5*k,cap);
+  const weekN=d=>Math.round((wk0(d)-wk0(start))/6048e5);
+  const tr=C.track&&C.track.has,lap=tr?+C.track.lap:0;
+  const route=C.route||'המסלול הקבוע';
+  const where=tr?('במגרש'+(C.track.name?' '+bi(C.track.name):'')):'ברחוב או בפארק, לפי GPS';
+  const dist=m=>m<1000?m+' מ׳':(m/1000)+' ק״מ';
+  const chipOf=s=>String(s.name||'ענף').trim().split(/\s+/)[0];
+  const codeOf=s=>sportCode(s);
+  function baseId(d){
+    const k=key(d);if(C.overrides&&C.overrides[k])return C.overrides[k];
+    if(d<start)return null;
+    const t=W.T[d.getDay()],w=weekN(d);
+    if(t==='M'){
+      if((+C.runs||1)>1)return 'Q'+((+C.qStart+w)%4);
+      const isQ=(w+(C.firstRun==='Q'?0:1))%2===0,kk=Math.floor(w/2);
+      return isQ?'Q'+((+C.qStart+kk)%4):'E'+easyKm(kk);
+    }
+    if(t==='X')return 'E'+easyKm(w);
+    return t;
+  }
+  function easy(km,d){const es=easySec(d);return {c:'run',chip:'ריצה קלה',t:'ריצה קלה '+km+' ק״מ',s:Z?'דופק עד '+Z[1]:'קצב שיחה',
+    d:[km+' ק״מ בפארק או ברחוב',Z?'דופק '+(Z[0]+1)+'–'+Z[1]+' לאורך כל הריצה':'קצב נוח שמאפשר לדבר לאורך כל הריצה','כ־'+Math.round(km*es/60)+' דקות (הערכה)']}}
+  function quality(i,d){
+    const g=goalSec(d),gp=g/D,warm='חימום 10 דקות ריצה קלה',cool='קירור 5 דקות';
+    if(i<2){
+      const [tg,tot,off,rec,road]=i?L.md:L.sh;let n=0,len=road;
+      if(tr){n=Math.max(1,Math.round(tg/lap));len=n*lap}
+      const reps=Math.max(1,Math.round(tot/len)),p=gp+off;
+      return {c:'run',q:1,chip:'איכות',t:reps+'×'+dist(len),s:where,d:[warm,
+        reps+' חזרות של '+dist(len)+(tr?' ('+(n===1?'הקפה':n+' הקפות')+')':'')+' בקצב '+mmss(p)+(tr?', כ־'+mmss(Math.round(p*lap/1000))+' להקפה':''),
+        rec+' התאוששות, '+(i?'לאט או בהליכה':'לאט')+(Z?', עד שהדופק יורד ל־'+(Z[2]+1):''),cool]};
+    }
+    if(i===2){
+      const [tl,a,b]=L.tp,laps=tr&&tl%lap===0?' ('+tl/lap+' הקפות)':'';
+      return {c:'run',q:1,chip:'איכות',t:(tl/1000)+' ק״מ בקצב',s:where,d:[warm,
+        (tl/1000)+' ק״מ ברצף'+laps+' בקצב '+mmss(gp+a)+'–'+mmss(gp+b)+(tr?', כ־'+mmss(Math.round((gp+(a+b)/2)*lap/1000))+' להקפה':''),
+        Z?'דופק עד '+Z[3]:'מאמץ קשה אבל יציב, לא ספרינט',cool]};
+    }
+    return {c:'run',q:1,chip:'מבחן',t:'מבחן '+D+' ק״מ',s:route,d:[warm,D+' ק״מ '+bi(route)+', במאמץ מלא',
+      'יעד: מתחת ל־'+mmss(g)+' ('+mmss(gp)+' לק״מ). השיא: '+mmss(curSec(d)),cool]};
+  }
+  function workout(id,d){
+    if(!id)return null;
+    const st=C.strength||{},gym=st.gym||'';
+    let p=null;
+    if(id[0]==='E')p=easy(+id.slice(1),d);
+    else if(/^Q[0-3]$/.test(id))p=quality(+id[1],d);
+    else if(id==='R')p={c:'rest',chip:'מנוחה',t:'מנוחה',s:'יום חופשי',d:['מנוחה מלאה. הגוף מתחזק בימים האלה.']};
+    else if(id[0]==='S'){const s=sp[+id.slice(1)];if(!s)return null;p={c:'mt',chip:chipOf(s),t:s.name,s:s.note||'',d:['אימון '+s.name],code:codeOf(s)}}
+    else{
+      const base=id.split('W')[0];
+      if(base==='A'||base==='B'){const nm=base==='A'?st.a:st.b;p={c:base==='A'?'a':'b',chip:base,t:base+' · '+nm,s:gym||'אימון כוח',d:[gym?nm+' ב־'+gym:nm]}}
+      else if(base==='F')p={c:'b',chip:'כוח',t:'כוח · גוף מלא',s:gym||'אימון כוח',d:[gym?'גוף מלא ב־'+gym:'אימון כוח לכל הגוף']};
+      else return null;
+      if(id.includes('W:')){const t=W.T[+id.split(':')[1]],s=t&&sp[+t.slice(1)];if(s)p.note='מחר '+chipOf(s)+': אם הרגליים כבדות, להוריד סט מתרגילי הרגליים הכבדים.'}
+    }
+    p.id=id;return p;
+  }
+  function rules(){
+    const R=[];const st=C.strength||{};
+    R.push(Z?'ריצה קלה: דופק '+(Z[0]+1)+'–'+Z[1]+' כל הריצה. בעלייה מאטים, ומותר ללכת.':'ריצה קלה: בקצב שיחה כל הריצה. בעלייה מאטים, ומותר ללכת.');
+    if(+st.n)R.push(st.split==='F'?'לא עושים אימון כוח יום לפני אימון איכות.':'לא עושים B (רגליים) יום לפני אימון איכות.');
+    R.push('ריצה נוספת בשבוע תמיד קלה.','אחרי אימון קשה במיוחד, הריצה הבאה קלה.','יום מנוחה מלא אחד בשבוע לפחות.');
+    if(tr){const o=[0,1,2,3,4,5,6].filter(d=>C.track.open[d]);
+      R.push('אימוני איכות במגרש'+(C.track.name?' '+bi(C.track.name):'')+' (הקפה '+lap+' מ׳)'+(o.length===1?', פתוח כל '+DAYS[o[0]]:o.length&&o.length<7?', פתוח בימים '+o.map(x=>DAYS[x]).join(', '):'')+'.')}
+    else R.push('אימוני איכות ברחוב או בפארק, לפי ה־GPS בשעון.');
+    return R;
+  }
+  function profile(){
+    const n=C.name||'המתאמן',st=C.strength||{};
+    const T=W.T.map((t,d)=>DAYS[d]+' '+(t==null?'—':t==='R'?'מנוחה':t==='M'?'ריצה'+((+C.runs||1)===1?' (לסירוגין איכות/קלה)':' (איכות)'):t==='X'?'ריצה קלה':t[0]==='S'?sp[+t.slice(1)].name:t[0]==='F'?'כוח גוף מלא':t[0])).join(', ');
+    return 'אתה המאמן האישי של '+n+'. ענה בעברית, קצר וברור לקריאה בטלפון, בטקסט רגיל בלי Markdown (אפשר שורות עם מקף). הבחן בין נתון מסטרווה לבין הערכה שלך.\n'+
+      'פרופיל: '+(Z?'אזורי דופק Z1 עד '+Z[0]+', Z2 '+(Z[0]+1)+'–'+Z[1]+', Z3 '+(Z[1]+1)+'–'+Z[2]+', Z4 '+(Z[2]+1)+'–'+Z[3]+', Z5 '+(Z[3]+1)+'+'+(max?', דופק מקסימלי כ־'+max:'')+'.':'אין נתוני דופק, ההנחיות לפי קצב ומאמץ.')+
+      ' זמן נוכחי ל־'+D+' ק״מ: '+mmss(curSec(new Date()))+'. יעד: מתחת ל־'+mmss(goalSec(new Date()))+'.\n'+
+      'לו״ז קבוע: '+T+'.'+(+st.n&&st.split!=='F'?' A = '+st.a+', B = '+st.b+(st.gym?' ('+st.gym+')':'')+'.':'')+(tr?' מגרש'+(C.track.name?' '+C.track.name:'')+': הקפה '+lap+' מ׳.':'')+'\n'+
+      'כללים: '+rules().join(' ')+(Z?' באינטרוולים הדופק בהתאוששות צריך לרדת ל־'+(Z[2]+1)+'.':'')+' אחרי אימון קשה (Relative Effort מעל 100) הריצה הבאה קלה.\n'+
+      'אם אתה מציע לשנות ימים, כתוב בדיוק אילו ימים להחליף (המתאמן מחליף ביומן בעצמו).';
+  }
+  return {W,Z,baseId,workout,rules,profile,easySec,goalSec,curSec,start,D};
+}
+/*END*/
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const short=d=>d.getDate()+'.'+(d.getMonth()+1);
+const $=id=>document.getElementById(id);
+const today=new Date();today.setHours(0,0,0,0);
+
+const fmt=s=>esc(s).replace(/(\d[\d:.,×–\-]*\d|\d)/g,'<span class="n">$1</span>');
+const dd2=d=>pad(d.getDate())+'.'+pad(d.getMonth()+1);
+function codeOf(p){if(!p||p.c==='rest')return ['rest','—'];if(p.c==='run')return ['r','R'];if(p.c==='a')return ['a','A'];if(p.c==='b')return p.chip==='B'?['b','B']:['a','F'];if(p.c==='mt')return ['mt',p.code||'X'];return ['rest','—']}
+const nameOf=p=>String(p.t).replace(/^[AB] · /,'').replace(/^כוח · /,'');
+function screen(m){$('loading').hidden=m!=='loading';$('appTop').hidden=m!=='app';$('app').hidden=m!=='app';$('setupZone').hidden=m!=='setup'}
+
+/* ===== platform adapter: real Claude capabilities inside Claude, demo stand-ins outside ===== */
+const DEMO=!(window.claude&&typeof window.claude.use==='function');
+const KP=DEMO?'demo_':'';
+const DEMO_UID='demo';
+const PRESETS=[...document.querySelectorAll('.presets button')].map(b=>b.dataset.q);
+function rng(seed){let a=0;for(const ch of String(seed))a=(a*31+ch.charCodeAt(0))|0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function demoSeed(){
+  const start=key(add(wk0(today),-21));
+  const s={v:1,name:'רץ לדוגמה',goal:{dist:5},goals:[{from:start,sec:1500}],curs:[{from:start,sec:1570}],days:[true,true,true,true,true,true,true],runs:2,easyStart:5,firstRun:'E',qStart:2,
+    strength:{n:2,split:'AB',a:'פלג גוף עליון',b:'רגליים',gym:''},sports:[{name:'מואי תאי',days:[2,4],legs:true,note:'אימון ערב',code:'MT'}],
+    hr:{max:188,zones:null},track:{has:true,lap:400,name:'',open:[false,false,false,false,false,false,true]},route:'',start,overrides:{}};
+  const main=buildWeek(s).main;const testDay=add(mk(start),7+(main==null?6:main));
+  const tests={};if(testDay<today){tests[key(testDay)]=1555;s.curs.push({from:key(add(testDay,1)),sec:1555})}
+  const morning={},R=rng('am'+key(today));
+  for(let i=7;i>=1;i--){const d=key(add(today,-i));morning[d]={rhr:52+Math.round(R()*4),sleep:i===3?'ok':'good'}}
+  return {settings:s,state:{done:{},swaps:{},tests,morning}};
+}
+/* demo db: same doc().set()/onSnapshot() shape, kept in localStorage under the demo_ prefix */
+function demoDb(){
+  const subs={},K=p=>'demo_db:'+p;
+  const read=p=>{try{const v=localStorage.getItem(K(p));return v?JSON.parse(v):null}catch(e){return null}};
+  const emit=p=>{const v=read(p);(subs[p]||[]).forEach(cb=>cb({exists:v!=null,data:()=>JSON.parse(JSON.stringify(v))}))};
+  if(read('data/users/'+DEMO_UID+'/settings')==null){const sd=demoSeed();try{localStorage.setItem(K('data/users/'+DEMO_UID+'/settings'),JSON.stringify(sd.settings));localStorage.setItem(K('data/users/'+DEMO_UID+'/state'),JSON.stringify(sd.state))}catch(e){}}
+  return {doc:p=>({
+    set:async v=>{try{localStorage.setItem(K(p),JSON.stringify(v))}catch(e){}setTimeout(()=>emit(p),0)},
+    onSnapshot:(cb)=>{(subs[p]=subs[p]||[]).push(cb);setTimeout(()=>emit(p),0);return()=>{subs[p]=subs[p].filter(x=>x!==cb)}}
+  })};
+}
+/* demo Strava: three weeks of activities generated from the plan the engine builds */
+let demoCache=null;
+function demoActivities(){
+  if(!E||!C)return {list:[],detail:null};
+  const sig=JSON.stringify(C)+key(today);if(demoCache&&demoCache.sig===sig)return demoCache;
+  const list=[];let detail=null,missed=false,n=0;
+  for(let i=21;i>=1;i--){
+    const d=add(today,-i),p=E.workout(E.baseId(d),d);if(!p||p.c==='rest')continue;
+    const R=rng(key(d)),id=String(9100000+i*7+(n++));
+    if(p.c==='run'&&!p.q&&!missed&&i>=8&&i<=13){missed=true;continue}
+    let a;
+    if(p.c==='run'){
+      const es=E.easySec(d),gp=E.goalSec(d)/E.D;
+      if(!p.q){const km=+(+p.id.slice(1)+R()*0.3-0.1).toFixed(2),pace=Math.round(es+(R()*16-8));
+        a={sport_type:'Run',name:'ריצה קלה',km,pace,re:Math.round(km*6+R()*8),hr:Math.round(144+R()*6)}}
+      else if(p.id==='Q3'){const res=(S.tests&&S.tests[key(d)])||Math.round(E.goalSec(d)+40);const km=+(5+3.1+R()*0.2).toFixed(2),mt=res+16*60+Math.round(R()*60);
+        a={sport_type:'Run',name:'מבחן 5 ק״מ',km,pace:Math.round(mt/km),re:Math.round(118+R()*12),hr:Math.round(166+R()*5)}}
+      else{const km=+(6.4+R()*1.4).toFixed(2),pace=Math.round(gp+62+R()*20);
+        a={sport_type:'Run',name:p.t,km,pace,re:Math.round(88+R()*18),hr:Math.round(156+R()*6)}}
+      a.moving=Math.round(a.km*a.pace);
+      if(p.q&&p.id!=='Q3')detail={id,day:key(d),p};
+    }else if(p.c==='a'||p.c==='b'){a={sport_type:'WeightTraining',name:'אימון כוח '+(p.chip==='B'?'B':p.chip==='A'?'A':''),moving:Math.round((48+R()*14)*60),hr:Math.round(112+R()*12)}}
+    else{a={sport_type:'Workout',name:p.t,moving:Math.round((65+R()*15)*60),hr:Math.round(138+R()*10),re:Math.round(70+R()*20)}}
+    list.push({id,name:a.name,sport_type:a.sport_type,start_local:key(d)+'T'+(a.sport_type==='Run'&&R()<.5?'06:40:00':'18:30:00'),
+      summary:{distance:a.km||0,moving_time:a.moving,avg_pace_display:a.pace?mmss(a.pace)+'/km':'',relative_effort:a.re!=null?a.re:Math.round(a.moving/60*0.7)},_hr:a.hr,_max:Math.round(a.hr+12+R()*8)});
+  }
+  if(detail){
+    const a=list.find(x=>x.id===detail.id),R=rng('laps'+detail.day),gp=E.goalSec(mk(detail.day))/E.D,txt=detail.p.d[1]||'';
+    const m=txt.match(/^(\d+) חזרות של ([\d.]+) (מ׳|ק״מ)/),reps=m?+m[1]:6,len=m?(m[3]==='מ׳'?+m[2]:+m[2]*1000):800;
+    const tgt=(detail.id&&detail.p.id==='Q0'?gp-18:gp-8),laps=[{elapsed_time:600,distance:1850,avg_hr:138,max_hr:149}];
+    for(let r=0;r<reps;r++){const t=Math.round(len/1000*(tgt+R()*6-2+(r===reps-1?-3:0)));laps.push({elapsed_time:t,distance:len,avg_hr:Math.round(168+r*1.2+R()*3),max_hr:Math.round(175+r*1.3+R()*3)});
+      if(r<reps-1)laps.push({elapsed_time:detail.p.id==='Q0'?75:120,distance:Math.round(170+R()*40),avg_hr:Math.round(r<reps-3?157+R()*4:168+R()*3),max_hr:Math.round(173+R()*3)})}
+    laps.push({elapsed_time:300,distance:860,avg_hr:142,max_hr:150});
+    const dist=laps.reduce((s,l)=>s+l.distance,0),time=laps.reduce((s,l)=>s+l.elapsed_time,0);
+    a.summary.distance=+(dist/1000).toFixed(2);a.summary.moving_time=time;a.summary.avg_pace_display=mmss(time/(dist/1000))+'/km';
+    a._hr=Math.round(laps.reduce((s,l)=>s+l.avg_hr*l.elapsed_time,0)/time);a._max=Math.max(...laps.map(l=>l.max_hr));
+    detail.laps=laps;detail.act=a;
+  }
+  demoCache={sig,list,detail,missedDone:missed};return demoCache;
+}
+function demoMcp(){
+  const inRange=(args)=>demoActivities().list.filter(a=>{const k=a.start_local.slice(0,10);return k>=String(args.range_start).slice(0,10)&&k<=String(args.range_end).slice(0,10)});
+  const pub=a=>({id:a.id,name:a.name,sport_type:a.sport_type,start_local:a.start_local,summary:a.summary});
+  return {
+    watchTool:(server,tool,args,cb)=>{let live=true;setTimeout(()=>{if(live)cb({type:'data',result:{payload:{activities:inRange(args).map(pub)},cache:{storedAt:Date.now()}}})},150);return()=>{live=false}},
+    callTool:async(server,tool,args)=>{
+      if(tool==='list_activities')return {payload:{activities:inRange(args).map(pub)}};
+      if(tool==='get_activity_performance'){const D=demoActivities(),a=D.list.find(x=>x.id===String(args.activity_id));if(!a)return {payload:{has_heartrate:false}};
+        return {payload:{has_heartrate:true,average_heartrate:a._hr,max_heartrate:a._max,laps:D.detail&&D.detail.id===a.id?D.detail.laps:[]}}}
+      return {payload:{}};
+    }
+  };
+}
+/* demo coach: the three presets get written-out answers filled from the demo data; free questions get a note */
+function demoAnswer(q){
+  const i=PRESETS.indexOf(q),D=demoActivities(),Z=E.Z,lines=[];
+  const nextRun=()=>{for(let k=0;k<14;k++){const d=add(today,k),p=planOf(d);if(p&&p.c==='run')return [d,p]}return null};
+  const dayTxt=d=>key(d)===key(today)?'היום':'יום '+DAYS[d.getDay()]+' '+short(d);
+  if(i===0){
+    const runs=D.list.filter(a=>a.sport_type==='Run');const a=runs[runs.length-1];
+    if(!a)return 'עוד אין ריצות בשלושת השבועות האחרונים, אז אין מה לנתח.';
+    const d=mk(a.start_local.slice(0,10)),p=planOf(d),s=a.summary;
+    lines.push('הריצה האחרונה: '+dayTxt(d)+', '+(p?p.t:a.name)+'.');
+    lines.push('- בפועל (מסטרווה): '+s.distance.toFixed(2)+' ק״מ, '+s.avg_pace_display.replace('/km',' לק״מ')+', '+mmss(s.moving_time)+', מאמץ '+s.relative_effort+'. דופק ממוצע '+a._hr+'.');
+    if(D.detail&&D.detail.id===a.id){
+      const reps=D.detail.laps.filter((l,j)=>j>0&&j<D.detail.laps.length-1&&l.avg_hr>=167&&l.distance>=300),rec=D.detail.laps.filter((l,j)=>j>0&&j<D.detail.laps.length-1&&l.distance<300);
+      const pc=reps.map(l=>l.elapsed_time/(l.distance/1000)),fast=Math.min(...pc),slow=Math.max(...pc);
+      const tgt=(p&&p.d[1]||'').match(/בקצב (\d+:\d+)/);
+      lines.push('- מה היה טוב: '+reps.length+' חזרות יציבות, בין '+mmss(fast)+' ל־'+mmss(slow)+' לק״מ'+(tgt?' מול יעד של '+tgt[1]:'')+'.'+(pc[pc.length-1]<=fast+0.5?' החזרה האחרונה הייתה הכי מהירה, סימן שנשאר כוח.':' הקצב נשמר עד הסוף בלי ירידה משמעותית.'));
+      const late=rec.slice(-2).map(l=>l.avg_hr);
+      lines.push('- מה לשפר: בהתאוששויות האחרונות הדופק נשאר סביב '+Math.round(late.reduce((x,y)=>x+y,0)/(late.length||1))+(Z?', מעל היעד של '+(Z[2]+1)+'. בפעם הבאה תאריך את ההתאוששות ב־15 שניות, או תלך במקום לרוץ, עד שהדופק יורד.':'. בפעם הבאה תאריך קצת את ההתאוששות.'));
+    }else if(p&&!p.q){
+      lines.push('- מה היה טוב: הקצב קרוב לקצב הקל המשוער ('+mmss(E.easySec(d))+')'+(Z?', והדופק הממוצע '+a._hr+' בתוך אזור 2 ('+(Z[0]+1)+'–'+Z[1]+').':'.'));
+      lines.push('- מה לשפר: בעליות הדופק כנראה טיפס לקצה העליון של האזור. שם מאטים, ומותר ללכת כמה שניות.');
+    }else{
+      lines.push('- מה היה טוב: עמדת במאמץ המלא לכל אורך הריצה.');
+      lines.push('- מה לשפר: מאמץ '+s.relative_effort+' הוא גבוה. הריצה הבאה צריכה להיות קלה.');
+    }
+    const nr=nextRun();if(nr)lines.push('- האימון הבא: '+dayTxt(nr[0])+', '+nr[1].t+'.');
+    return lines.join('\n');
+  }
+  if(i===1){
+    const days=[...Array(7)].map((_,j)=>add(wk0(today),j)).filter(d=>d>=today);
+    const q=days.find(d=>{const p=planOf(d);return p&&p.q});
+    const wk=[...Array(7)].map((_,j)=>add(wk0(today),j)),restAll=wk.filter(d=>{const p=planOf(d);return p&&p.c==='rest'});
+    const rest=restAll.length>=2?days.find(d=>{const p=planOf(d);return p&&p.c==='rest'&&!(q&&key(add(d,1))===key(q))}):null;
+    lines.push('לפי הכללים, ככה הייתי מסדר את שאר השבוע:');
+    if(q)lines.push('- '+dayTxt(q)+': '+planOf(q).t+' נשאר במקום. זה האימון החשוב של השבוע.');
+    lines.push('- אם פספסת ריצה קלה: לא משלימים. ממשיכים לפי התוכנית, ומרחק הריצה הקלה הבאה לא משתנה.');
+    lines.push('- אם פספסת אימון כוח: '+(rest?'אפשר להשלים אותו ב'+dayTxt(rest)+' במקום אחד מימי המנוחה, כי נשאר עוד יום מנוחה השבוע.':'יש השבוע רק יום מנוחה אחד, וההשלמה תבטל אותו. מוותרים על האימון, ולא דוחסים אותו לשבוע.'));
+    if(q)lines.push('- בכל מקרה, לא B (רגליים) ב'+dayTxt(add(q,-1))+', יום לפני האיכות.');
+    lines.push('- אם תרצה להזיז ימים, השתמש ב"החלף עם יום אחר" בכרטיס של היום.');
+    return lines.join('\n');
+  }
+  const p=planOf(today),m=S.morning[key(today)];
+  if(!p)return 'אין היום אימון בתוכנית.';
+  lines.push('היום: '+p.t+'.');
+  if(p.c==='run'&&p.q){lines.push('- המטרה: '+p.d[1]+'.');lines.push('- '+(p.d[2]||'')+'. אם הדופק לא יורד, מאריכים את ההתאוששות. לא מקצרים.');lines.push('- את החזרה הראשונה מתחילים לאט מהיעד. קל יותר להאיץ מלהציל חזרה שהתחילה מהר מדי.')}
+  else if(p.c==='run'){lines.push('- המטרה: נפח בדופק נמוך. '+(p.d[1]||'')+'.');lines.push('- אם הקצב יוצא איטי מהרגיל, זה בסדר. הדופק הוא מה שקובע היום.')}
+  else if(p.c==='b'){lines.push('- '+p.d[0]+'.');if(p.note)lines.push('- '+p.note)}
+  else if(p.c==='a'){lines.push('- '+p.d[0]+'. היום אפשר לעבוד חזק יותר, כי זה לא משפיע על הרגליים לריצה.')}
+  else if(p.c==='mt'){lines.push('- '+p.d[0]+'. אם יש מחר אימון איכות, תוריד עוצמה בבעיטות ובקפיצות.')}
+  else lines.push('- מנוחה מלאה. אם בא לך לזוז, הליכה קלה או מתיחות בלבד.');
+  if(m&&m.rhr){const b=rhrBase(key(today));if(b)lines.push('- הדופק במנוחה הבוקר '+m.rhr+(m.rhr-b>=7?', גבוה מהממוצע שלך ('+b+'). שקול להקל.':', קרוב לממוצע שלך ('+b+'). אין סיבה לשנות.'))}
+  return lines.join('\n');
+}
+function demoSample(){
+  return async(sys,{onText,signal}={})=>{
+    const q=(sys.split('השאלה: ').pop()||'').trim();
+    const text=PRESETS.includes(q)?demoAnswer(q):'במצב הדגמה המאמן עונה רק על שלוש השאלות המוכנות. המאמן המלא, שעונה על כל שאלה לפי הנתונים שלך, זמין בגרסה המחוברת בתוך Claude.';
+    const words=text.split(/(\s+)/);let out='';
+    for(const w of words){if(signal&&signal.aborted){const e=new Error('aborted');e.name='AbortError';throw e}out+=w;if(onText)onText({text:out});await new Promise(r=>setTimeout(r,12))}
+    return {text,truncated:false};
+  };
+}
+const DemoPlatform={use:async n=>n==='db'?demoDb():n==='user'?{id:async()=>DEMO_UID}:n==='mcp'?demoMcp():n==='sample'?demoSample():null};
+
+let C=null,E=null,S={done:{},swaps:{},tests:{},morning:{}};
+let sel=today,ws=wk0(today);
+let setRef=null,stRef=null,writing=Promise.resolve(),useLocal=true;
+const LS={get:k=>{try{return JSON.parse(localStorage.getItem(KP+k)||'null')}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(KP+k,JSON.stringify(v))}catch(e){}}};
+
+function setSync(c,t){$('stSync').innerHTML='<span class="dot '+c+'"></span>'+esc(t)}
+function setStrava(c,t){$('stStrava').innerHTML='<span class="dot '+c+'"></span>'+esc(t)}
+function save(){
+  LS.set('train-state',S);
+  if(stRef){const b=JSON.parse(JSON.stringify(S));writing=writing.then(()=>stRef.set(b)).catch(()=>setSync('bad','שמירה בענן נכשלה, נשמר במכשיר'))}
+}
+function saveSettings(){
+  LS.set('train-settings',C);
+  if(setRef){const b=JSON.parse(JSON.stringify(C));writing=writing.then(()=>setRef.set(b)).catch(()=>setSync('bad','שמירה בענן נכשלה, נשמר במכשיר'))}
+}
+const idOf=d=>S.swaps[key(d)]||E.baseId(d);
+const planOf=d=>E?E.workout(idOf(d),d):null;
+
+/* screens */
+let demoPicked=false;
+function showApp(){
+  E=makeEngine(C);
+  screen('app');
+  if(DEMO&&!demoPicked){demoPicked=true;const p0=planOf(today);if(!p0||p0.c==='rest'){for(let i=1;i<7-today.getDay();i++){const d=add(today,i),p=planOf(d);if(p&&p.c!=='rest'){sel=d;break}}}}
+  drawStatic();drawAll();watchWeek();
+}
+
+/* Strava */
+let mcp=null,acts={},unwatch=null;
+const isRun=a=>/Run/.test(a.sport_type||'');
+const isGym=a=>a.sport_type==='WeightTraining';
+function matched(d,p){
+  const L=acts[key(d)]||[];if(!p)return [];
+  if(p.c==='run')return L.filter(isRun);
+  if(p.c==='a'||p.c==='b')return L.filter(isGym);
+  if(p.c==='mt')return L.filter(a=>!isRun(a)&&!isGym(a)&&a.sport_type!=='Walk');
+  return [];
+}
+const isDone=d=>!!S.done[key(d)]||matched(d,planOf(d)).length>0;
+function watchWeek(){
+  if(!mcp||!E)return;
+  if(unwatch){unwatch();unwatch=null}
+  const we=add(ws,6);
+  unwatch=mcp.watchTool('Strava','list_activities',{range_start:key(ws)+'T00:00:00',range_end:key(we)+'T23:59:59',use_preferred_units:true,first:50},ev=>{
+    if(ev.type==='data'){
+      const L=(ev.result.payload&&ev.result.payload.activities)||[];
+      const m={};for(const a of L){const k=String(a.start_local||'').slice(0,10);(m[k]=m[k]||[]).push(a)}
+      acts=m;const t=ev.result.cache?new Date(ev.result.cache.storedAt):new Date();
+      setStrava('ok',DEMO?'סטרווה: נתוני הדגמה':'סטרווה: מחובר · עודכן '+pad(t.getHours())+':'+pad(t.getMinutes()));drawAll();
+    }else{
+      const c=ev.error&&ev.error.code;
+      if(c==='needs_reauth'){acts={};setStrava('bad','סטרווה: צריך לחבר מחדש בהגדרות Claude ← Connectors');drawAll()}
+      else if(c==='server_not_connected'){acts={};setStrava('bad','סטרווה: לא מחובר. הוסף את Strava בהגדרות Claude ← Connectors');drawAll()}
+      else if(c==='approval_required'||c==='not_in_manifest'||c==='consent_required'){acts={};showConnect();drawAll()}
+      else if(c==='not_granted'||c==='capability_disabled'||c==='capability_removed'||c==='bad_request'){setStrava('','סטרווה: לא זמין בתצוגה הזאת')}
+      else setStrava('bad','סטרווה: לא מעודכן כרגע');
+    }
+  },{refetchInterval:300000});
+}
+function showConnect(){
+  $('stStrava').innerHTML='<span class="dot"></span>סטרווה: צריך אישור <button type="button" id="conn">חבר</button>';
+  $('conn').addEventListener('click',async()=>{
+    try{await mcp.callTool('Strava','list_activities',{range_start:key(ws)+'T00:00:00',range_end:key(add(ws,6))+'T23:59:59',use_preferred_units:true,first:50});watchWeek()}
+    catch(e){setStrava('bad','סטרווה: האישור לא ניתן. אפשר לנסות שוב מאוחר יותר.')}
+  });
+}
+
+/* render */
+const hero=$('hero'),week=$('week');
+const weekDays=()=>[...Array(7)].map((_,i)=>add(ws,i));
+function drawHero(){
+  const p=planOf(sel),k=key(sel),isT=k===key(today);
+  $('dayLbl').textContent=isT?'היום':'יום '+DAYS[sel.getDay()];
+  const bibOf=(cls,txt,top)=>'<div class="bib"><div class="b-top">'+esc(top)+'</div><div class="b-letter '+cls+'">'+esc(txt)+'</div><div class="b-bot"><span>'+dd2(sel)+'</span><span>'+DAYS[sel.getDay()]+'</span></div><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i></div>';
+  if(!p){hero.innerHTML=bibOf('rest','—','')+'<div class="t-main"><div><div class="eyebrow">יום '+DAYS[sel.getDay()]+' <span class="n">'+short(sel)+'</span></div><h2>אין תוכנית</h2></div></div><div class="actions"></div>';return}
+  const M=matched(sel,p),[cls,txt]=codeOf(p);
+  const top=cls==='a'||cls==='b'||cls==='rest'?'':p.chip;
+  let act='';
+  if(M.length){
+    act='<div class="panel">'+M.map(a=>{const s=a.summary||{};
+      if(isRun(a))return '<span class="lab">בפועל</span><span>'+fmt((+s.distance||0).toFixed(2)+' ק״מ · '+String(s.avg_pace_display||'').replace('/km','לק״מ')+' · '+mmss(s.moving_time)+(s.relative_effort!=null?' · מאמץ '+s.relative_effort:''))+'</span><div class="hr" data-id="'+esc(a.id)+'"></div><button type="button" class="btn hrBtn" data-id="'+esc(a.id)+'">דופק מסטרווה</button>';
+      return '<span class="lab">בפועל</span><span>'+esc(a.name)+' · '+fmt(Math.round((+s.moving_time||0)/60)+' דק׳')+'</span>';
+    }).join('')+'</div>';
+  }
+  let tres='';
+  if(p.id==='Q3'&&sel<=today){
+    const v=S.tests[k];
+    tres='<form class="panel" id="tf"><span class="lab">תוצאת המבחן</span><label for="tIn" class="sr">התוצאה במבחן</label><input id="tIn" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="23:58" value="'+(v?esc(mmss(v)):'')+'"><button type="submit" class="btn">שמור תוצאה</button></form>';
+  }
+  let am='';
+  if(sel<=today){const m=S.morning[k]||{},SL=[['good','טובה'],['ok','בינונית'],['bad','גרועה']];
+    am='<div class="panel"><span class="lab">'+(isT?'הבוקר':'בוקר')+'</span><label for="amHr">דופק במנוחה</label><input id="amHr" type="number" inputmode="numeric" enterkeyhint="done" min="30" max="120" placeholder="—" value="'+(m.rhr?esc(m.rhr):'')+'"><span class="amOk" id="amOk" aria-live="polite"></span><span>שינה</span><span class="seg" id="amSl" role="group" aria-label="שינה">'+SL.map(([v,t])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(m.sleep===v)+'">'+t+'</button>').join('')+'</span></div>'}
+  const days=weekDays();
+  const opts=days.filter(d=>key(d)!==k).map(d=>'<option value="'+key(d)+'">'+esc(DAYS[d.getDay()]+' '+short(d)+' · '+(planOf(d)?nameOf(planOf(d)):'—'))+'</option>').join('');
+  const inWeek=days.some(d=>key(d)===k);
+  const det=(p.d.length>1?'<ul>'+p.d.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>':'<p class="sub">'+fmt(p.d[0])+'</p>')+(p.note?'<p class="note">'+fmt(p.note)+'</p>':'');
+  hero.innerHTML=bibOf(cls,txt,top)+
+   '<div class="t-main"><div><div class="eyebrow">'+(isT?'היום · ':'')+'יום '+DAYS[sel.getDay()]+' <span class="n">'+short(sel)+'</span></div><h2>'+fmt(nameOf(p))+'</h2></div><div class="t-det">'+det+act+tres+am+'</div></div>'+
+   '<div class="actions">'+(p.c==='rest'?'':'<label class="done"><span>'+(M.length?'בוצע · סטרווה':'בוצע')+'</span><input type="checkbox" id="chk" aria-label="בוצע"'+(isDone(sel)?' checked':'')+(M.length?' disabled':'')+'></label>')+
+   (inWeek?'<div class="swap"><label for="mv">החלף עם יום אחר</label><select id="mv"><option value="">בחר יום…</option>'+opts+'</select></div>':'')+'</div>';
+  const c=$('chk');if(c&&!M.length)c.addEventListener('change',()=>{if(c.checked)S.done[k]=1;else delete S.done[k];save();drawWeek()});
+  const mv=$('mv');if(mv)mv.addEventListener('change',()=>{if(mv.value)swap(k,mv.value)});
+  const ah=$('amHr');if(ah){let tm=null;const commit=()=>{clearTimeout(tm);const v=Math.round(+ah.value),m={...(S.morning[k]||{})};const nv=v>=30&&v<=120?v:undefined;if(nv===m.rhr)return;if(nv)m.rhr=nv;else delete m.rhr;setAm(k,m);const ok=$('amOk');if(ok&&nv){ok.textContent='נשמר ✓';setTimeout(()=>{if(ok.isConnected)ok.textContent=''},1800)}};
+    ah.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(commit,700)});ah.addEventListener('change',commit);ah.addEventListener('blur',commit)}
+  const as=$('amSl');if(as)as.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m={...(S.morning[k]||{})};const hv=ah?Math.round(+ah.value):0;if(hv>=30&&hv<=120)m.rhr=hv;m.sleep=m.sleep===b.dataset.v?undefined:b.dataset.v;if(!m.sleep)delete m.sleep;setAm(k,m);as.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===m.sleep)))});
+  const tf=$('tf');if(tf)tf.addEventListener('submit',e=>{e.preventDefault();saveTest(k,$('tIn').value)});
+  hero.querySelectorAll('.hrBtn').forEach(b=>b.addEventListener('click',()=>loadHR(b)));
+}
+function setAm(k,m){if(Object.keys(m).length)S.morning[k]=m;else delete S.morning[k];save();drawWarns()}
+function rhrBase(k){const d=mk(k),v=[];for(let i=1;i<=14;i++){const m=S.morning[key(add(d,-i))];if(m&&m.rhr)v.push(m.rhr)}return v.length>=4?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null}
+let newGoalFor=null;
+function saveTest(k,v){
+  const s=parseT(v);if(!s){$('tIn').setCustomValidity('כתוב זמן כמו 23:58');$('tIn').reportValidity();return}
+  S.tests[k]=s;save();
+  const from=key(add(mk(k),1));
+  if(s<E.curSec(mk(k))){C.curs=C.curs.filter(e=>e.from!==from).concat({from,sec:s}).sort((a,b)=>a.from<b.from?-1:1);saveSettings();E=makeEngine(C)}
+  newGoalFor=s<=E.goalSec(mk(k))?from:null;
+  drawAll();
+}
+async function loadHR(b){
+  const box=hero.querySelector('.hr[data-id="'+CSS.escape(b.dataset.id)+'"]');b.disabled=true;b.textContent='טוען…';
+  try{
+    const r=await mcp.callTool('Strava','get_activity_performance',{activity_id:String(b.dataset.id)},{cache:{staleTime:3600000,gcTime:86400000}});
+    const p=r.payload||{},pl=planOf(sel);
+    box.textContent=p.has_heartrate?('דופק ממוצע '+Math.round(p.average_heartrate)+' · מקסימום '+Math.round(p.max_heartrate)+(pl&&!pl.q&&pl.c==='run'&&E.Z?' · יעד: עד '+E.Z[1]:'')):'אין נתוני דופק לפעילות הזאת';
+    b.remove();
+  }catch(e){b.disabled=false;b.textContent='לא הצלחתי לטעון, נסה שוב'}
+}
+function swap(k1,k2){
+  const a=idOf(mk(k1)),b=idOf(mk(k2));
+  S.swaps[k1]=b;S.swaps[k2]=a;
+  for(const k of [k1,k2])if(S.swaps[k]===E.baseId(mk(k)))delete S.swaps[k];
+  save();drawAll();
+}
+function drawWeek(){
+  const days=weekDays();
+  $('rangeVal').innerHTML='<span class="n">'+short(days[0])+'</span><em> — </em><span class="n">'+short(days[6])+'</span>';
+  $('rangeYr').textContent=days[6].getFullYear();
+  $('endRange').innerHTML='<span class="n">'+short(days[0])+'</span> — <span class="n">'+short(days[6])+'.'+days[6].getFullYear()+'</span>';
+  $('now').classList.toggle('on',key(ws)===key(wk0(today)));
+  week.innerHTML=days.map((d,i)=>{
+    const p=planOf(d),k=key(d),M=matched(d,p),[cls,txt]=codeOf(p),isT=k===key(today);
+    const tags=(isT?'<span class="tag">היום</span>':'')+(p&&p.q?'<span class="tag q">'+esc(p.chip)+'</span>':'');
+    return '<div role="button" tabindex="0" class="day'+(isT?' today':'')+(k===key(sel)?' sel':'')+'" data-i="'+i+'" aria-pressed="'+(k===key(sel))+'"><div class="d-top"><span class="d-name">'+DAYS[d.getDay()]+'</span><span class="d-date mono">'+short(d)+'</span></div>'+
+      '<div class="code '+cls+'" aria-hidden="true">'+esc(txt)+'</div>'+
+      '<div class="d-bot">'+(tags?'<div class="tags">'+tags+'</div>':'')+'<div class="d-title">'+(p?fmt(nameOf(p)):'—')+'</div><div class="d-place">'+(p?esc(p.s):'')+'</div>'+
+      (isDone(d)?'<div class="d-ok">✓ '+(M.length?'בוצע · סטרווה':'בוצע')+'</div>':'')+(S.swaps[k]?'<div class="d-mv">הוזז</div>':'')+'</div></div>';
+  }).join('');
+  week.querySelectorAll('.day').forEach(b=>{const go=()=>{sel=add(ws,+b.dataset.i);drawHero();drawWeek();const n=week.querySelector('.day[data-i="'+b.dataset.i+'"]');if(n&&document.activeElement===document.body)n.focus({preventScroll:true})};b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  drawWarns();
+}
+function legsSport(p){if(!p||p.c!=='mt')return false;const s=(C.sports||[])[+p.id.slice(1)];return !!(s&&s.legs)}
+function drawWarns(){
+  const Wn=[],days=weekDays();
+  for(let i=-1;i<7;i++){
+    const d=add(ws,i),p=planOf(d),n=planOf(add(d,1)),dn=DAYS[add(d,1).getDay()];
+    if(!p||!n)continue;
+    if(p.c==='b'&&n.q)Wn.push((p.chip==='B'?'B':'אימון כוח')+' יום לפני אימון האיכות של יום '+dn+'. כדאי להחליף.');
+    if(legsSport(p)&&n.q)Wn.push('אימון איכות ביום '+dn+', יום אחרי '+p.t+'.');
+    if(p.q&&legsSport(n))Wn.push(n.t+' ביום '+dn+', יום אחרי אימון איכות. עדיף יום ביניים.');
+  }
+  let run=0,mx=0;for(let i=-6;i<13;i++){const p=planOf(add(ws,i));if(p&&p.c!=='rest'){run++;mx=Math.max(mx,run)}else run=0}
+  if(mx>=7)Wn.push('אין יום מנוחה במשך '+mx+' ימים ברצף.');
+  const q=days.filter(d=>{const p=planOf(d);return p&&p.q}).length;if(q>1)Wn.push('יש '+q+' אימוני איכות השבוע. מספיק אחד.');
+  const tk=key(today),tm=S.morning[tk],tp=planOf(today);
+  if(tm&&tp&&tp.q&&days.some(d=>key(d)===tk)){const b=rhrBase(tk),up=b&&tm.rhr?tm.rhr-b:0;
+    if(up>=7)Wn.push('הדופק במנוחה הבוקר גבוה ב־'+up+' מהממוצע שלך ('+b+'). שקול להחליף את אימון האיכות לריצה קלה.');
+    else if(tm.sleep==='bad')Wn.push('ישנת גרוע הלילה ויש היום אימון איכות. אם אתה מרגיש כבד, עדיף להחליף לריצה קלה.')}
+  const moved=days.some(d=>S.swaps[key(d)]);
+  let h=Wn.map(w=>'<div class="warn"><span>'+fmt(w)+'</span></div>').join('');
+  if(newGoalFor)h='<form class="warn" id="ngf"><span>עברת את היעד! מה היעד הבא?</span><span><label for="ngIn" class="sr">יעד חדש</label><input id="ngIn" inputmode="numeric" placeholder="23:10"> <button type="submit">קבע יעד</button> <button type="button" id="ngNo">לא עכשיו</button></span></form>'+h;
+  if(moved)h+='<div class="warn"><span>השבוע שונה מהתוכנית המקורית.</span><button type="button" id="reset">החזר לתוכנית המקורית</button></div>';
+  $('warns').innerHTML=h;
+  const r=$('reset');if(r)r.addEventListener('click',()=>{for(const d of days)delete S.swaps[key(d)];save();drawAll()});
+  const f=$('ngf');if(f){f.addEventListener('submit',e=>{e.preventDefault();const s=parseT($('ngIn').value);if(!s)return;C.goals=C.goals.filter(x=>x.from!==newGoalFor).concat({from:newGoalFor,sec:s}).sort((a,b)=>a.from<b.from?-1:1);newGoalFor=null;saveSettings();E=makeEngine(C);drawStatic();drawAll()});$('ngNo').addEventListener('click',()=>{newGoalFor=null;drawWarns()})}
+}
+function drawRuns(){
+  const out=[];let d=today;
+  for(let i=0;i<70&&out.length<6;i++){const p=planOf(d);if(p&&p.c==='run')out.push([d,p]);d=add(d,1)}
+  $('runs').innerHTML=out.map(([d,p])=>'<li class="run'+(p.q?' q':'')+'"><div class="r-date"><span class="mono">'+short(d)+'</span><small>'+DAYS[d.getDay()]+'</small></div><div class="r-body"><h3>'+fmt(p.t)+'</h3><p>'+fmt(p.d[1]||'')+'</p></div></li>').join('')||'<li class="run"><div></div><div class="r-body"><p>אין ריצות בתוכנית.</p></div></li>';
+}
+function drawStatic(){
+  $('rules').innerHTML=E.rules().map((r,i)=>'<li><span class="r-no mono">'+pad(i+1)+'</span><span>'+fmt(r)+'</span></li>').join('');
+  const st=C.strength||{},L=[];
+  if(+st.n){if(st.split==='F')L.push(['a','F','כוח · גוף מלא']);else L.push(['a','A',st.a],['b','B',st.b])}
+  (C.sports||[]).forEach(s=>L.push(['mt',sportCode(s),s.name]));
+  L.push(['r','R','ריצה'],['rest','—','מנוחה']);
+  $('legend').innerHTML=L.map(([c,x,t])=>'<li><span class="chip '+c+'">'+esc(x)+'</span><span>'+esc(t)+'</span></li>').join('');
+  $('foot').innerHTML=fmt('זמני הריצות הקלות הם הערכה לפי קצב של כ־'+mmss(E.easySec(today))+' לק״מ. אימון מסומן כבוצע לבד כשהוא מופיע בסטרווה באותו יום.');
+}
+function drawAll(){if(!E)return;const f=document.activeElement;if(f&&f.tagName==='INPUT'&&hero.contains(f)){drawWeek();drawRuns();return}drawHero();drawWeek();drawRuns()}
+
+$('prev').addEventListener('click',()=>{ws=add(ws,-7);sel=ws;drawAll();watchWeek()});
+$('next').addEventListener('click',()=>{ws=add(ws,7);sel=ws;drawAll();watchWeek()});
+$('now').addEventListener('click',()=>{sel=today;ws=wk0(today);drawAll();watchWeek()});
+
+/* setup */
+const DEF=()=>({v:1,name:'',goal:{dist:5},goals:[],curs:[],days:[1,1,1,1,1,1,1].map(Boolean),runs:1,easyStart:5,firstRun:'E',qStart:0,
+  strength:{n:2,split:'AB',a:'פלג גוף עליון',b:'רגליים',gym:''},sports:[],hr:{max:null,zones:null},track:{has:false,lap:400,name:'',open:Array(7).fill(true)},route:'',start:null,overrides:{}});
+let F=null,easyTouched=false;
+function chipsHTML(arr){return DAYS.map((n,i)=>'<button type="button" data-d="'+i+'" aria-pressed="'+!!arr[i]+'">'+n+'</button>').join('')}
+function openSetup(){
+  F=JSON.parse(JSON.stringify(C||DEF()));easyTouched=!!C;
+  $('setTitle').textContent=C?'ההגדרות שלך':'בונים לך תוכנית';
+  $('cancelSet').hidden=!C;$('saveSet').textContent=C?'שמור ועדכן את התוכנית':'שמור ובנה תוכנית';
+  $('fName').value=F.name||'';
+  $('fGoal').value=F.goals.length?mmss(F.goals[F.goals.length-1].sec):'';
+  $('fCur').value=F.curs.length?mmss(F.curs[F.curs.length-1].sec):'';
+  $('fEasy').value=F.easyStart;$('fRuns').value=F.runs;$('fStrN').value=F.strength.n;$('fGym').value=F.strength.gym||'';
+  $('fA').value=F.strength.a||'';$('fB').value=F.strength.b||'';
+  $('fMax').value=F.hr.max||'';$('fZman').checked=!!F.hr.zones;
+  ['z0','z1','z2','z3'].forEach((z,i)=>$(z).value=F.hr.zones?F.hr.zones[i]:'');
+  $('fTrack').checked=!!F.track.has;$('fLap').value=F.track.lap||400;$('fTName').value=F.track.name||'';$('fRoute').value=F.route||'';
+  $('fFirst').value=F.firstRun;$('fQs').value=F.qStart;$('sfErr').textContent='';
+  screen('setup');
+  drawForm();window.scrollTo(0,0);
+}
+function drawForm(){
+  $('fDist').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===+F.goal.dist)));
+  $('fSplit').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===F.strength.split)));
+  $('fDays').innerHTML=chipsHTML(F.days);$('fOpen').innerHTML=chipsHTML(F.track.open);
+  $('capTxt').textContent=Math.max(LEN[F.goal.dist].cap,+F.easyStart||0);
+  $('splitBox').hidden=$('abNames').hidden=!+F.strength.n;if(+F.strength.n&&F.strength.split==='F')$('abNames').hidden=true;
+  $('zones').hidden=!F.hr.zones;$('trackBox').hidden=!F.track.has;$('noTrackHint').hidden=!!F.track.has;
+  $('fGoal').placeholder=F.goal.dist==10?'50:00':'24:00';$('fCur').placeholder=F.goal.dist==10?'53:00':'25:30';
+  const zz=F.hr.zones||(+F.hr.max?[.64,.79,.87,.945].map(f=>Math.floor(f*F.hr.max)):null);
+  $('zHint').textContent=zz?'אזור 2 לריצה קלה: '+(zz[0]+1)+'–'+zz[1]+'. בהתאוששות בחזרות מחכים שהדופק ירד ל־'+(zz[2]+1)+'.':'בלי דופק, ההנחיות יהיו לפי קצב ומאמץ.';
+  $('fSports').innerHTML=F.sports.map((s,i)=>'<div class="sport" data-i="'+i+'"><div class="two"><label>שם הענף<input data-k="name" value="'+esc(s.name)+'" placeholder="איגרוף תאילנדי"></label><label>הערה (לא חובה)<input data-k="note" value="'+esc(s.note||'')+'" placeholder="אימון ערב"></label></div><label>קוד ביומן (עד 3 אותיות באנגלית)<input data-k="code" dir="ltr" maxlength="3" value="'+esc(s.code||'')+'" placeholder="'+esc(sportCode({name:s.name}))+'"></label><p class="lab">באילו ימים</p><div class="chips">'+chipsHTML(DAYS.map((_,d)=>(s.days||[]).includes(d)))+'</div><label class="check"><input type="checkbox" data-k="legs"'+(s.legs?' checked':'')+'> מעמיס על הרגליים</label><button type="button" class="rm">הסר ענף</button></div>').join('');
+  drawPreview();
+}
+function drawPreview(){
+  const ok=F.days.some(Boolean),SP=F.sports.filter(s=>s.name&&s.days.length);
+  const W=buildWeek(Object.assign({},F,{sports:SP}));
+  const lab=t=>{if(t==null||t==='R')return ['rest','—','מנוחה'];if(t==='M')return ['r','R',+F.runs===1?'קלה / איכות לסירוגין':'אימון איכות'];if(t==='X')return ['r','R','ריצה קלה'];
+    if(t[0]==='S'){const s=SP[+t.slice(1)];return ['mt',s?sportCode(s):'X',s?s.name:'']}
+    if(t[0]==='F')return ['a','F','גוף מלא'];return t[0]==='A'?['a','A',F.strength.a||'A']:['b','B',F.strength.b||'B']};
+  $('pvWeek').innerHTML=W.T.map((t,d)=>{const [c,x,n]=lab(t);return '<div class="day"><div class="d-top"><span class="d-name">'+DAYS[d]+'</span></div><div class="code '+c+'" aria-hidden="true">'+esc(x)+'</div><div class="d-bot"><div class="d-title">'+esc(n)+'</div></div></div>'}).join('');
+  $('pvMsg').innerHTML=(ok?W.msgs:['סמן לפחות יום פנוי אחד.']).map(m=>'<p>'+esc(m)+'</p>').join('');
+}
+$('sf').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.closest('#fDist')){F.goal.dist=+b.dataset.v;if(!easyTouched){F.easyStart=F.goal.dist===10?7:5;$('fEasy').value=F.easyStart}drawForm()}
+  else if(b.closest('#fSplit')){F.strength.split=b.dataset.v;drawForm()}
+  else if(b.closest('#fDays')){const d=+b.dataset.d;F.days[d]=!F.days[d];drawForm()}
+  else if(b.closest('#fOpen')){const d=+b.dataset.d;F.track.open[d]=!F.track.open[d];drawForm()}
+  else if(b.closest('.sport')){const i=+b.closest('.sport').dataset.i;if(b.classList.contains('rm'))F.sports.splice(i,1);else if(b.dataset.d!=null){const d=+b.dataset.d,a=F.sports[i].days;F.sports[i].days=a.includes(d)?a.filter(x=>x!==d):a.concat(d).sort()}drawForm()}
+  else if(b.id==='addSport'){F.sports.push({name:'',days:[],legs:true,note:''});drawForm()}
+  else if(b.id==='cancelSet'){showApp()}
+});
+$('sf').addEventListener('input',e=>{
+  const t=e.target,v=t.value;
+  $('sfErr').textContent='';
+  if(t.closest('.sport')){const s=F.sports[+t.closest('.sport').dataset.i];if(t.dataset.k==='legs')s.legs=t.checked;else s[t.dataset.k]=v;drawPreview();return}
+  switch(t.id){
+    case 'fName':F.name=v.trim();break;
+    case 'fRuns':F.runs=+v;break;
+    case 'fEasy':F.easyStart=+v;easyTouched=true;$('capTxt').textContent=Math.max(LEN[F.goal.dist].cap,+v||0);break;
+    case 'fStrN':F.strength.n=+v;drawForm();return;
+    case 'fGym':F.strength.gym=v.trim();break;
+    case 'fA':F.strength.a=v.trim();break;
+    case 'fB':F.strength.b=v.trim();break;
+    case 'fMax':F.hr.max=+v||null;break;
+    case 'fZman':F.hr.zones=t.checked?(F.hr.max?[.64,.79,.87,.945].map(f=>Math.floor(f*F.hr.max)):[118,146,160,174]):null;['z0','z1','z2','z3'].forEach((z,i)=>$(z).value=F.hr.zones?F.hr.zones[i]:'');break;
+    case 'z0':case 'z1':case 'z2':case 'z3':F.hr.zones[+t.id[1]]=+v;break;
+    case 'fTrack':F.track.has=t.checked;break;
+    case 'fLap':F.track.lap=+v;break;
+    case 'fTName':F.track.name=v.trim();break;
+    case 'fRoute':F.route=v.trim();break;
+    case 'fFirst':F.firstRun=v;break;
+    case 'fQs':F.qStart=+v;break;
+  }
+  drawForm();
+});
+$('sf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const g=parseT($('fGoal').value),c=parseT($('fCur').value),err=[];
+  if(!g)err.push('זמן היעד חסר או לא תקין (למשל 24:00).');
+  if(!c)err.push('הזמן הנוכחי חסר או לא תקין.');
+  if(!F.days.some(Boolean))err.push('צריך לפחות יום פנוי אחד.');
+  if(!(+F.easyStart>=2))err.push('מרחק הריצה הקלה הראשונה חסר.');
+  if(F.track.has&&!(+F.track.lap>=100))err.push('אורך ההקפה חסר.');
+  if(F.hr.zones&&!(F.hr.zones.every(x=>x>60)&&F.hr.zones.every((x,i,a)=>!i||x>a[i-1])))err.push('אזורי הדופק צריכים לעלות מאזור לאזור.');
+  if(+F.strength.n&&F.strength.split==='AB'&&(!F.strength.a||!F.strength.b))err.push('תן שם לאימוני A ו־B.');
+  if(err.length){$('sfErr').textContent=err.join(' ');return}
+  const tk=key(today);
+  F.sports=F.sports.filter(s=>s.name&&s.days.length).map(s=>{const c=String(s.code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3);const o={...s};if(c)o.code=c;else delete o.code;return o});
+  if(!F.start)F.start=key(wk0(today));
+  const push=(a,s)=>{if(!a.length)return [{from:F.start,sec:s}];if(a[a.length-1].sec===s)return a;return a.filter(x=>x.from!==tk).concat({from:tk,sec:s})};
+  F.goals=push(F.goals,g);F.curs=push(F.curs,c);
+  C=F;saveSettings();showApp();
+});
+
+/* Coach */
+let sample=null,abort=null;
+const out=$('out');
+function planText(){
+  const L=[];for(let i=-7;i<14;i++){const d=add(today,i),p=planOf(d);if(!p)continue;
+    L.push(key(d)+' ('+DAYS[d.getDay()]+')'+(i===0?' [היום]':'')+': '+p.t+(p.q?' [איכות]':'')+' | '+p.d.join('; ')+(isDone(d)?' | בוצע':''))}
+  return L.join('\n');
+}
+async function recentActs(){
+  try{const r=await mcp.callTool('Strava','list_activities',{range_start:key(add(today,-21))+'T00:00:00',range_end:key(today)+'T23:59:59',use_preferred_units:true,first:40},{cache:{staleTime:120000,gcTime:600000}});
+    return ((r.payload&&r.payload.activities)||[]).map(a=>({id:a.id,date:a.start_local,type:a.sport_type,name:a.name,km:a.summary&&a.summary.distance,moving_s:a.summary&&a.summary.moving_time,pace:a.summary&&a.summary.avg_pace_display,relative_effort:a.summary&&a.summary.relative_effort}));
+  }catch(e){return null}
+}
+async function ask(q){
+  if(!sample||!E||!q.trim())return;
+  if(abort)abort.abort();abort=new AbortController();
+  $('askBtn').disabled=true;$('outNote').hidden=true;out.className='out busy';out.textContent='חושב…';
+  const ra=mcp?await recentActs():null;
+  const mo=[];for(let i=13;i>=0;i--){const k=key(add(today,-i)),m=S.morning[k];if(m)mo.push(k+': '+(m.rhr?'דופק במנוחה '+m.rhr:'')+(m.sleep?(m.rhr?', ':'')+'שינה '+({good:'טובה',ok:'בינונית',bad:'גרועה'})[m.sleep]:''))}
+  const tests=Object.entries(S.tests).map(([d,s])=>d+': '+mmss(s)).join(', ');
+  const sys=E.profile()+'\n\nהתוכנית (שבוע אחורה ושבועיים קדימה):\n'+planText()+(tests?'\n\nתוצאות מבחנים: '+tests:'')+(mo.length?'\n\nמדדי בוקר שהמתאמן הזין (14 ימים):\n'+mo.join('\n')+'\nאם הדופק במנוחה גבוה ב־7 ומעלה מהממוצע, או שהשינה גרועה, שקול להקל על אימון האיכות.':'')+'\n\n'+
+  'פעילויות מסטרווה ב־21 הימים האחרונים:\n'+(ra?JSON.stringify(ra):'לא זמין')+'\n\n'+
+  'אפשר לקרוא לכלי run_details עם id של פעילות כדי לקבל דופק ולאפים.\n\nהשאלה: '+q;
+  const tools=mcp?[{name:'run_details',description:'דופק ממוצע ומקסימלי ולאפים של פעילות אחת מסטרווה',inputSchema:{type:'object',properties:{activity_id:{type:'string'}},required:['activity_id']},
+    execute:async({activity_id})=>{const r=await mcp.callTool('Strava','get_activity_performance',{activity_id:String(activity_id)},{cache:{staleTime:3600000,gcTime:86400000}});const p=r.payload||{};
+      return {avg_hr:p.average_heartrate,max_hr:p.max_heartrate,laps:(p.laps||[]).slice(0,30).map(l=>({s:l.elapsed_time,m:Math.round(l.distance),hr:l.avg_hr&&Math.round(l.avg_hr),max:l.max_hr}))}}}]:[];
+  try{
+    const r=await sample(sys,{onText:({text})=>{out.className='out';out.textContent=text},signal:abort.signal,tools,cache:false,modelTier:'default'});
+    out.className='out';out.textContent=r.text+(r.truncated?'\n…(התשובה נקטעה)':'');$('outNote').hidden=!DEMO;
+  }catch(e){
+    out.className='out';
+    if(e&&e.code==='not_granted'){$('coachBand').hidden=true}
+    else if(e&&e.code==='rate_limited')out.textContent='יותר מדי שאלות ברגע. נסה שוב בעוד דקה.';
+    else if(!(e&&e.name==='AbortError'))out.textContent=(e&&e.text)?e.text:'לא הצלחתי לקבל תשובה. נסה שוב.';
+  }finally{$('askBtn').disabled=false}
+}
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{$('askIn').value=b.dataset.q;ask(b.dataset.q)}));
+$('askForm').addEventListener('submit',e=>{e.preventDefault();ask($('askIn').value)});
+$('openSet').addEventListener('click',openSetup);
+{let armed=null;const rb=$('resetDemo');rb.addEventListener('click',()=>{
+  if(!DEMO)return;
+  if(!armed){rb.textContent='לחץ שוב לאיפוס';armed=setTimeout(()=>{armed=null;rb.textContent='אפס הדגמה'},3000);return}
+  clearTimeout(armed);const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('demo_'))ks.push(k)}
+  ks.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload();
+})}
+
+/* start: local first, then cloud per user */
+function startLocal(){
+  const st=LS.get('train-state');if(st)S={done:st.done||{},swaps:st.swaps||{},tests:st.tests||{},morning:st.morning||{}};
+  const c=LS.get('train-settings');if(c){C=c;showApp()}else openSetup();
+}
+(async()=>{
+  const Cl=DEMO?DemoPlatform:window.claude;
+  if(DEMO){$('demoTag').hidden=false;$('resetDemo').hidden=false;document.title='TEEP · הדגמה'}
+  Cl.use('sample').then(s=>{sample=s;if(!s)$('coachBand').hidden=true});
+  Cl.use('mcp').then(m=>{mcp=m;if(m)watchWeek();else setStrava('','סטרווה: לא זמין בתצוגה הזאת')});
+  let db=null,id=null;
+  try{const [d,u]=await Promise.all([Cl.use('db'),Cl.use('user')]);db=d;id=u?await u.id():null}catch(e){}
+  if(!db||!id){startLocal();return}
+  setRef=db.doc('data/users/'+id+'/settings');stRef=db.doc('data/users/'+id+'/state');
+  let gotSet=false;
+  const timer=setTimeout(()=>{if(!gotSet){setSync('bad','שמירה בענן: לא זמינה כרגע');setRef=stRef=null;startLocal()}},10000);
+  stRef.onSnapshot(snap=>{
+    if(snap.exists){const v=snap.data()||{};S={done:{...(v.done||{})},swaps:{...(v.swaps||{})},tests:{...(v.tests||{})},morning:{...(v.morning||{})}};LS.set('train-state',S)}
+    if(E&&!$('app').hidden)drawAll();
+  },()=>{});
+  setRef.onSnapshot(snap=>{
+    const first=!gotSet;gotSet=true;clearTimeout(timer);setSync('ok',DEMO?'שמירה: בדפדפן הזה':'שמירה: מסונכרן בין מכשירים');
+    if(snap.exists){C=snap.data();LS.set('train-settings',C);if($('setupZone').hidden||first){showApp()}}
+    else if(first)openSetup();
+  },()=>{clearTimeout(timer);setRef=stRef=null;setSync('bad','שמירה בענן נכשלה, נשמר במכשיר');if(!gotSet){gotSet=true;startLocal()}});
+})();
+}
+</script>
+</body>
+</html>
