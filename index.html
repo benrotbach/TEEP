@@ -326,7 +326,7 @@ input,select,textarea{font-size:16px}
       <div class="navrow">
         <nav class="nav" aria-label="ניווט שבוע"><button type="button" id="prev">&rarr; שבוע קודם</button><button type="button" id="now">היום</button><button type="button" id="next">שבוע הבא &larr;</button></nav>
         <span class="sp"></span>
-        <nav class="nav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="openSet">הגדרות</button></nav>
+        <nav class="nav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="toCal" hidden>ייצוא ליומן</button><button type="button" id="openSet">הגדרות</button></nav>
       </div>
       <section>
         <div class="sec-h"><b id="dayLbl">היום</b><span>01</span></div>
@@ -1096,6 +1096,35 @@ async function ask(q){
 }
 document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{$('askIn').value=b.dataset.q;ask(b.dataset.q)}));
 $('askForm').addEventListener('submit',e=>{e.preventDefault();ask($('askIn').value)});
+/* calendar export: next 4 weeks as an .ics file (all-day events, reminder at 07:00) */
+let dl=null;
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function icsFold(line){const enc=new TextEncoder();let out='',cur='',n=0;for(const ch of line){const b=enc.encode(ch).length;if(n+b>(out?74:75)){out+=cur+'\r\n ';cur='';n=0}cur+=ch;n+=b}return out+cur}
+function icsText(){
+  const ymd=d=>key(d).replace(/-/g,''),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TEEP//Training Planner//HE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:TEEP'];
+  let n=0;
+  for(let i=0;i<28;i++){
+    const d=add(today,i),p=planOf(d);if(!p||p.c==='rest')continue;
+    const sum='TEEP · '+p.t,desc=[p.s,...(p.d||[]),p.note].filter(Boolean).join('\n');
+    L.push('BEGIN:VEVENT','UID:teep-'+ymd(d)+'@teep','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(add(d,1)),
+      'SUMMARY:'+icsEsc(sum),'DESCRIPTION:'+icsEsc(desc),'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(sum),'TRIGGER:PT7H','END:VALARM','END:VEVENT');
+    n++;
+  }
+  L.push('END:VCALENDAR');
+  return {txt:L.map(icsFold).join('\r\n')+'\r\n',n};
+}
+{let busy=false;const cb=$('toCal');cb.addEventListener('click',async()=>{
+  if(busy||!E)return;busy=true;
+  const {txt,n}=icsText(),done=m=>{cb.textContent=m;setTimeout(()=>{cb.textContent='ייצוא ליומן';busy=false},2500)};
+  if(!n){done('אין אימונים');return}
+  try{
+    if(DEMO){const u=URL.createObjectURL(new Blob([txt],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='TEEP.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+    else await dl.save({filename:'TEEP.ics',data:txt});
+    done('נשמר ✓');
+  }catch(e){const c=e&&e.code;if(c==='declined')done('בוטל');else{done('לא זמין כאן');if(c!=='rate_limited')cb.hidden=true}}
+})}
 $('openSet').addEventListener('click',openSetup);
 {let armed=null;const rb=$('resetDemo');rb.addEventListener('click',()=>{
   if(!DEMO)return;
@@ -1113,6 +1142,7 @@ function startLocal(){
   const Cl=DEMO?DemoPlatform:window.claude;
   if(DEMO){$('demoTag').hidden=false;$('resetDemo').hidden=false;document.title='TEEP · הדגמה'}
   Cl.use('sample').then(s=>{sample=s;if(!s)$('coachBand').hidden=true});
+  if(DEMO)$('toCal').hidden=false;else Cl.use('downloads').then(d=>{dl=d;$('toCal').hidden=!d}).catch(()=>{});
   Cl.use('mcp').then(m=>{mcp=m;if(m)watchWeek();else setStrava('','סטרווה: לא זמין בתצוגה הזאת')});
   let db=null,id=null;
   try{const [d,u]=await Promise.all([Cl.use('db'),Cl.use('user')]);db=d;id=u?await u.id():null}catch(e){}
