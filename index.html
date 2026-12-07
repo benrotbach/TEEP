@@ -623,6 +623,7 @@ function screen(m){$('loading').hidden=m!=='loading';$('appTop').hidden=m!=='app
 /* ===== platform adapter: real Claude capabilities inside Claude, demo stand-ins outside ===== */
 const DEMO=!(window.claude&&typeof window.claude.use==='function');
 const KP=DEMO?'demo_':'';
+if(DEMO&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 const DEMO_UID='demo';
 const PRESETS=[...document.querySelectorAll('.presets button')].map(b=>b.dataset.q);
 function rng(seed){let a=0;for(const ch of String(seed))a=(a*31+ch.charCodeAt(0))|0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
