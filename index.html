@@ -110,6 +110,16 @@ input,select,textarea{font-size:16px}
 .t-det ul{display:grid;gap:6px;font-size:17px;color:var(--ink-d)}
 .t-det li{position:relative;padding-inline-start:20px}
 .t-det li:before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:8px;height:8px;background:var(--accent)}
+.watch{border-top:1px solid var(--line-d);padding-top:12px;font-size:15px;color:var(--ink-d)}
+.watch .lab{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--muted-d)}
+.watch .w-how{font-size:13px;color:var(--muted-d);margin:4px 0 10px}
+.watch ol{list-style:none;margin:0;padding:0;counter-reset:w;display:grid;gap:8px}
+.t-det .watch>ol>li{counter-increment:w;position:relative;padding-inline-start:26px}
+.t-det .watch>ol>li:before{content:counter(w);position:absolute;inset-inline-start:0;top:.1em;width:18px;height:18px;background:none;border:1px solid var(--accent);color:var(--accent);font-family:var(--f-mono);font-size:11px;line-height:16px;text-align:center}
+.watch ol ol{margin-top:6px;gap:4px;border-inline-start:2px solid var(--line-d-strong);padding-inline-start:12px}
+.t-det .watch ol ol li{padding-inline-start:0}
+.t-det .watch ol ol li:before{content:none}
+.watch .w-a{color:var(--muted-d)}
 .t-det .note{font-size:15px;color:var(--ink-d);border-inline-start:2px solid var(--accent);padding-inline-start:12px}
 .panel{border-top:1px solid var(--line-d);padding-top:12px;font-size:15px;color:var(--ink-d);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .panel b{font-weight:700}
@@ -548,7 +558,8 @@ function makeEngine(C){
     return t;
   }
   function easy(km,d){const es=easySec(d);return {c:'run',chip:'ריצה קלה',t:'ריצה קלה '+km+' ק״מ',s:Z?'דופק עד '+Z[1]:'קצב שיחה',
-    d:[km+' ק״מ בפארק או ברחוב',Z?'דופק '+(Z[0]+1)+'–'+Z[1]+' לאורך כל הריצה':'קצב נוח שמאפשר לדבר לאורך כל הריצה','כ־'+Math.round(km*es/60)+' דקות (הערכה)']}}
+    d:[km+' ק״מ בפארק או ברחוב',Z?'דופק '+(Z[0]+1)+'–'+Z[1]+' לאורך כל הריצה':'קצב נוח שמאפשר לדבר לאורך כל הריצה','כ־'+Math.round(km*es/60)+' דקות (הערכה)'],
+    w:[{n:'ריצה',g:'מרחק '+km+' ק״מ',a:Z?'דופק עד '+Z[1]:''}]}}
   function quality(i,d){
     const g=goalSec(d),gp=g/D,warm='חימום 10 דקות ריצה קלה',cool='קירור 5 דקות';
     if(i<2){
@@ -557,16 +568,19 @@ function makeEngine(C){
       const reps=Math.max(1,Math.round(tot/len)),p=gp+off;
       return {c:'run',q:1,chip:'איכות',t:reps+'×'+dist(len),s:where,d:[warm,
         reps+' חזרות של '+dist(len)+(tr?' ('+(n===1?'הקפה':n+' הקפות')+')':'')+' בקצב '+mmss(p)+(tr?', כ־'+mmss(Math.round(p*lap/1000))+' להקפה':''),
-        rec+' התאוששות, '+(i?'לאט או בהליכה':'לאט')+(Z?', עד שהדופק יורד ל־'+(Z[2]+1):''),cool]};
+        rec+' התאוששות, '+(i?'לאט או בהליכה':'לאט')+(Z?', עד שהדופק יורד ל־'+(Z[2]+1):''),cool],
+        w:[{n:'חימום',g:'זמן 10:00',a:Z?'דופק עד '+Z[1]:''},{rep:reps,s:[{n:'עבודה',g:'מרחק '+dist(len)+(tr?' ('+(n===1?'הקפה':n+' הקפות')+')':''),a:'קצב '+mmss(p-5)+'–'+mmss(p+5)+' לק״מ'},{n:'התאוששות',g:'זמן '+rec,a:''}]},{n:'קירור',g:'זמן 5:00',a:''}]};
     }
     if(i===2){
       const [tl,a,b]=L.tp,laps=tr&&tl%lap===0?' ('+tl/lap+' הקפות)':'';
       return {c:'run',q:1,chip:'איכות',t:(tl/1000)+' ק״מ בקצב',s:where,d:[warm,
         (tl/1000)+' ק״מ ברצף'+laps+' בקצב '+mmss(gp+a)+'–'+mmss(gp+b)+(tr?', כ־'+mmss(Math.round((gp+(a+b)/2)*lap/1000))+' להקפה':''),
-        Z?'דופק עד '+Z[3]:'מאמץ קשה אבל יציב, לא ספרינט',cool]};
+        Z?'דופק עד '+Z[3]:'מאמץ קשה אבל יציב, לא ספרינט',cool],
+        w:[{n:'חימום',g:'זמן 10:00',a:Z?'דופק עד '+Z[1]:''},{n:'עבודה',g:'מרחק '+(tl/1000)+' ק״מ'+laps,a:'קצב '+mmss(gp+a)+'–'+mmss(gp+b)+' לק״מ'},{n:'קירור',g:'זמן 5:00',a:''}]};
     }
     return {c:'run',q:1,chip:'מבחן',t:'מבחן '+D+' ק״מ',s:route,d:[warm,D+' ק״מ '+bi(route)+', במאמץ מלא',
-      'יעד: מתחת ל־'+mmss(g)+' ('+mmss(gp)+' לק״מ). השיא: '+mmss(curSec(d)),cool]};
+      'יעד: מתחת ל־'+mmss(g)+' ('+mmss(gp)+' לק״מ). השיא: '+mmss(curSec(d)),cool],
+      w:[{n:'חימום',g:'זמן 10:00',a:Z?'דופק עד '+Z[1]:''},{n:'מבחן',g:'מרחק '+D+' ק״מ',a:'קצב '+mmss(gp-5)+'–'+mmss(gp+5)+' לק״מ'},{n:'קירור',g:'זמן 5:00',a:''}]};
   }
   function workout(id,d){
     if(!id)return null;
@@ -861,7 +875,11 @@ function drawHero(){
   const days=weekDays();
   const opts=days.filter(d=>key(d)!==k).map(d=>'<option value="'+key(d)+'">'+esc(DAYS[d.getDay()]+' '+short(d)+' · '+(planOf(d)?nameOf(planOf(d)):'—'))+'</option>').join('');
   const inWeek=days.some(d=>key(d)===k);
-  const det=(p.d.length>1?'<ul>'+p.d.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>':'<p class="sub">'+fmt(p.d[0])+'</p>')+(p.note?'<p class="note">'+fmt(p.note)+'</p>':'');
+  const wStep=s=>'<li><b>'+esc(s.n)+'</b> · '+fmt(s.g)+(s.a?' · <span class="w-a">התראת '+fmt(s.a)+'</span>':'')+'</li>';
+  const wOne=p.w&&p.w.length===1&&!p.w[0].rep;
+  const watch=p.w?'<div class="watch"><span class="lab">לבנות בשעון</span><p class="w-how">'+(wOne?'אימון ← ריצה בחוץ ← ⋯ ← יצירת אימון ← מרחק. את התראת הדופק מוסיפים בעריכה ← התראות.':'אימון ← ריצה בחוץ ← ⋯ ← יצירת אימון ← מותאם. מוסיפים את השלבים לפי הסדר.')+'</p><ol>'+
+    p.w.map(s=>s.rep?'<li><b>חזרות ×'+s.rep+'</b><ol>'+s.s.map(wStep).join('')+'</ol></li>':wStep(s)).join('')+'</ol></div>':'';
+  const det=(p.d.length>1?'<ul>'+p.d.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>':'<p class="sub">'+fmt(p.d[0])+'</p>')+(p.note?'<p class="note">'+fmt(p.note)+'</p>':'')+watch;
   hero.innerHTML=bibOf(cls,txt,top)+
    '<div class="t-main"><div><div class="eyebrow">'+(isT?'היום · ':'')+'יום '+DAYS[sel.getDay()]+' <span class="n">'+short(sel)+'</span></div><h2>'+fmt(nameOf(p))+'</h2></div><div class="t-det">'+det+act+tres+am+'</div></div>'+
    '<div class="actions">'+(p.c==='rest'?'':'<label class="done"><span>'+(M.length?'בוצע · סטרווה':'בוצע')+'</span><input type="checkbox" id="chk" aria-label="בוצע"'+(isDone(sel)?' checked':'')+(M.length?' disabled':'')+'></label>')+
