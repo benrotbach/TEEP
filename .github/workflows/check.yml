@@ -21,3 +21,5 @@ jobs:
         run: node .github/scripts/check.js
         env:
           PRIVACY_PATTERNS: ${{ secrets.PRIVACY_PATTERNS }}
+      - name: Training rules
+        run: node .github/scripts/rules.js

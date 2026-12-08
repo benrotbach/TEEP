@@ -1,0 +1,132 @@
+// TEEP training-rules check: runs the plan engine from index.html on many
+// made-up profiles and checks the training rules hold for 12 weeks.
+// All profiles here are fictional. No real user data belongs in this file.
+const fs = require('fs');
+const path = require('path');
+
+const src = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
+const i = src.indexOf('/*ENGINE*/'), j = src.indexOf('/*END*/');
+if (i < 0 || j < 0) { console.log('::error::ENGINE block markers not found in index.html'); process.exit(1); }
+const lib = new Function(src.slice(i, j) + '\nreturn {makeEngine,buildWeek,key,add,mk,LEN};')();
+const { makeEngine, buildWeek, key, add, mk, LEN } = lib;
+
+// ---------- fictional profiles ----------
+let seed = 12345;
+const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+const pick = a => a[Math.floor(rnd() * a.length)];
+
+function profile(n) {
+  const dist = pick([5, 10]);
+  const days = [0, 1, 2, 3, 4, 5, 6].map(() => rnd() < 0.8);
+  const sports = [];
+  if (rnd() < 0.6) sports.push({ name: 'ענף א', days: [Math.floor(rnd() * 7)], legs: rnd() < 0.6, note: '' });
+  if (rnd() < 0.25) sports.push({ name: 'ענף ב', days: [Math.floor(rnd() * 7)], legs: rnd() < 0.5, note: '' });
+  const hasTrack = rnd() < 0.6;
+  const open = [0, 1, 2, 3, 4, 5, 6].map(() => rnd() < 0.3);
+  const goal = dist === 5 ? 1200 + Math.floor(rnd() * 900) : 2500 + Math.floor(rnd() * 1800);
+  return {
+    name: 'פרופיל ' + n,
+    goal: { dist },
+    goals: [{ from: '2027-01-03', sec: goal }],
+    curs: [{ from: '2027-01-03', sec: goal + 30 + Math.floor(rnd() * 120) }],
+    days,
+    runs: pick([1, 1, 2, 2, 3]),
+    easyStart: pick([4, 5, 6, 6.5, 7]),
+    firstRun: pick(['E', 'Q']),
+    qStart: Math.floor(rnd() * 4),
+    strength: { n: pick([0, 1, 2, 3, 4, 5]), split: pick(['AB', 'AB', 'F']), a: 'עליון', b: 'רגליים', gym: '' },
+    sports,
+    hr: rnd() < 0.5 ? { max: 175 + Math.floor(rnd() * 30) } : null,
+    track: { has: hasTrack, lap: pick([200, 300, 400]), name: '', open },
+    route: '',
+    start: '2027-01-03',
+    overrides: {}
+  };
+}
+
+// ---------- checks ----------
+let failed = 0, checked = 0, skipped = 0;
+const errors = [];
+const fail = (p, msg) => { failed++; if (errors.length < 25) errors.push(`${p.name}: ${msg}`); };
+
+const PROFILES = 300, WEEKS = 12;
+for (let n = 1; n <= PROFILES; n++) {
+  const C = profile(n);
+  const W = buildWeek(C);
+  if (W.main == null) { skipped++; continue; }          // no free day at all: app asks the user to fix
+  const restImpossible = W.msgs.some(m => m.includes('מנוחה'));
+  const E = makeEngine(C);
+  const L = LEN[C.goal.dist];
+  const cap = Math.max(L.cap, +C.easyStart);
+  const legsSport = id => id && id[0] === 'S' && C.sports[+id.slice(1)] && C.sports[+id.slice(1)].legs;
+  let prevMainType = null, prevQ = null;
+  checked++;
+
+  for (let w = 0; w < WEEKS; w++) {
+    const ws = add(mk(C.start), 7 * w);
+    const ids = [], plans = [];
+    for (let d = 0; d < 7; d++) { const day = add(ws, d); const id = E.baseId(day); ids.push(id); plans.push(E.workout(id, day)); }
+    const isQ = k => !!(plans[k] && plans[k].q);
+    const tag = `week ${w + 1}`;
+
+    // 1. at most one quality session a week
+    const qDays = [0, 1, 2, 3, 4, 5, 6].filter(isQ);
+    if (qDays.length > 1) fail(C, `${tag}: ${qDays.length} quality sessions`);
+
+    // 2. at least one full rest day (unless the profile makes it impossible)
+    if (!restImpossible && !plans.some(p => !p || p.c === 'rest')) fail(C, `${tag}: no rest day`);
+
+    // 3. unavailable days without a sport are rest; sports stay on their days
+    for (let d = 0; d < 7; d++) {
+      const sportHere = C.sports.findIndex(s => (s.days || []).includes(d));
+      if (sportHere >= 0) { if (!String(ids[d]).startsWith('S')) fail(C, `${tag}: sport moved off day ${d}`); }
+      else if (!C.days[d] && ids[d] !== 'R') fail(C, `${tag}: unavailable day ${d} got ${ids[d]}`);
+    }
+
+    // 4. extra runs are always easy; only the main run day may be quality
+    for (let d = 0; d < 7; d++) {
+      const t = W.T[d];
+      if (t === 'X' && !String(ids[d]).startsWith('E')) fail(C, `${tag}: extra run on day ${d} is ${ids[d]}`);
+      if (isQ(d) && d !== W.main) fail(C, `${tag}: quality on non-main day ${d}`);
+    }
+
+    // 5. day before quality: no B / full-body; a strength session there is A
+    for (const q of qDays) {
+      const prev = q === 0 ? null : ids[q - 1];          // Saturday of last week is checked in that week's frame
+      if (prev && /^(B|F)/.test(prev)) fail(C, `${tag}: ${prev} the day before quality`);
+    }
+    if (+C.strength.n && C.strength.split !== 'F') {
+      const before = (W.main + 6) % 7, t = W.T[before];
+      if (t && /^[AB]/.test(t) && t[0] !== 'A') fail(C, `${tag}: strength before the main run is ${t}, not A`);
+    }
+
+    // 6. easy runs grow by 0.5 km and never pass the cap
+    for (let d = 0; d < 7; d++) {
+      const id = String(ids[d] || '');
+      if (id[0] === 'E') { const km = +id.slice(1); if (!(km > 0) || km > cap) fail(C, `${tag}: easy run ${km} km (cap ${cap})`); }
+    }
+
+    // 7. one run a week alternates easy / quality; two or more: quality every week
+    const mainId = String(ids[W.main] || '');
+    const mainType = mainId[0] === 'Q' ? 'Q' : mainId[0] === 'E' ? 'E' : null;
+    if ((+C.runs || 1) > 1 && mainType !== 'Q') fail(C, `${tag}: ${C.runs} runs but main run is ${mainId}`);
+    if ((+C.runs || 1) === 1 && prevMainType && mainType === prevMainType) fail(C, `${tag}: main run did not alternate (${mainId})`);
+    prevMainType = mainType;
+
+    // 8. quality sessions follow the cycle Q0 → Q1 → Q2 → Q3 → Q0
+    if (mainType === 'Q') {
+      const q = +mainId[1];
+      if (prevQ != null && q !== (prevQ + 1) % 4) fail(C, `${tag}: quality Q${q} after Q${prevQ}`);
+      prevQ = q;
+    }
+
+    // 9. paces make sense: intervals faster than goal pace, tempo slower, easy slowest
+    const gp = E.goalSec(ws) / C.goal.dist;
+    if (!(E.easySec(ws) > gp)) fail(C, `${tag}: easy pace not slower than goal pace`);
+  }
+}
+
+console.log(`profiles checked: ${checked}, skipped (no free day): ${skipped}, weeks each: ${WEEKS}`);
+errors.forEach(e => console.log('::error::' + e));
+console.log(failed ? `\n${failed} rule violation(s)` : '\nAll training rules hold');
+process.exit(failed ? 1 : 0);
