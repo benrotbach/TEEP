@@ -303,6 +303,17 @@ input,select,textarea{font-size:16px}
 .out:empty{display:none}
 .out.busy{color:var(--muted);font-family:var(--f-mono);font-size:13px}
 
+.prog{padding:56px 0 48px;border-bottom:1px solid var(--line)}
+.prog .h2x{margin-bottom:12px}
+.prog-sub{color:var(--muted);font-size:14px;margin:0 0 24px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pc{border:1px solid var(--ink);padding:18px 20px 16px;margin:0;min-width:0;display:flex;flex-direction:column}
+.pc-l{font-size:14px;font-weight:700;color:var(--ink)}
+.pc-v{font-size:44px;font-weight:500;line-height:1.05;letter-spacing:-.03em;margin:8px 0 4px;text-align:right;color:var(--ink)}
+.pc-s{font-size:13px;color:var(--muted);line-height:1.5}
+.pc-e{font-size:14px;color:var(--muted);line-height:1.6;margin-top:16px}
+.pc svg{display:block;width:100%;height:auto;margin-top:auto;padding-top:14px;overflow:visible;direction:ltr}
+.pc svg text{font-family:var(--f-mono);font-size:10px;fill:var(--muted)}
 .cols{display:grid;grid-template-columns:7fr 5fr;gap:96px;padding:72px 0 56px}
 .h2x{font-weight:900;font-size:56px;line-height:1;letter-spacing:-.04em;margin-bottom:28px;padding-bottom:20px;border-bottom:2px solid var(--ink);display:flex;align-items:baseline;justify-content:space-between;color:var(--ink)}
 .h2x span{font-family:var(--f-mono);font-size:12px;font-weight:400;letter-spacing:.06em;color:var(--muted)}
@@ -402,6 +413,7 @@ input,select,textarea{font-size:16px}
   .ask input{font-size:18px;height:56px}
   .ask button{padding:0;font-size:20px;height:56px;width:100%}
   .cols{grid-template-columns:1fr;gap:56px;padding-top:48px}
+  .pgrid{grid-template-columns:minmax(0,1fr)}.pc-v{font-size:36px}
   .h2x{font-size:40px}
   .run{grid-template-columns:76px 1fr}.r-date .mono{font-size:24px}
   .setup .two{grid-template-columns:minmax(0,1fr)}
@@ -461,13 +473,24 @@ input,select,textarea{font-size:16px}
         <p class="out-note" id="outNote" hidden>תשובה לדוגמה במצב הדגמה</p>
       </section>
 
+      <section class="prog" id="prog">
+        <h2 class="h2x">ההתקדמות<span>04</span></h2>
+        <p class="prog-sub">מתעדכן לבד מתוצאות המבחנים, ממדדי הבוקר ומסטרווה.</p>
+        <div class="pgrid">
+          <figure class="pc" id="pcTime"></figure>
+          <figure class="pc" id="pcPace"></figure>
+          <figure class="pc" id="pcKm"></figure>
+          <figure class="pc" id="pcRhr"></figure>
+        </div>
+      </section>
+
       <section class="cols">
         <div>
-          <h2 class="h2x">הריצות הקרובות<span>04</span></h2>
+          <h2 class="h2x">הריצות הקרובות<span>05</span></h2>
           <ul id="runs"></ul>
         </div>
         <div>
-          <h2 class="h2x">הכללים<span>05</span></h2>
+          <h2 class="h2x">הכללים<span>06</span></h2>
           <ol class="rules" id="rules"></ol>
           <p class="foot" id="foot"></p>
         </div>
@@ -732,14 +755,14 @@ const DEMO_UID='demo';
 const PRESETS=[...document.querySelectorAll('.presets button')].map(b=>b.dataset.q);
 function rng(seed){let a=0;for(const ch of String(seed))a=(a*31+ch.charCodeAt(0))|0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function demoSeed(){
-  const start=key(add(wk0(today),-21));
+  const start=key(add(wk0(today),-56));
   const s={v:1,name:'רץ לדוגמה',goal:{dist:5},goals:[{from:start,sec:1500}],curs:[{from:start,sec:1570}],days:[true,true,true,true,true,true,true],runs:2,easyStart:5,firstRun:'E',qStart:2,
     strength:{n:2,split:'AB',a:'פלג גוף עליון',b:'רגליים',gym:''},sports:[{name:'מואי תאי',days:[2,4],legs:true,note:'אימון ערב',code:'MT'}],
     hr:{max:188,zones:null},track:{has:true,lap:400,name:'',open:[false,false,false,false,false,false,true]},route:'',start,overrides:{}};
-  const main=buildWeek(s).main;const testDay=add(mk(start),7+(main==null?6:main));
-  const tests={};if(testDay<today){tests[key(testDay)]=1555;s.curs.push({from:key(add(testDay,1)),sec:1555})}
+  const E0=makeEngine(s),tests={};let best=1570;
+  for(let d=mk(start);d<today;d=add(d,1)){const p=E0.workout(E0.baseId(d),d);if(p&&p.id==='Q3'){best-=12+Math.round(rng('t'+key(d))()*8);tests[key(d)]=best;s.curs.push({from:key(add(d,1)),sec:best})}}
   const morning={},R=rng('am'+key(today));
-  for(let i=7;i>=1;i--){const d=key(add(today,-i));morning[d]={rhr:52+Math.round(R()*4),sleep:i===3?'ok':'good'}}
+  for(let i=28;i>=1;i--){const d=key(add(today,-i));morning[d]={rhr:Math.round(52+i/9+R()*3),sleep:i===3?'ok':'good'}}
   return {settings:s,state:{done:{},swaps:{},tests,morning}};
 }
 /* demo db: same doc().set()/onSnapshot() shape, kept in localStorage under the demo_ prefix */
@@ -759,7 +782,7 @@ function demoActivities(){
   if(!E||!C)return {list:[],detail:null};
   const sig=JSON.stringify(C)+key(today);if(demoCache&&demoCache.sig===sig)return demoCache;
   const list=[];let detail=null,missed=false,n=0;
-  for(let i=21;i>=1;i--){
+  for(let i=56;i>=1;i--){
     const d=add(today,-i),p=E.workout(E.baseId(d),d);if(!p||p.c==='rest')continue;
     const R=rng(key(d)),id=String(9100000+i*7+(n++));
     if(p.c==='run'&&!p.q&&!missed&&i>=8&&i<=13){missed=true;continue}
@@ -896,7 +919,7 @@ function showApp(){
   E=makeEngine(C);
   screen('app');
   if(DEMO&&!demoPicked){demoPicked=true;const p0=planOf(today);if(!p0||p0.c==='rest'){for(let i=1;i<7-today.getDay();i++){const d=add(today,i),p=planOf(d);if(p&&p.c!=='rest'){sel=d;break}}}}
-  drawStatic();drawAll();watchWeek();
+  drawStatic();drawAll();watchWeek();watchProg();
 }
 
 /* Strava */
@@ -1057,6 +1080,83 @@ function drawRuns(){
   for(let i=0;i<70&&out.length<6;i++){const p=planOf(d);if(p&&p.c==='run')out.push([d,p]);d=add(d,1)}
   $('runs').innerHTML=out.map(([d,p])=>'<li class="run'+(p.q?' q':'')+'"><div class="r-date"><span class="mono">'+short(d)+'</span><small>'+DAYS[d.getDay()]+'</small></div><div class="r-body"><h3>'+fmt(p.t)+'</h3><p>'+fmt(p.d[1]||'')+'</p></div></li>').join('')||'<li class="run"><div></div><div class="r-body"><p>אין ריצות בתוכנית.</p></div></li>';
 }
+/* progress: 5k time vs goal, weekly easy pace and km from Strava, resting HR */
+const PROG_W=12;
+let progActs=null,progErr='',progUn=[],progCut=false,mcpState='wait';
+const progStart=()=>wk0(add(today,-7*(PROG_W-1)));
+function watchProg(){
+  progUn.forEach(f=>{try{f()}catch(e){}});progUn=[];
+  if(!mcp||!E)return;
+  const w0=progStart(),mid=add(w0,7*PROG_W/2),parts=[[w0,add(mid,-1)],[mid,today]],got=[null,null];
+  parts.forEach(([a,b],i)=>progUn.push(mcp.watchTool('Strava','list_activities',{range_start:key(a)+'T00:00:00',range_end:key(b)+'T23:59:59',use_preferred_units:true,first:50},ev=>{
+    if(ev.type==='data'){got[i]=(ev.result.payload&&ev.result.payload.activities)||[];progErr='';
+      if(got[0]&&got[1]){progActs=got[0].concat(got[1]);progCut=got.some(g=>g.length>=50);drawProg()}}
+    else{progErr=(ev.error&&ev.error.code)||'error';drawProg()}
+  },{refetchInterval:1800000})));
+}
+function pChart(o){
+  const W=300,H=110,P=6,B=H-22,T=8;
+  const t0=+o.x0,t1=Math.max(+o.x1,t0+864e5),X=d=>+(P+(+d-t0)/(t1-t0)*(W-2*P)).toFixed(1);
+  let lo=o.lo,hi=o.hi;if(hi-lo<2){hi+=1;lo-=1}const pv=(hi-lo)*.12;if(!o.zero)lo-=pv;hi+=pv;
+  const Y=v=>{const f=(v-lo)/(hi-lo);return +(o.inv?T+f*(B-T):T+(1-f)*(B-T)).toFixed(1)};
+  const pts=(L,step)=>{let s='',prev=null;for(const [d,v] of L){if(step&&prev!=null)s+=X(d)+','+Y(prev)+' ';s+=X(d)+','+Y(v)+' ';prev=v}return s.trim()};
+  let g='<line x1="'+P+'" y1="'+B+'" x2="'+(W-P)+'" y2="'+B+'" stroke="var(--line)"/>';
+  (o.bars||[]).forEach(b=>{const w=(W-2*P)/o.bars.length*.62,x=X(b.d)-w/2,y=Y(b.v);g+='<rect x="'+x.toFixed(1)+'" y="'+Math.min(y,B-1)+'" width="'+w.toFixed(1)+'" height="'+Math.max(1,B-y).toFixed(1)+'" fill="'+(b.on?'var(--accent)':'var(--ink)')+'"'+(b.on?' stroke="var(--ink)"':'')+'/>'});
+  (o.lines||[]).forEach(l=>{if(!l.pts.length)return;g+='<polyline points="'+pts(l.pts,l.step)+'" fill="none" stroke="'+(l.dash?'var(--muted)':'var(--ink)')+'" stroke-width="'+(l.dash?1.5:2)+'"'+(l.dash?' stroke-dasharray="4 4"':'')+'/>';
+    if(l.label){const e=l.pts[l.pts.length-1];g+='<text x="'+(W-P)+'" y="'+(Y(e[1])-5)+'" text-anchor="end">'+esc(l.label)+'</text>'}});
+  (o.dots||[]).forEach(s=>s.pts.forEach(([d,v])=>{g+=s.big?'<circle cx="'+X(d)+'" cy="'+Y(v)+'" r="4.5" fill="var(--accent)" stroke="var(--ink)"/>':'<circle cx="'+X(d)+'" cy="'+Y(v)+'" r="2" fill="var(--muted)"/>'}));
+  g+='<text x="'+P+'" y="'+(H-4)+'" text-anchor="start">'+esc(short(new Date(t0)))+'</text><text x="'+(W-P)+'" y="'+(H-4)+'" text-anchor="end">'+esc(o.end||'היום')+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||'')+'">'+g+'</svg>';
+}
+function pCard(id,label,value,sub,svg,empty){
+  const el=$(id);if(!el)return;
+  el.innerHTML='<figcaption class="pc-l">'+esc(label)+'</figcaption>'+(value!=null?'<div class="pc-v mono">'+esc(value)+'</div>':'')+(sub?'<p class="pc-s">'+fmt(sub)+'</p>':'')+(empty?'<p class="pc-e">'+fmt(empty)+'</p>':svg);
+}
+function drawProg(){
+  if(!E||!C||!$('prog'))return;
+  const w0=progStart(),st=mk(C.start),t0=st>w0?st:w0,wEnd=add(wk0(today),7),DAY=864e5;
+  /* 1. time for the goal distance: best so far, goal, tests */
+  {const D=E.D,cur=E.curSec(today),goal=E.goalSec(today);
+   const ds=[t0,today,...(C.curs||[]).concat(C.goals||[]).map(e=>mk(e.from)).filter(d=>d>t0&&d<today)].sort((a,b)=>a-b);
+   const cs=ds.map(d=>[d,E.curSec(d)]),gs=ds.map(d=>[d,E.goalSec(d)]);
+   const ts=Object.entries(S.tests||{}).filter(([k])=>k>=key(t0)&&k<=key(today)).map(([k,s])=>[mk(k),+s]).sort((a,b)=>a[0]-b[0]);
+   const all=cs.concat(gs,ts).map(p=>p[1]);
+   let nt=null;for(let i=0;i<70;i++){const d=add(today,i),p=planOf(d);if(p&&p.id==='Q3'){nt=i===0?'היום':short(d);break}}
+   const gap=Math.round(cur-goal);
+   const sub=(gap>0?'חסרות '+gap+' שניות ליעד '+mmss(goal):'מתחת ליעד '+mmss(goal)+(gap<0?' ב־'+(-gap)+' שניות':''))+(nt?' · מבחן הבא '+nt:'')+(Object.keys(S.tests||{}).length?'':' · עוד לא היה מבחן');
+   pCard('pcTime','זמן '+D+' ק״מ · השיא שלך מול היעד',mmss(cur),sub,
+     pChart({x0:t0,x1:today,lo:Math.min(...all),hi:Math.max(...all),inv:true,aria:'השיא והיעד לאורך הזמן',lines:[{pts:gs,step:true,dash:true,label:'יעד'},{pts:cs,step:true}],dots:[{pts:ts,big:true}]}));}
+  /* 2+3. Strava: weekly easy pace and weekly km */
+  const wait=mcpState==='wait'||(mcpState==='ok'&&!progActs&&!progErr);
+  const noStrava=mcpState==='none'?'סטרווה לא זמינה בתצוגה הזאת.':progErr&&!progActs?'לא הצלחתי לקרוא את סטרווה כרגע. אנסה שוב בעוד חצי שעה.':wait?'טוען מסטרווה…':null;
+  if(noStrava){pCard('pcPace','קצב ריצה קלה · ממוצע שבועי לק״מ',null,'',null,noStrava);pCard('pcKm','ק״מ ריצה בשבוע',null,'',null,noStrava)}
+  else{
+    const W=[...Array(PROG_W)].map((_,i)=>({s:add(w0,7*i),km:0,em:0,et:0}));
+    for(const a of progActs){if(!isRun(a))continue;const d=mk(String(a.start_local||'').slice(0,10)),i=Math.floor((d-w0)/(7*DAY)+1e-6);if(!(i>=0&&i<PROG_W))continue;
+      const km=+((a.summary&&a.summary.distance)||0),mt=+((a.summary&&a.summary.moving_time)||0);if(!(km>0))continue;W[i].km+=km;
+      const p=d>=st?planOf(d):null,easy=p?(p.c==='run'&&!p.q):(mt/km>E.goalSec(d)/E.D+45);if(easy&&mt>0){W[i].em+=km;W[i].et+=mt}}
+    const mid=w=>new Date(+w.s+3.5*DAY),cut=progCut?' · ייתכן שחסרות כמה פעילויות':'';
+    const pp=W.filter(w=>w.em>0).map(w=>[mid(w),w.et/w.em]);
+    if(!pp.length)pCard('pcPace','קצב ריצה קלה · ממוצע שבועי לק״מ',null,'',null,'אין ריצות קלות בסטרווה ב־12 השבועות האחרונים.');
+    else{const last=pp[pp.length-1],ref=pp[Math.max(0,pp.length-5)],n=Math.round((last[0]-ref[0])/(7*DAY)),diff=Math.round(ref[1]-last[1]);
+      const sub=pp.length<2?'צריך לפחות שבועיים של ריצות קלות כדי לראות מגמה':(diff>2?'מהיר ב־'+diff+' שניות מלפני '+n+' שבועות':diff<-2?'איטי ב־'+(-diff)+' שניות מלפני '+n+' שבועות':'יציב ב־'+n+' השבועות האחרונים');
+      const v=pp.map(p=>p[1]);
+      pCard('pcPace','קצב ריצה קלה · ממוצע שבועי לק״מ',mmss(last[1]),sub+cut,pp.length<2?'':pChart({x0:w0,x1:wEnd,end:'השבוע',lo:Math.min(...v),hi:Math.max(...v),inv:true,aria:'קצב הריצות הקלות לפי שבוע',lines:[{pts:pp}],dots:[{pts:pp.slice(0,-1)},{pts:[last],big:true}]}))}
+    if(!W.some(w=>w.km>0))pCard('pcKm','ק״מ ריצה בשבוע',null,'',null,'אין ריצות בסטרווה ב־12 השבועות האחרונים.');
+    else{const prev=W.slice(-5,-1),avg=prev.reduce((s,w)=>s+w.km,0)/prev.length;
+      pCard('pcKm','ק״מ ריצה בשבוע',W[PROG_W-1].km.toFixed(1),'השבוע · ממוצע '+avg.toFixed(1)+' ב־4 השבועות הקודמים'+cut,
+        pChart({x0:w0,x1:wEnd,end:'השבוע',lo:0,hi:Math.max(...W.map(w=>w.km)),zero:true,aria:'קילומטרים בכל שבוע',bars:W.map((w,i)=>({d:mid(w),v:w.km,on:i===PROG_W-1}))}))}
+  }
+  /* 4. resting HR from the morning check-in */
+  {const from=add(today,-7*PROG_W+1),rs=Object.entries(S.morning||{}).filter(([k,m])=>m&&m.rhr&&k>=key(from)&&k<=key(today)).map(([k,m])=>[mk(k),+m.rhr]).sort((a,b)=>a[0]-b[0]);
+   if(rs.length<3)pCard('pcRhr','דופק במנוחה',null,'',null,'מזינים דופק במנוחה בבוקר באזור "היום". אחרי 3 ימים יופיע כאן גרף.');
+   else{const av=d=>{const v=rs.filter(([x])=>x<=d&&x>add(d,-7)).map(p=>p[1]);return v.length>=3?v.reduce((s,x)=>s+x,0)/v.length:null};
+     const line=[];for(let d=rs[0][0];d<=today;d=add(d,1)){const a=av(d);if(a!=null)line.push([d,a])}
+     const now=av(today),pv=av(add(today,-7)),val=now!=null?now:rs[rs.length-1][1],diff=now!=null&&pv!=null?Math.round(now-pv):null;
+     const sub=(now!=null?'ממוצע 7 ימים':'המדידה האחרונה')+(diff==null?'':diff<0?' · פחות '+(-diff)+' מהשבוע שעבר':diff>0?' · יותר '+diff+' מהשבוע שעבר':' · כמו בשבוע שעבר');
+     const v=rs.map(p=>p[1]);
+     pCard('pcRhr','דופק במנוחה',String(Math.round(val)),sub,pChart({x0:rs[0][0],x1:today,lo:Math.min(...v),hi:Math.max(...v),aria:'דופק במנוחה וממוצע שבועי',lines:[{pts:line}],dots:[{pts:rs},{pts:line.slice(-1),big:true}]}))}}
+}
 function drawStatic(){
   $('rules').innerHTML=E.rules().map((r,i)=>'<li><span class="r-no mono">'+pad(i+1)+'</span><span>'+fmt(r)+'</span></li>').join('');
   const st=C.strength||{},L=[];
@@ -1066,7 +1166,7 @@ function drawStatic(){
   $('legend').innerHTML=L.map(([c,x,t])=>'<li><span class="chip '+c+'">'+esc(x)+'</span><span>'+esc(t)+'</span></li>').join('');
   $('foot').innerHTML=fmt('זמני הריצות הקלות הם הערכה לפי קצב של כ־'+mmss(E.easySec(today))+' לק״מ. אימון מסומן כבוצע לבד כשהוא מופיע בסטרווה באותו יום.');
 }
-function drawAll(){if(!E)return;const f=document.activeElement;if(f&&f.tagName==='INPUT'&&hero.contains(f)){drawWeek();drawRuns();return}drawHero();drawWeek();drawRuns()}
+function drawAll(){if(!E)return;const f=document.activeElement;if(f&&f.tagName==='INPUT'&&hero.contains(f)){drawWeek();drawRuns();drawProg();return}drawHero();drawWeek();drawRuns();drawProg()}
 
 $('prev').addEventListener('click',()=>{ws=add(ws,-7);sel=ws;drawAll();watchWeek()});
 $('next').addEventListener('click',()=>{ws=add(ws,7);sel=ws;drawAll();watchWeek()});
@@ -1253,7 +1353,7 @@ function startLocal(){
   if(DEMO){$('demoTag').hidden=false;$('resetDemo').hidden=false;document.title='TEEP · הדגמה'}
   Cl.use('sample').then(s=>{sample=s;if(!s)$('coachBand').hidden=true});
   if(DEMO)$('toCal').hidden=false;else Cl.use('downloads').then(d=>{dl=d;$('toCal').hidden=!d}).catch(()=>{});
-  Cl.use('mcp').then(m=>{mcp=m;if(m)watchWeek();else setStrava('','סטרווה: לא זמין בתצוגה הזאת')});
+  Cl.use('mcp').then(m=>{mcp=m;mcpState=m?'ok':'none';if(E)drawProg();if(m){watchWeek();watchProg()}else setStrava('','סטרווה: לא זמין בתצוגה הזאת')});
   let db=null,id=null;
   try{const [d,u]=await Promise.all([Cl.use('db'),Cl.use('user')]);db=d;id=u?await u.id():null}catch(e){}
   if(!db||!id){startLocal();return}
