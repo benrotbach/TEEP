@@ -1,7 +1,7 @@
 /* TEEP demo: offline support.
    Pages: network first, cached copy when offline.
-   Static files: cache first. Google Fonts: cached after first visit. */
-const VERSION = 'teep-v1';
+   Static files (fonts included): cache first. */
+const VERSION = 'teep-v2';
 const CORE = [
   './',
   './index.html',
@@ -11,7 +11,17 @@ const CORE = [
   './icon-192.png',
   './icon-512.png',
   './maskable-192.png',
-  './maskable-512.png'
+  './maskable-512.png',
+  './fonts/big-shoulders-latin-ext.woff2',
+  './fonts/big-shoulders-latin.woff2',
+  './fonts/geist-mono-latin-ext.woff2',
+  './fonts/geist-mono-latin.woff2',
+  './fonts/geist-mono-symbols2.woff2',
+  './fonts/heebo-hebrew.woff2',
+  './fonts/heebo-latin-ext.woff2',
+  './fonts/heebo-latin.woff2',
+  './fonts/heebo-math.woff2',
+  './fonts/heebo-symbols.woff2'
 ];
 
 self.addEventListener('install', e => {
@@ -50,16 +60,6 @@ async function cacheFirst(req) {
   }
 }
 
-async function staleWhileRevalidate(req) {
-  const cache = await caches.open(VERSION);
-  const hit = await cache.match(req);
-  const fresh = fetch(req).then(res => {
-    if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
-    return res;
-  }).catch(() => null);
-  return hit || (await fresh) || Response.error();
-}
-
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -69,9 +69,5 @@ self.addEventListener('fetch', e => {
     e.respondWith(networkFirst(req));
   } else if (url.origin === location.origin) {
     e.respondWith(cacheFirst(req));
-  } else if (url.hostname === 'fonts.gstatic.com') {
-    e.respondWith(cacheFirst(req));
-  } else if (url.hostname === 'fonts.googleapis.com') {
-    e.respondWith(staleWhileRevalidate(req));
   }
 });
