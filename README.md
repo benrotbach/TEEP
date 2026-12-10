@@ -8,6 +8,8 @@ Named after the *teep*, the Muay Thai front kick that controls distance and rhyt
 
 **Live demo:** https://benrotbach.github.io/TEEP/
 
+**Case study:** https://benrotbach.github.io/TEEP/case-study.html
+
 ![TEEP demo: picking a day, the watch steps, the strength suggestion, the weekly summary, the coach, the progress charts and calendar export](screenshots/demo.gif)
 
 <div dir="rtl">

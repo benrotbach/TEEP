@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEEP: PUSH FORWARD. · דף הפרויקט</title>
+<meta name="theme-color" content="#0D0C0A">
+<meta name="description" content="דף הפרויקט של TEEP: מתכנן אימונים בעברית לריצה, כוח ואומנויות לחימה. הבעיה, ההחלטות, העיצוב והתהליך.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TEEP">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="TEEP: PUSH FORWARD.">
+<meta property="og:description" content="מתכנן אימונים בעברית לריצה, כוח ואומנויות לחימה. דף הפרויקט.">
+<meta property="og:url" content="https://benrotbach.github.io/TEEP/case-study.html">
+<meta property="og:image" content="https://benrotbach.github.io/TEEP/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="author" content="בן רוטבך · Ben Rotbach">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+/* fonts served from this site (SIL Open Font License, see fonts/) */
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:700 900;font-display:swap;src:url(fonts/big-shoulders-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/heebo-hebrew.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/heebo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+/* Same system as the app: dark zone, one volt accent, paper zone. Types by letter, outline and hatch, never by colour. */
+:root{
+  --bg:#0D0C0A;--bg-2:#151411;--line-d:#2B2924;--ink-d:#EFEBE0;--muted-d:#8F8A7D;
+  --paper:#F1EFE8;--ink:#0D0C0A;--muted:#6A665C;--line:#D4CFC4;--accent:#D7FF2E;
+  --f-display:"Big Shoulders Display","Heebo",sans-serif;--f-he:"Heebo",system-ui,sans-serif;--f-mono:"Geist Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,72px);--max:1240px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-he);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+ul,ol{list-style:none}
+.n{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.mono{font-family:var(--f-mono)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.light :focus-visible{outline-color:var(--ink)}
+
+/* top bar */
+.top{background:var(--bg);color:var(--ink-d);border-bottom:1px solid var(--line-d)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:900;font-size:24px;letter-spacing:.02em;text-decoration:none}
+.brand i{width:12px;height:12px;background:var(--accent);display:inline-block}
+.top nav{display:flex;gap:6px}
+.top nav a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border:1px solid var(--line-d)}
+.top nav a.go{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+
+/* hero */
+.hero{background:var(--bg);color:var(--ink-d);padding:clamp(48px,8vw,104px) 0 clamp(56px,8vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(32px,5vw,72px);align-items:end}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;color:var(--muted-d);text-transform:uppercase;direction:ltr;text-align:right}
+.hero h1{font-family:var(--f-display);font-weight:900;font-size:clamp(120px,22vw,300px);line-height:.78;letter-spacing:-.01em;margin-top:18px;direction:ltr;text-align:right}
+.slogan{font-family:var(--f-display);font-weight:900;font-size:clamp(40px,7vw,92px);line-height:.9;color:var(--accent);margin-top:20px;direction:ltr;text-align:right;letter-spacing:.01em}
+.lede{font-size:clamp(19px,2.1vw,24px);line-height:1.5;max-width:30ch;margin-top:28px;color:var(--ink-d)}
+.meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:10px 36px;margin-top:36px;border-top:1px solid var(--line-d);padding-top:18px}
+.meta dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;color:var(--muted-d)}
+.meta dd{font-size:15px;font-weight:600}
+
+/* the bib, as in the app */
+.bib{position:relative;background:var(--accent);color:var(--bg);min-height:420px;display:flex;flex-direction:column;justify-content:space-between;padding:26px 28px 22px}
+.bib i{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--bg)}
+.bib .h1{top:11px;right:11px}.bib .h2{top:11px;left:11px}.bib .h3{bottom:11px;right:11px}.bib .h4{bottom:11px;left:11px}
+.bib .bt{font-weight:800;font-size:18px;text-align:center}
+.bib .bl{font-family:var(--f-display);font-weight:900;font-size:300px;line-height:.78;text-align:center;direction:ltr}
+.bib .bb{font-family:var(--f-mono);font-weight:600;font-size:15px;display:flex;justify-content:space-between;border-top:2px solid var(--bg);padding-top:10px;direction:ltr}
+.bib .bb span:last-child{font-family:var(--f-he);direction:rtl}
+
+/* lime cut */
+.cut{background:var(--accent);color:var(--bg)}
+.cut .wrap{display:flex;align-items:baseline;gap:18px;padding-top:16px;padding-bottom:16px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em}
+.cut b{font-family:var(--f-he);font-size:14px;letter-spacing:.01em}
+
+/* sections */
+.sec{padding:clamp(64px,9vw,120px) 0;border-bottom:1px solid var(--line)}
+.sec.dark{background:var(--bg);color:var(--ink-d);border-color:var(--line-d)}
+.h2x{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-size:clamp(36px,5vw,64px);font-weight:900;line-height:1;letter-spacing:-.02em;border-bottom:2px solid currentColor;padding-bottom:18px;margin-bottom:clamp(28px,4vw,48px)}
+.h2x span{font-family:var(--f-mono);font-size:13px;font-weight:500;letter-spacing:.06em;opacity:.6}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+.big{font-size:clamp(22px,2.4vw,30px);line-height:1.45;font-weight:600;letter-spacing:-.01em;max-width:28ch}
+.body p+p{margin-top:16px}
+.body p{max-width:58ch;color:inherit}
+.dark .body p,.dark .muted{color:var(--muted-d)}
+.muted{color:var(--muted)}
+
+/* three problem cards */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--ink);margin-top:clamp(32px,4vw,56px)}
+.trio>div{padding:24px 24px 26px;border-inline-start:1.5px solid var(--ink)}
+.trio>div:first-child{border-inline-start:0}
+.trio .code{font-family:var(--f-display);font-weight:900;font-size:96px;line-height:.85;direction:ltr;text-align:right}
+.trio .code.b{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.trio .code.mt{color:transparent;-webkit-text-stroke:2.5px var(--ink);background-image:repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 6px);-webkit-background-clip:text;background-clip:text}
+.trio h3{font-size:20px;font-weight:800;margin-top:14px}
+.trio p{font-size:15px;color:var(--muted);margin-top:6px}
+
+/* rules */
+.rules{counter-reset:r;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.rules li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line-d);font-size:17px}
+.rules li::before{content:counter(r,decimal-leading-zero);font-family:var(--f-mono);font-size:13px;color:var(--accent);padding-top:4px;direction:ltr}
+
+/* design system */
+.sys{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{border:1.5px solid var(--ink);padding:22px}
+.card h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;font-weight:500;color:var(--muted);margin-bottom:16px}
+.sw{display:flex;gap:10px}
+.sw div{flex:1}
+.sw b{display:block;height:84px;border:1px solid var(--ink)}
+.sw span{display:block;font-family:var(--f-mono);font-size:12px;margin-top:8px;direction:ltr;text-align:right}
+.sw small{display:block;font-size:13px;color:var(--muted)}
+.type p{border-top:1px solid var(--line);padding:12px 0}
+.type p:first-of-type{border-top:0;padding-top:0}
+.type .d{display:block;font-family:var(--f-display);font-weight:900;font-size:56px;line-height:.9;direction:ltr;text-align:right}
+.type .h{font-weight:800;font-size:30px;line-height:1.1}
+.type .m{display:block;font-family:var(--f-mono);font-size:22px;direction:ltr;text-align:right}
+.type small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center}
+.legend .c{height:88px;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:900;font-size:64px;line-height:1;direction:ltr}
+.legend .c.b{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.legend .c.mt{font-size:52px;color:transparent;-webkit-text-stroke:2px var(--ink);background-image:repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 6px);-webkit-background-clip:text;background-clip:text}
+.legend .c.r{flex-direction:column;gap:2px}.legend .c.r::after{content:"";width:36px;height:5px;background:var(--accent);border:1px solid var(--ink)}
+.legend .c.rest{color:#B4AFA3}
+.legend small{font-size:13px;color:var(--muted)}
+.note{margin-top:20px;font-size:15px;color:var(--muted);max-width:62ch}
+
+/* feature rows */
+.feat{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,96px);align-items:center;padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0;padding-top:0}
+.feat.flip .txt{order:2}
+.feat .k{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:var(--muted);direction:ltr;text-align:right}
+.feat h3{font-size:clamp(30px,3.6vw,46px);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:10px 0 16px}
+.feat p{max-width:46ch}
+.feat ul{margin-top:18px;display:grid;gap:8px}
+.feat li{display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:16px}
+.feat li::before{content:"";width:9px;height:9px;background:var(--accent);border:1px solid var(--ink);margin-top:9px}
+.shots{display:flex;gap:clamp(14px,2vw,24px);justify-content:center;align-items:flex-start}
+
+/* frames */
+.phone{background:#000;border-radius:44px;padding:10px;box-shadow:0 30px 60px -30px rgba(13,12,10,.55),0 0 0 1px #2B2924;flex:0 1 300px;min-width:0}
+.phone img{border-radius:34px;aspect-ratio:390/844;object-fit:cover;object-position:top;width:100%}
+.browser{border:1.5px solid var(--ink);background:#fff;box-shadow:0 30px 60px -34px rgba(13,12,10,.5);width:100%}
+.browser .bar{height:30px;border-bottom:1.5px solid var(--ink);display:flex;align-items:center;gap:6px;padding:0 12px;direction:ltr;background:var(--paper)}
+.browser .bar i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
+.browser .bar span{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-left:10px}
+.stack{display:grid;gap:18px}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line-d)}
+.nums div{padding:22px 0 20px;border-inline-start:1px solid var(--line-d);padding-inline-start:22px}
+.nums div:first-child{border-inline-start:0;padding-inline-start:0}
+.nums b{display:block;font-family:var(--f-display);font-weight:900;font-size:clamp(56px,7vw,96px);line-height:.9;color:var(--accent);direction:ltr;text-align:right}
+.nums span{display:block;font-size:15px;color:var(--muted-d);margin-top:8px}
+
+/* timeline */
+.tl{display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.tl time{font-family:var(--f-mono);font-size:14px;font-weight:600;direction:ltr;text-align:right}
+.tl h3{font-size:20px;font-weight:800;line-height:1.3}
+.tl p{font-size:16px;color:var(--muted);margin-top:4px;max-width:70ch}
+
+/* privacy list */
+.plist{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.plist div{border-top:2px solid var(--ink-d);padding-top:16px}
+.plist h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.plist p{font-size:15px;color:var(--muted-d)}
+
+/* demo gif */
+.gif{max-width:880px;margin:0 auto}
+
+/* end */
+.end{background:var(--bg);color:var(--ink-d);padding:clamp(72px,10vw,140px) 0 48px;text-align:center}
+.end .slogan{text-align:center;font-size:clamp(64px,13vw,190px);margin:0;color:var(--accent);max-width:none}
+.end p{color:var(--muted-d);margin:18px auto 0;max-width:46ch}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.cta a{height:56px;display:inline-flex;align-items:center;padding:0 26px;font-weight:800;font-size:17px;text-decoration:none;border:1.5px solid var(--ink-d)}
+.cta a.go{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.foot{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(64px,8vw,110px);padding-top:18px;border-top:1px solid var(--line-d);font-family:var(--f-mono);font-size:12px;color:var(--muted-d);letter-spacing:.06em}
+
+@media (max-width:900px){
+  .hero .wrap,.cols2,.feat,.rules,.plist{grid-template-columns:1fr}
+  .feat.flip .txt{order:0}
+  .bib{min-height:300px;max-width:420px}.bib .bl{font-size:210px}
+  .sys{grid-template-columns:1fr}
+  .nums{grid-template-columns:1fr 1fr}.nums div:nth-child(3){border-inline-start:0;padding-inline-start:0}
+  .meta{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .trio{grid-template-columns:1fr}.trio>div{border-inline-start:0;border-top:1.5px solid var(--ink)}.trio>div:first-child{border-top:0}
+  .legend{grid-template-columns:repeat(5,1fr)}.legend .c{font-size:44px;height:64px}.legend .c.mt{font-size:36px}
+  .tl li{grid-template-columns:1fr;gap:6px}
+  .top nav a:not(.go){display:none}
+  .phone{border-radius:34px;padding:7px}.phone img{border-radius:28px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="TEEP, לדמו"><i></i>TEEP</a>
+    <nav aria-label="קישורים"><a href="https://github.com/benrotbach/TEEP">הקוד ב־GitHub</a><a class="go" href="./">לדמו החי</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">CASE STUDY · 2026</p>
+      <h1>TEEP</h1>
+      <p class="slogan">PUSH FORWARD.</p>
+      <p class="lede">מתכנן אימונים בעברית למי שמשלב ריצה, כוח וענף נוסף באותו שבוע, בלי שאחד יהרוס את השני.</p>
+      <dl class="meta">
+        <div><dt>יוצר</dt><dd>בן רוטבך · <span class="n">Ben Rotbach</span></dd></div>
+        <div><dt>תפקיד</dt><dd>מוצר, עיצוב ופיתוח</dd></div>
+        <div><dt>שנה</dt><dd class="n">2026</dd></div>
+        <div><dt>סוג</dt><dd>אפליקציית ווב (PWA)</dd></div>
+        <div><dt>פלטפורמות</dt><dd>טלפון ומחשב</dd></div>
+        <div><dt>שפה</dt><dd>עברית, מימין לשמאל</dd></div>
+      </dl>
+    </div>
+    <div class="bib" aria-label="מספר החזה של TEEP: ריצת איכות ביום שבת">
+      <i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i>
+      <div class="bt">איכות</div>
+      <div class="bl" aria-hidden="true">R</div>
+      <div class="bb"><span>12.12</span><span>שבת</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="cut"><div class="wrap"><b>למה TEEP</b><span>00</span></div></div>
+
+<section class="sec light">
+  <div class="wrap cols2">
+    <p class="big">טיפ (Teep) היא הבעיטה הקדמית במואי תאי. היא לא נועדה לנצח בקרב, היא שולטת במרחק ובקצב שלו.</p>
+    <div class="body">
+      <p>זה בדיוק מה שהאפליקציה עושה לשבוע אימונים. היא דוחפת קדימה, אבל שומרת על המרחק בין אימון קשה לאימון קשה.</p>
+      <p>מכאן גם הסלוגן: <b class="n" style="font-weight:800">PUSH FORWARD.</b> להתקדם כל שבוע, בלי לשבור את הגוף בדרך.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="problem">
+  <div class="wrap">
+    <h2 class="h2x">הבעיה<span>01</span></h2>
+    <div class="cols2">
+      <p class="big">כל אפליקציה מכירה רק ענף אחד. הגוף מכיר את כולם.</p>
+      <div class="body">
+        <p>אפליקציית ריצה בונה תוכנית ריצה. אפליקציית חדר כושר רושמת משקלים. אף אחת מהן לא יודעת שאתמול היה אימון רגליים כבד, ושמחר בערב יש אימון מואי תאי.</p>
+        <p>התוצאה מוכרת: אימון איכות על רגליים עייפות, שבוע בלי יום מנוחה, ותוכנית שמתפרקת ברגע שזזים יום אחד.</p>
+      </div>
+    </div>
+    <div class="trio">
+      <div><div class="code">R</div><h3>ריצה</h3><p>מטרה של 5 או 10 ק״מ, ריצות קלות לפי דופק ואימון איכות שמתחלף במחזור.</p></div>
+      <div><div class="code b">B</div><h3>כוח</h3><p>חלוקת A/B או גוף מלא, טווח חזרות לפי מטרה, והצעה למשקל הבא.</p></div>
+      <div><div class="code mt">MT</div><h3>ענף נוסף</h3><p>מואי תאי, כדורגל או כל ענף בימים קבועים, עם סימון אם הוא מעמיס על הרגליים.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="rules">
+  <div class="wrap">
+    <h2 class="h2x">הרעיון: תוכנית אחת לפי כללים<span>02</span></h2>
+    <div class="cols2" style="margin-bottom:40px">
+      <p class="big">ממלאים פעם אחת מטרה, ימים פנויים וענפים. המנוע בונה את השבוע לפי כללי אימון ברורים, ומסביר כל החלטה.</p>
+      <div class="body"><p>הכללים לא מסתתרים מאחורי אלגוריתם. הם כתובים באפליקציה במילים פשוטות, ונבדקים אוטומטית על 450 פרופילים שונים בכל עדכון.</p></div>
+    </div>
+    <ol class="rules">
+      <li>לא אימון רגליים יום לפני אימון איכות.</li>
+      <li>לפחות יום מנוחה מלא אחד בשבוע.</li>
+      <li>אימוני האיכות מתחלפים: חזרות קצרות, חזרות בינוניות, קצב ומבחן.</li>
+      <li>כל 4 שבועות שבוע קל: פחות נפח, אותה עוצמה.</li>
+      <li>בוקר עם דופק גבוה או לילה גרוע: היום נהיה קל יותר.</li>
+      <li>בכוח: מגיעים לראש טווח החזרות, מעלים משקל.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec light" id="design">
+  <div class="wrap">
+    <h2 class="h2x">השפה העיצובית<span>03</span></h2>
+    <div class="cols2" style="margin-bottom:48px">
+      <p class="big">ההשראה: מספר חזה של מרוץ. אות גדולה, ארבעה חורים לסיכות, ותאריך בתחתית.</p>
+      <div class="body">
+        <p>כל יום באפליקציה מוצג כמספר חזה, כדי שאפשר יהיה להבין מה מחכה היום במבט אחד, גם בחדר כושר וגם עם יד רועדת אחרי אימון.</p>
+        <p>שני אזורים: אזור עליון כהה ל"היום", ופס ליים שחותך למסך בהיר של השבוע, ההתקדמות והמאמן.</p>
+      </div>
+    </div>
+    <div class="sys">
+      <div class="card">
+        <h3>COLOR</h3>
+        <div class="sw">
+          <div><b style="background:#0D0C0A"></b><span>#0D0C0A</span><small>דיו</small></div>
+          <div><b style="background:#F1EFE8"></b><span>#F1EFE8</span><small>נייר</small></div>
+          <div><b style="background:#D7FF2E"></b><span>#D7FF2E</span><small>וולט</small></div>
+        </div>
+        <p class="note">צבע מבטא אחד בלבד. כל השאר ניטרלי, כדי שהעין תלך תמיד לדבר החשוב.</p>
+      </div>
+      <div class="card type">
+        <h3>TYPE</h3>
+        <p><span class="d">PUSH 5K</span><small>Big Shoulders Display · אותיות ומספרי חזה</small></p>
+        <p><span class="h">מתכנן אימונים</span><small>Heebo · כל הטקסט בעברית</small></p>
+        <p><span class="m">12.12 · 5:07</span><small>Geist Mono · תאריכים, קצבים ונתונים</small></p>
+      </div>
+      <div class="card">
+        <h3>WORKOUT TYPES</h3>
+        <div class="legend">
+          <div><div class="c">A</div><small>כוח עליון</small></div>
+          <div><div class="c b">B</div><small>רגליים</small></div>
+          <div><div class="c mt">MT</div><small>מואי תאי</small></div>
+          <div><div class="c r">R</div><small>ריצה</small></div>
+          <div><div class="c rest">—</div><small>מנוחה</small></div>
+        </div>
+        <p class="note">סוג האימון מזוהה לפי אות, קו מתאר וקווקוו, אף פעם לא לפי צבע. ככה זה עובד גם לעיוורי צבעים וגם בהדפסה בשחור לבן.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:32px">ועברית אמיתית: מספרים, טווחים כמו 5:07–5:12 וקצבים מבודדים בכיוון הנכון, כדי שטווח לא יתהפך באמצע משפט מימין לשמאל.</p>
+  </div>
+</section>
+
+<section class="sec light" id="product">
+  <div class="wrap">
+    <h2 class="h2x">המוצר<span>04</span></h2>
+
+    <div class="feat">
+      <div class="txt">
+        <p class="k">01 · TODAY</p>
+        <h3>היום, ומה לבנות בשעון</h3>
+        <p>מספר החזה של היום, ההנחיות במילים, והשלבים מוכנים להעתקה לאימון מותאם בשעון: חימום, עבודה וקירור, עם התראות קצב ודופק.</p>
+        <ul><li>הקצבים מחושבים מזמן היעד</li><li>אורך החזרות מעוגל לפי אורך ההקפה במגרש</li><li>אימון מסומן כבוצע לבד כשהוא מופיע בסטרווה</li></ul>
+      </div>
+      <div class="shots"><div class="phone"><img src="screenshots/cs-quality.png" width="780" height="1688" loading="lazy" alt="מסך היום בטלפון: מספר חזה עם האות R, ריצת קצב של 3 ק״מ ושלבים לשעון"></div></div>
+    </div>
+
+    <div class="feat flip">
+      <div class="txt">
+        <p class="k">02 · WEEK</p>
+        <h3>שבוע אחד, כל הענפים</h3>
+        <p>כל ימי השבוע בשורה אחת, עם האות של כל אימון. מתחת, סיכום שמתעדכן לבד: כמה בוצע, כמה ק״מ מול השבוע הקודם, שיאים בכוח, ומה מחכה בשבוע הבא.</p>
+        <ul><li>החלפת ימים בלי לשבור את הכללים</li><li>התרעה כשמשהו לא מסתדר, למשל רגליים לפני איכות</li></ul>
+      </div>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>teep</span></div><img src="screenshots/week.png" width="1138" height="734" loading="lazy" alt="השבוע במחשב: שבעה ימים עם אותיות האימונים, ומתחת סיכום השבוע"></div>
+    </div>
+
+    <div class="feat">
+      <div class="txt">
+        <p class="k">03 · STRENGTH</p>
+        <h3>כוח שיודע מה הלאה</h3>
+        <p>אחרי כל אימון האפליקציה מציעה את הבא: עוד חזרה, או משקל גבוה יותר כשמגיעים לראש הטווח. ההצעה מתחשבת גם בריצה: יום לפני אימון איכות, הרגליים מקבלות סט אחד פחות.</p>
+        <ul><li>שלוש מטרות: מסה ונפח, כוח מרבי, סיבולת</li><li>היסטוריה לכל תרגיל, עם השיא מסומן</li><li>סטים יורדים נשמרים כמו שעשית אותם</li></ul>
+      </div>
+      <div class="shots"><div class="phone"><img src="screenshots/mobile.png" width="780" height="1688" loading="lazy" alt="יום כוח בטלפון: הצעה לאימון הבא עם משקל וחזרות לכל תרגיל"></div></div>
+    </div>
+
+    <div class="feat flip">
+      <div class="txt">
+        <p class="k">04 · GYM MODE</p>
+        <h3>מצב חדר כושר</h3>
+        <p>מסך אחד, כפתורים גדולים, יד אחת. משנים משקל וחזרות בלחיצה, לוחצים "סיימתי סט", וטיימר המנוחה מתחיל לבד לפי המטרה. בסוף המנוחה המסך מהבהב.</p>
+        <ul><li>כל סט נשמר מיד, אפשר לסגור ולחזור</li><li>בסוף, היומן כבר מלא</li><li>מי שרושם באפליקציה אחרת יכול לכבות את זה</li></ul>
+      </div>
+      <div class="shots"><div class="phone"><img src="screenshots/cs-gym-set.png" width="780" height="1688" loading="lazy" alt="מצב חדר כושר: לחיצת חזה, משקל וחזרות עם כפתורי פלוס ומינוס וכפתור סיימתי סט"></div><div class="phone"><img src="screenshots/cs-gym-rest.png" width="780" height="1688" loading="lazy" alt="טיימר מנוחה גדול עם הסט הבא מתחתיו"></div></div>
+    </div>
+
+    <div class="feat">
+      <div class="txt">
+        <p class="k">05 · COACH</p>
+        <h3>מאמן שמכיר את התוכנית</h3>
+        <p>המאמן מבוסס Claude ומקבל את כל ההקשר: התוכנית, הריצות מסטרווה, יומן הכוח, מדדי הבוקר והשבוע הקל. שואלים במילים, או לוחצים על שאלה מוכנה כמו "סכם לי את השבוע".</p>
+        <ul><li>נתוני המשתמש נכנסים כמידע בלבד, לא כהוראות</li><li>בדמו: תשובות לדוגמה מנתונים בדויים</li></ul>
+      </div>
+      <div class="shots"><div class="phone"><img src="screenshots/cs-coach.png" width="780" height="1688" loading="lazy" alt="המאמן בטלפון: סיכום השבוע, מה עשית, מה השתפר, מה פחות ומה הכי חשוב"></div></div>
+    </div>
+
+    <div class="feat flip">
+      <div class="txt">
+        <p class="k">06 · PROGRESS</p>
+        <h3>התקדמות, וקיצורי דרך</h3>
+        <p>גרפים שעונים על שאלה אחת כל אחד: כמה חסר ליעד, האם הריצה הקלה נהיית מהירה יותר, כמה ק״מ בשבוע, איך הדופק במנוחה, ומה ה־1RM המשוער בכל תרגיל.</p>
+        <ul><li>נגיעה בגרף מראה את הפרטים</li><li>במחשב תפריט קבוע בצד, בטלפון סרגל תחתון</li></ul>
+      </div>
+      <div class="stack">
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span>teep</span></div><img src="screenshots/cs-rail.png" width="1440" height="900" loading="lazy" alt="מסך ההתקדמות במחשב עם תפריט קיצורי הדרך בצד ימין"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="numbers">
+  <div class="wrap">
+    <h2 class="h2x">במספרים<span>05</span></h2>
+    <div class="nums">
+      <div><b>3</b><span>ענפים בשבוע אחד: ריצה, כוח וענף נוסף</span></div>
+      <div><b>450</b><span>פרופילים שנבדקים מול כללי האימון בכל עדכון</span></div>
+      <div><b>1</b><span>קובץ אחד, בלי ספריות ובלי שרת לדמו</span></div>
+      <div><b>0</b><span>בקשות לשרתים חיצוניים בדמו, גם הגופנים מהאתר</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="process">
+  <div class="wrap">
+    <h2 class="h2x">התהליך<span>06</span></h2>
+    <div class="cols2" style="margin-bottom:36px">
+      <p class="big">בניתי את TEEP לעצמי, ובדקתי כל גרסה על השבוע האמיתי שלי.</p>
+      <div class="body"><p>כל פיצ'ר נולד מבעיה שעלתה באימון: הצעת משקל כי לא זכרתי מה הרמתי, שבוע קל אחרי שבוע כבד מדי, מצב חדר כושר כי הקלדה בין סטים מעצבנת. את המוצר, העיצוב והפיתוח עשיתי בעצמי, עם Claude ככלי פיתוח. האפליקציה עצמה רצה בתוך Claude עם סטרווה ומאמן חי.</p></div>
+    </div>
+    <ol class="tl">
+      <li><time>06.12</time><div><h3>גרסה ראשונה</h3><p>לו״ז שבועי לריצה, כוח ומואי תאי לפי כללים, ומספר החזה כשפה העיצובית.</p></div></li>
+      <li><time>07.12</time><div><h3>אפליקציה שאפשר להתקין</h3><p>עבודה בלי אינטרנט, אייקון למסך הבית, ייצוא ליומן, ובדיקה אוטומטית בכל עדכון.</p></div></li>
+      <li><time>08.12</time><div><h3>מהמסך לשעון</h3><p>כל ריצה מוצגת כשלבים מוכנים לאימון מותאם בשעון. בדיקת כללי האימון נכנסת לבדיקה האוטומטית.</p></div></li>
+      <li><time>09.12</time><div><h3>פרטיות והתקדמות</h3><p>הגופנים עוברים לאתר עצמו, המאמן מקבל הגנה מהוראות שמוסתרות בנתונים, ונוסף מסך התקדמות עם ארבעה גרפים.</p></div></li>
+      <li><time>10.12</time><div><h3>כוח, שילוב ומצב חדר כושר</h3><p>יומן תרגילים, מטרות כוח והצעת משקל, ריצה וכוח שמתחשבים זה בזה, שבוע קל, מדדי בוקר, היסטוריה לכל תרגיל, גיבוי, מצב חדר כושר וקיצורי דרך.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec dark" id="privacy">
+  <div class="wrap">
+    <h2 class="h2x">פרטיות ואמינות<span>07</span></h2>
+    <div class="plist">
+      <div><h3>הנתונים נשארים אצלך</h3><p>הדמו שומר רק בדפדפן. היומן יוצא כקובץ ‎.ics ולא דרך חיבור קבוע ליומן, והגיבוי הוא קובץ שמוריד המשתמש.</p></div>
+      <div><h3>בלי פרטים אישיים בקוד</h3><p>שמות, מקומות, קצבים ודופק אמיתיים לא נכנסים לקוד הפתוח. בדיקה אוטומטית עוצרת כל עדכון שמכיל אותם.</p></div>
+      <div><h3>נבדק בכל עדכון</h3><p>תחביר, קבצים חסרים, פרטיות ו־450 פרופילים של כללי אימון רצים אוטומטית לפני שגרסה עולה.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="demo">
+  <div class="wrap">
+    <h2 class="h2x">בפעולה<span>08</span></h2>
+    <div class="gif browser"><div class="bar"><i></i><i></i><i></i><span>benrotbach.github.io/TEEP</span></div><img src="screenshots/demo.gif" width="800" height="500" loading="lazy" alt="הדגמה מונפשת: בחירת יום, שלבים לשעון, הצעת משקל, סיכום שבועי, המאמן, ההתקדמות וייצוא ליומן"></div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <p class="slogan">PUSH FORWARD.</p>
+    <p>הדמו פתוח לכולם, בלי הרשמה, עם שמונה שבועות של נתונים בדויים.</p>
+    <div class="cta"><a class="go" href="./">לנסות את TEEP</a><a href="https://github.com/benrotbach/TEEP">הקוד ב־GitHub</a></div>
+    <div class="foot"><span>TEEP · בן רוטבך</span><span class="n">Ben Rotbach · 2026</span></div>
+  </div>
+</section>
+
+</body>
+</html>
