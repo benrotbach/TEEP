@@ -8,7 +8,7 @@ Named after the *teep*, the Muay Thai front kick that controls distance and rhyt
 
 **Live demo:** https://benrotbach.github.io/TEEP/
 
-![TEEP demo: picking a day, the watch steps, the coach, the progress charts and calendar export](screenshots/demo.gif)
+![TEEP demo: picking a day, the watch steps, the strength suggestion, the weekly summary, the coach, the progress charts and calendar export](screenshots/demo.gif)
 
 <div dir="rtl">
 
@@ -42,6 +42,8 @@ TEEP הוא מתכנן אימונים בעברית, לריצה, לכוח ולע�
 - **לבנות בשעון:** בכל יום ריצה, האימון מוצג כשלבים מוכנים לאימון מותאם בשעון: חימום, חזרות עם עבודה והתאוששות, וקירור, עם התראות קצב ודופק.
 - **ייצוא ליומן:** קובץ ‎.ics עם ארבעת השבועות הקרובים, כאירועים של יום שלם עם תזכורת בבוקר.
 - **עובד בלי אינטרנט:** גרסת ההדגמה נשמרת בדפדפן אחרי הביקור הראשון ונפתחת גם אופליין.
+
+![TEEP week with the weekly summary](screenshots/week.png)
 
 ![TEEP progress charts](screenshots/progress.png)
 
