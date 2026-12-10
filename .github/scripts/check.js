@@ -90,6 +90,7 @@ if (!patterns.length) {
   if (process.env.CI) fail('PRIVACY_PATTERNS secret is missing or empty');
   else console.log('SKIP personal scan (PRIVACY_PATTERNS not set)');
 } else {
+  const authorOf = h => (h.match(/<meta name="author" content="([^"]*)"/) || [, ''])[1];
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const LETTER = 'A-Za-z\\u0590-\\u05FF';
   patterns.forEach((p, i) => {
@@ -97,6 +98,9 @@ if (!patterns.length) {
     const word = new RegExp(`^[${LETTER}\\s]+$`).test(p);
     const re = new RegExp(word ? `(?<![${LETTER}])${esc(p)}(?![${LETTER}])` : esc(p), 'g');
     for (const f of files) {
+      // The portfolio page may show the author's name: a pattern that sits inside its
+      // <meta name="author"> is allowed in case-study.html only. Everything else still fails.
+      if (f === 'case-study.html' && authorOf(read(f)).includes(p)) continue;
       const n = (read(f).match(re) || []).length;
       if (n) fail(`${f}: contains personal pattern #${i + 1} (${n}x)`);
     }
