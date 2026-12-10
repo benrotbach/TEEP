@@ -281,7 +281,7 @@ input,select,textarea{font-size:16px}
 .chip.r{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .chip.rest{border-style:dashed;border-color:#B0AA9C;color:var(--muted)}
 
-.warns{display:grid;gap:8px;margin-top:20px}
+.wsum{border:1px solid var(--ink);margin-top:20px;padding:18px 20px 16px;background:var(--paper)}.ws-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:17px;font-weight:800;color:var(--ink);padding-bottom:12px;border-bottom:1px solid var(--line)}.ws-h span{font-family:var(--f-mono);font-size:12px;font-weight:400;color:var(--muted)}.ws-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0;border-bottom:1px solid var(--line)}.ws-t{padding:14px 0 12px;padding-inline-end:12px}.ws-t+.ws-t{border-inline-start:1px solid var(--line);padding-inline-start:16px}.ws-l{font-size:13px;font-weight:700;color:var(--ink)}.ws-v{font-size:34px;font-weight:500;letter-spacing:-.03em;line-height:1.1;margin:4px 0 2px;color:var(--ink);text-align:right}.ws-v small{font-size:15px;color:var(--muted);font-weight:500;letter-spacing:0}.ws-s{font-size:12.5px;color:var(--muted);line-height:1.45}.ws-s.up{color:var(--ink);font-weight:600}.ws-ul{display:grid;gap:6px;padding:12px 0 2px;font-size:14.5px;color:var(--ink)}.ws-ul li{position:relative;padding-inline-start:20px}.ws-ul li:before{content:'';position:absolute;inset-inline-start:0;top:.55em;width:8px;height:8px;background:var(--ink)}.ws-ul li.gd:before{background:var(--accent);outline:1px solid var(--ink)}.ws-ul li.ms:before{background:transparent;outline:1px solid var(--muted)}.ws-nx{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink)}.ws-nx b{display:block;font-size:13px;margin-bottom:4px}@media (max-width:760px){.ws-g{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-t:nth-child(odd){border-inline-start:0;padding-inline-start:0}.ws-t:nth-child(n+3){border-top:1px solid var(--line)}.ws-t:last-child:nth-child(odd){grid-column:1/-1}}.warns{display:grid;gap:8px;margin-top:20px}
 .warn{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border:1px solid var(--ink);padding:12px 16px;font-size:15px;background:var(--paper)}
 .warn>span:first-child{position:relative;padding-inline-start:22px}
 .warn>span:first-child:before{content:"";position:absolute;inset-inline-start:0;top:.5em;width:10px;height:10px;background:var(--accent);outline:1px solid var(--ink)}
@@ -455,6 +455,7 @@ input,select,textarea{font-size:16px}
     <div class="wrap">
       <div class="week" id="week" aria-label="השבוע"></div>
       <ul class="legend" id="legend"></ul>
+      <section class="wsum" id="wsum" aria-label="סיכום השבוע" hidden></section>
       <section class="warns" id="warns" aria-live="polite"></section>
 
       <section class="ask-sec" id="coachBand">
@@ -949,7 +950,7 @@ function matched(d,p){
   if(p.c==='mt')return L.filter(a=>!isRun(a)&&!isGym(a)&&a.sport_type!=='Walk');
   return [];
 }
-const isDone=d=>!!S.done[key(d)]||matched(d,planOf(d)).length>0;
+const isDone=d=>{if(S.done[key(d)])return true;const p=planOf(d);return matched(d,p).length>0||!!(p&&(p.c==='a'||p.c==='b')&&((S.lifts||{})[key(d)]||[]).length)};
 function watchWeek(){
   if(!mcp||!E)return;
   if(unwatch){unwatch();unwatch=null}
@@ -1115,7 +1116,56 @@ function drawWeek(){
       (isDone(d)?'<div class="d-ok">✓ '+(M.length?'בוצע · סטרווה':'בוצע')+'</div>':'')+(S.swaps[k]?'<div class="d-mv">הוזז</div>':'')+'</div></div>';
   }).join('');
   week.querySelectorAll('.day').forEach(b=>{const go=()=>{sel=add(ws,+b.dataset.i);drawHero();drawWeek();const n=week.querySelector('.day[data-i="'+b.dataset.i+'"]');if(n&&document.activeElement===document.body)n.focus({preventScroll:true})};b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
-  drawWarns();
+  drawWarns();drawSum();
+}
+/* weekly summary: what was done, what improved, what comes next */
+const actDay=a=>String(a.start_local||'').slice(0,10);
+function weekKm(w0,L){if(!L)return null;const a=key(w0),b=key(add(w0,6));return L.filter(x=>isRun(x)&&actDay(x)>=a&&actDay(x)<=b).reduce((t,x)=>t+(+((x.summary||{}).distance)||0),0)}
+function liftBests(w0){
+  const a=key(w0),b=key(add(w0,6)),best={},out=[];
+  for(const [d,L] of Object.entries(S.lifts||{}).sort((x,y)=>x[0]<y[0]?-1:1)){
+    for(const e of L){const v=e.w>0?e1rm(e):e.r,o=best[e.n];
+      if(d>=a&&d<=b&&o!=null&&v>o.v+1e-9){const i=out.findIndex(x=>x.n===e.n);if(i>=0)out.splice(i,1);out.push({n:e.n,e})}
+      if(o==null||v>o.v)best[e.n]={v}}}
+  return out;
+}
+function drawSum(){
+  const el=$('wsum');if(!el||!E)return;
+  const days=weekDays(),cur=key(ws)===key(wk0(today));
+  if(ws>today||!days.some(d=>planOf(d))){el.hidden=true;el.innerHTML='';return}
+  const past=d=>d<today||(key(d)===key(today)&&isDone(d));
+  let plan=0,done=0,sp=0,sd=0;const miss=[];let q=null;
+  for(const d of days){const p=planOf(d);if(!p||p.c==='rest'||!past(d))continue;
+    plan++;const ok=isDone(d);if(ok)done++;else miss.push((p.c==='run'?(p.q?'אימון האיכות':'ריצה קלה'):p.c==='mt'?nameOf(p):p.c==='a'||p.c==='b'?'כוח '+codeOf(p)[1]:nameOf(p))+' ('+DAYS[d.getDay()]+')');
+    if(p.c==='a'||p.c==='b'){sp++;if(ok)sd++}
+    if(p.q)q={p,ok,d}}
+  const T=[],G=[],M=[];
+  T.push(['אימונים',done+'<small>/'+plan+'</small>',plan?(done===plan?'כל מה שתוכנן'+(cur?' עד היום':''):'בוצעו מתוך '+plan+(cur?' עד היום':'')):'עוד אין אימונים שעברו','']);
+  const km=weekKm(ws,Object.values(acts).flat()),pk=weekKm(add(ws,-7),progActs);
+  if(mcp&&(E.runOn!==false||km>0)){const dk=pk==null?null:km-pk;
+    T.push(['ריצה',km.toFixed(1)+'<small> ק״מ</small>',dk==null?'לפי סטרווה':Math.abs(dk)<0.05?'כמו בשבוע הקודם':(dk>0?'עוד ':'פחות ')+Math.abs(dk).toFixed(1)+' ק״מ מהשבוע הקודם',dk>0.05?'up':''])}
+  const LB=liftBests(ws);
+  if(sp||LB.length)T.push(['כוח',sd+'<small>/'+sp+'</small>',LB.length?LB.length+(LB.length>1?' שיאים חדשים':' שיא חדש'):'אימוני כוח',LB.length?'up':'']);
+  const mo=days.map(d=>S.morning[key(d)]).filter(Boolean),rh=mo.filter(m=>m.rhr).map(m=>m.rhr);
+  if(rh.length){const avg=Math.round(rh.reduce((a,b)=>a+b,0)/rh.length),bs=[];for(let i=1;i<=14;i++){const m=S.morning[key(add(ws,-i))];if(m&&m.rhr)bs.push(m.rhr)}
+    const b=bs.length>=3?Math.round(bs.reduce((a,c)=>a+c,0)/bs.length):null;
+    T.push(['דופק במנוחה',String(avg),b==null?'ממוצע השבוע':avg===b?'כמו בשבועיים הקודמים':(avg<b?'נמוך ב־'+(b-avg)+' מהשבועיים הקודמים, סימן טוב':'גבוה ב־'+(avg-b)+' מהשבועיים הקודמים'),b!=null&&avg<b?'up':''])}
+  else if(mo.length){const g=mo.filter(m=>m.sleep==='good').length;T.push(['שינה',g+'<small>/'+mo.length+'</small>','לילות טובים',''])}
+  for(const x of LB)G.push('שיא חדש ב'+x.n+': '+liftTxt(x.e).replace(/ · \d+ סטים$/,''));
+  if(q&&q.ok)G.push('אימון האיכות בוצע: '+nameOf(q.p));
+  for(const d of days){const t=S.tests&&S.tests[key(d)];if(t)G.push('מבחן '+E.D+' ק״מ: '+mmss(t)+(t<E.curSec(add(d,-1))?' · שיא חדש':''))}
+  if(mo.length>=3){const g=mo.filter(m=>m.sleep==='good').length;if(g/mo.length>=.7&&rh.length)G.push('ישנת טוב ב־'+g+' מתוך '+mo.length+' לילות')}
+  if(miss.length)M.push((miss.length>1?'לא סומנו כבוצעו: ':'לא סומן כבוצע: ')+miss.join(', '));
+  let nx='';
+  if(cur){const nd=[...Array(7)].map((_,i)=>add(ws,7+i)),P=nd.map(d=>[d,planOf(d)]).filter(([,p])=>p&&p.c!=='rest'),cnt={};
+    for(const [,p] of P){const k=p.c==='run'?'ריצה':p.c==='a'||p.c==='b'?'כוח':nameOf(p);cnt[k]=(cnt[k]||0)+1}
+    const mq=P.find(([,p])=>p.q),lr=P.filter(([,p])=>p.c==='run'&&!p.q).map(([,p])=>+String(p.id).slice(1)).filter(x=>x>0);
+    nx='<div class="ws-nx"><b>בשבוע הבא</b>'+fmt(Object.entries(cnt).map(([k,n])=>n+' '+k).join(' · ')||'שבוע מנוחה')+
+      (mq?'<br>'+fmt('אימון האיכות: '+nameOf(mq[1])+', ביום '+DAYS[mq[0].getDay()])+'':'')+(lr.length?'<br>'+fmt('ריצה קלה: '+Math.max(...lr)+' ק״מ'):'')+'</div>'}
+  el.hidden=false;
+  el.innerHTML='<div class="ws-h">'+(cur?'השבוע עד עכשיו':'סיכום השבוע')+'<span>'+short(days[0])+' — '+short(days[6])+'</span></div>'+
+    '<div class="ws-g">'+T.map(([l,v,sub,c])=>'<div class="ws-t"><div class="ws-l">'+esc(l)+'</div><div class="ws-v mono">'+v+'</div><div class="ws-s'+(c?' '+c:'')+'">'+fmt(sub)+'</div></div>').join('')+'</div>'+
+    (G.length||M.length?'<ul class="ws-ul">'+G.map(g=>'<li class="gd">'+fmt(g)+'</li>').join('')+M.map(m=>'<li class="ms">'+fmt(m)+'</li>').join('')+'</ul>':'')+nx;
 }
 function legsSport(p){if(!p||p.c!=='mt')return false;const s=(C.sports||[])[+p.id.slice(1)];return !!(s&&s.legs)}
 function drawWarns(){
@@ -1233,7 +1283,7 @@ function drawBest(){
 }
 function drawProg(){
   if(!E||!C||!$('prog'))return;
-  drawBest();
+  drawBest();drawSum();
   const ro=E.runOn!==false;$('prog').classList.toggle('sfirst',C.focus==='strength');$('pcTime').hidden=!ro;
   const anyRun=!!(progActs&&progActs.some(isRun));$('pcPace').hidden=$('pcKm').hidden=!ro&&!anyRun;
   const w0=progStart(),st=mk(C.start),t0=st>w0?st:w0,wEnd=add(wk0(today),7),DAY=864e5;
