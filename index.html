@@ -306,7 +306,7 @@ input,select,textarea{font-size:16px}
 
 .prog{padding:56px 0 48px;border-bottom:1px solid var(--line)}
 .prog .h2x{margin-bottom:12px}
-.prog-sub{color:var(--muted);font-size:14px;margin:0 0 24px}#pcStr{grid-column:1/-1}.sfirst #pcStr{order:-1}.pc[hidden]{display:none}.pc-x{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pc-x button{height:34px;padding:0 12px;border:1px solid var(--ink);font-size:13px;color:var(--ink)}.pc-x button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}.pbest{border:2px solid var(--ink);background:var(--accent);color:var(--ink);padding:18px 20px;margin:0 0 24px;display:grid;gap:8px}.pbest[hidden]{display:none}.pb-t{font-size:17px;font-weight:700;line-height:1.45;margin:0}.pb-t b{font-size:20px}.pb-s{font-size:14px;margin:0}.pb-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.pb-b button{height:44px;padding:0 18px;border:2px solid var(--ink);font-weight:700;font-size:15px;color:var(--ink)}.pb-b .pb-y{background:var(--ink);color:var(--accent)}
+.prog-sub{color:var(--muted);font-size:14px;margin:0 0 24px}#pcStr{grid-column:1/-1}.sfirst #pcStr{order:-1}.pc[hidden]{display:none}.pc-sel{height:34px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:13px;padding:0 8px}.pc-h{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}.pc-h table{width:100%;border-collapse:collapse;font-size:14px}.pc-h th{font-size:12px;font-weight:600;color:var(--muted);text-align:start;padding:4px 6px}.pc-h td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}.pc-h tr.best td{font-weight:700}.pc-h .bst{display:inline-block;margin-inline-start:6px;padding:0 6px;font-size:11px;background:var(--accent);color:var(--ink)}.pc-h .more{margin-top:10px;height:34px;padding:0 12px;border:1px solid var(--ink);font-size:13px;color:var(--ink)}.pc-x{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pc-x button{height:34px;padding:0 12px;border:1px solid var(--ink);font-size:13px;color:var(--ink)}.pc-x button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}.pbest{border:2px solid var(--ink);background:var(--accent);color:var(--ink);padding:18px 20px;margin:0 0 24px;display:grid;gap:8px}.pbest[hidden]{display:none}.pb-t{font-size:17px;font-weight:700;line-height:1.45;margin:0}.pb-t b{font-size:20px}.pb-s{font-size:14px;margin:0}.pb-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.pb-b button{height:44px;padding:0 18px;border:2px solid var(--ink);font-weight:700;font-size:15px;color:var(--ink)}.pb-b .pb-y{background:var(--ink);color:var(--accent)}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pc{border:1px solid var(--ink);padding:18px 20px 16px;margin:0;min-width:0;display:flex;flex-direction:column}
 .pc-l{font-size:14px;font-weight:700;color:var(--ink)}
@@ -439,7 +439,7 @@ input,select,textarea{font-size:16px}
       <div class="navrow">
         <nav class="nav" aria-label="ניווט שבוע"><button type="button" id="prev">&rarr; שבוע קודם</button><button type="button" id="now">היום</button><button type="button" id="next">שבוע הבא &larr;</button></nav>
         <span class="sp"></span>
-        <nav class="nav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="toCal" hidden>ייצוא ליומן</button><button type="button" id="openSet">הגדרות</button></nav>
+        <nav class="nav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="toCal" hidden>ייצוא ליומן</button><button type="button" id="toBak" hidden>גיבוי</button><button type="button" id="openSet">הגדרות</button></nav>
       </div>
       <section>
         <div class="sec-h"><b id="dayLbl">היום</b><span>01</span></div>
@@ -1351,7 +1351,8 @@ function pCard(id,label,value,sub,svg,empty){
 function progShow(sv,b){const c=sv.querySelector('.pc-cur');if(c){c.setAttribute('x1',b[0]);c.setAttribute('x2',b[0]);c.setAttribute('visibility','visible')}const r=sv.closest('.pc').querySelector('.pc-r');if(r)r.textContent=b[2]}
 function progPick(e){const sv=e.target.closest&&e.target.closest('.pc svg[data-hits]');if(!sv)return;const h=JSON.parse(sv.dataset.hits),r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*300;let b=h[0];for(const p of h)if(Math.abs(p[0]-x)<=Math.abs(b[0]-x))b=p;progShow(sv,b)}
 {const pr=document.getElementById('prog');if(pr){pr.addEventListener('pointerdown',progPick);pr.addEventListener('pointermove',progPick);
-  pr.addEventListener('click',e=>{const b=e.target.closest('.pc-x button');if(b){progStrEx=b.dataset.ex;drawProg()}})}}
+  pr.addEventListener('click',e=>{const b=e.target.closest('.pc-x button');if(b){progStrEx=b.dataset.ex;histAll=false;drawProg();return}if(e.target.closest('[data-hist]')){histAll=!histAll;drawProg()}});
+  pr.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('pc-sel')&&e.target.value){progStrEx=e.target.value;histAll=false;drawProg()}})}}
 let progBest=null,bestBusy=false,progStrEx='';
 /* Strava keeps each run's fastest 5K/10K inside it (best_efforts). A faster one than the current best is offered, never applied on its own. */
 async function scanBest(){
@@ -1383,6 +1384,21 @@ function drawBest(){
     C.curs=C.curs.filter(e=>e.from!==from).concat({from,sec:b.sec}).sort((x,y)=>x.from<y.from?-1:1);saveSettings();E=makeEngine(C);
     newGoalFor=b.sec<=E.goalSec(d)?from:null;mark();drawAll();scanBest()});
   el.querySelector('.pb-n').addEventListener('click',()=>{mark();drawBest();scanBest()});
+}
+let histAll=false;
+function exHist(n){
+  const rows=Object.entries(S.lifts||{}).filter(([d])=>d<=key(today)).map(([d,L])=>{const xs=L.filter(e=>e.n===n);return xs.length?{d,xs}:null}).filter(Boolean).sort((a,b)=>a.d<b.d?1:-1);
+  const bw=rows.every(r=>r.xs.every(e=>!(e.w>0))),val=e=>bw?+e.r||0:e1rm(e);
+  rows.forEach(r=>{r.top=r.xs.reduce((a,e)=>val(e)>val(a)?e:a);r.v=val(r.top)});
+  let bi=-1;rows.forEach((r,i)=>{if(r.v>0&&(bi<0||r.v>rows[bi].v||(r.v===rows[bi].v&&r.d<rows[bi].d)))bi=i});
+  return {rows,bw,best:bi};
+}
+function histHTML(n){
+  const h=exHist(n);if(!h.rows.length)return '';
+  const show=histAll?h.rows:h.rows.slice(0,8);
+  return '<div class="pc-h"><span class="pc-l">היסטוריה · '+esc(n)+'</span><table><thead><tr><th>תאריך</th><th>מה עשית</th><th>'+(h.bw?'חזרות':'1RM משוער')+'</th></tr></thead><tbody>'+
+    show.map(r=>{const i=h.rows.indexOf(r);return '<tr'+(i===h.best?' class="best"':'')+'><td class="mono">'+esc(short(mk(r.d)))+'</td><td>'+r.xs.map(e=>esc(liftTxt(e))).join('<br>')+(i===h.best?'<span class="bst">שיא</span>':'')+'</td><td class="mono">'+(h.bw?r.v:Math.round(r.v*2)/2)+'</td></tr>'}).join('')+
+    '</tbody></table>'+(h.rows.length>8?'<button type="button" class="more" data-hist="1">'+(histAll?'פחות':'הצג הכל ('+h.rows.length+')')+'</button>':'')+'</div>';
 }
 function drawProg(){
   if(!E||!C||!$('prog'))return;
@@ -1440,7 +1456,7 @@ function drawProg(){
        pCard('pcStr','כוח · 1RM משוער · '+progStrEx,String(last[1]),sub,pChart({x0,x1:today,end:'היום',lo:Math.min(...v),hi:Math.max(...v),fmt:v=>String(v),aria:'1RM משוער לאורך הזמן',lines:[{pts:pts.map(p=>[p[0],p[1]])}],
          dots:[{pts:pts.slice(0,-1).map(p=>[p[0],p[1]]),tip:(d,v)=>{const q=pts.find(p=>+p[0]===+d);return 'אימון '+short(d)+' · '+liftTxt(q[2])+' · משוער '+v}},{pts:[[last[0],last[1]]],big:true,tip:(d,v)=>'אימון '+short(d)+' · '+liftTxt(last[2])+' · משוער '+v}],
          marks:[[last[0],last[1]],[pts[0][0],pts[0][1]],pts.reduce((a,p)=>p[1]>a[1]?p:a)].filter((p,i,a)=>a.findIndex(q=>+q[0]===+p[0])===i).map(p=>[p[0],p[1]])}))}
-     el.insertAdjacentHTML('beforeend',chips)}}
+     el.insertAdjacentHTML('beforeend',chips+(names.length>6?'<select class="pc-sel" aria-label="עוד תרגילים"><option value="">עוד תרגילים…</option>'+names.slice(6).map(n=>'<option'+(n===progStrEx?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select>':'')+histHTML(progStrEx))}}
   /* 4. resting HR from the morning check-in */
   {const from=add(today,-7*PROG_W+1),rs=Object.entries(S.morning||{}).filter(([k,m])=>m&&m.rhr&&k>=key(from)&&k<=key(today)).map(([k,m])=>[mk(k),+m.rhr]).sort((a,b)=>a[0]-b[0]);
    if(rs.length<3)pCard('pcRhr','דופק במנוחה',null,'',null,'מזינים דופק במנוחה בבוקר באזור "היום". אחרי 3 ימים יופיע כאן גרף.');
@@ -1648,6 +1664,16 @@ function icsText(){
     done('נשמר ✓');
   }catch(e){const c=e&&e.code;if(c==='declined')done('בוטל');else{done('לא זמין כאן');if(c!=='rate_limited')cb.hidden=true}}
 })}
+{let busy=false;const bb=$('toBak');bb.addEventListener('click',async()=>{
+  if(busy||!C)return;busy=true;
+  const done=m=>{bb.textContent=m;setTimeout(()=>{bb.textContent='גיבוי';busy=false},2500)};
+  const txt=JSON.stringify({app:'TEEP',kind:'backup',v:1,saved:new Date().toISOString(),settings:C,state:S},null,1),fn='TEEP-backup-'+key(today)+'.json';
+  try{
+    if(DEMO){const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+    else await dl.save({filename:fn,data:txt});
+    done('נשמר ✓');
+  }catch(e){const c=e&&e.code;if(c==='declined')done('בוטל');else{done('לא זמין כאן');if(c!=='rate_limited')bb.hidden=true}}
+})}
 $('openSet').addEventListener('click',openSetup);
 {let armed=null;const rb=$('resetDemo');rb.addEventListener('click',()=>{
   if(!DEMO)return;
@@ -1665,7 +1691,7 @@ function startLocal(){
   const Cl=DEMO?DemoPlatform:window.claude;
   if(DEMO){$('demoTag').hidden=false;$('resetDemo').hidden=false;document.title='TEEP · הדגמה'}
   Cl.use('sample').then(s=>{sample=s;if(!s)$('coachBand').hidden=true});
-  if(DEMO)$('toCal').hidden=false;else Cl.use('downloads').then(d=>{dl=d;$('toCal').hidden=!d}).catch(()=>{});
+  if(DEMO)$('toCal').hidden=$('toBak').hidden=false;else Cl.use('downloads').then(d=>{dl=d;$('toCal').hidden=$('toBak').hidden=!d}).catch(()=>{});
   Cl.use('mcp').then(m=>{mcp=m;mcpState=m?'ok':'none';if(E)drawProg();if(m){watchWeek();watchProg()}else setStrava('','סטרווה: לא זמין בתצוגה הזאת')});
   let db=null,id=null;
   try{const [d,u]=await Promise.all([Cl.use('db'),Cl.use('user')]);db=d;id=u?await u.id():null}catch(e){}
