@@ -120,6 +120,10 @@ for (let n = 1; n <= PROFILES; n++) {
       prevQ = q;
     }
 
+    // 8b. every 4th week is a light week (default), and only that week
+    const light = (w + 1) % 4 === 0;
+    for (let d = 0; d < 7; d++) { const pl = plans[d]; if (pl && pl.c !== 'rest' && !!pl.light !== light) fail(C, `${tag}: day ${d} light=${!!pl.light}, expected ${light}`); }
+
     // 9. paces make sense: intervals faster than goal pace, tempo slower, easy slowest
     const gp = E.goalSec(ws) / C.goal.dist;
     if (!(E.easySec(ws) > gp)) fail(C, `${tag}: easy pace not slower than goal pace`);
