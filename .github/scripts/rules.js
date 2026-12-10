@@ -126,6 +126,30 @@ for (let n = 1; n <= PROFILES; n++) {
   }
 }
 
+// ---------- strength-first profiles with no running ----------
+let sChecked = 0;
+for (let n = 1; n <= 150; n++) {
+  const C = profile('כוח ' + n);
+  C.focus = 'strength'; C.runs = 0; C.goals = []; C.curs = []; C.strength.n = pick([1, 2, 3, 4, 5]);
+  const W = buildWeek(C), E = makeEngine(C);
+  const restImpossible = W.msgs.some(m => m.includes('מנוחה'));
+  const free = [0, 1, 2, 3, 4, 5, 6].filter(d => C.days[d] && !C.sports.some(s => (s.days || []).includes(d)));
+  const want = Math.min(C.strength.n, Math.max(0, free.length - (C.days.some((x, d) => !x && !C.sports.some(s => (s.days || []).includes(d))) ? 0 : 1)));
+  sChecked++;
+  const tag = C.name;
+  if (W.T.some(t => t === 'M' || t === 'X')) fail(C, 'strength-only plan has a run day');
+  const strDays = W.T.filter(t => t && /^[ABF]/.test(t)).length;
+  if (strDays !== want) fail(C, `strength-only: ${strDays} strength days, expected ${want}`);
+  if (!restImpossible && !W.T.includes('R') && W.T.some(t => t == null)) fail(C, 'strength-only: no rest day');
+  if (C.strength.split !== 'F') for (let d = 0; d < 6; d++) if (W.T[d] && W.T[d + 1] && W.T[d][0] === W.T[d + 1][0] && /^[AB]/.test(W.T[d])) fail(C, `strength-only: ${W.T[d][0]} two days in a row`);
+  for (let w = 0; w < WEEKS; w++) for (let d = 0; d < 7; d++) {
+    const day = add(mk(C.start), 7 * w + d), id = E.baseId(day), p = E.workout(id, day);
+    if (id && !p) fail(C, `strength-only: id ${id} has no workout`);
+    if (p && p.c === 'run') fail(C, 'strength-only: a run was planned');
+  }
+  if (!E.profile() || /NaN|undefined/.test(E.profile() + E.rules().join(' '))) fail(C, 'strength-only: coach profile text is broken');
+}
+console.log(`strength-only profiles checked: ${sChecked}`);
 console.log(`profiles checked: ${checked}, skipped (no free day): ${skipped}, weeks each: ${WEEKS}`);
 errors.forEach(e => console.log('::error::' + e));
 console.log(failed ? `\n${failed} rule violation(s)` : '\nAll training rules hold');
