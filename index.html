@@ -313,7 +313,7 @@ input,select,textarea{font-size:16px}
 .pc-s{font-size:13px;color:var(--muted);line-height:1.5}
 .pc-e{font-size:14px;color:var(--muted);line-height:1.6;margin-top:16px}
 .pc svg{display:block;width:100%;height:auto;margin-top:auto;padding-top:14px;overflow:visible;direction:ltr}
-.pc svg text{font-family:var(--f-mono);font-size:9px;fill:var(--muted)}.pc svg .pv{fill:var(--ink);font-size:9px;font-weight:600}.pc svg .he{font-family:var(--f-he);font-size:9.5px}
+.pc svg text{font-family:var(--f-mono);font-size:9px;fill:var(--muted)}.pc svg .pv{fill:var(--ink);font-size:9px;font-weight:600}.pc svg .he{font-family:var(--f-he);font-size:9.5px}.pc svg[data-hits]{cursor:crosshair;-webkit-tap-highlight-color:transparent;touch-action:pan-y}.pc-r{font-size:13px;color:var(--ink);line-height:1.5;margin-top:8px;min-height:1.5em}.pc-r::before{content:'';display:inline-block;width:8px;height:8px;background:var(--accent);border:1px solid var(--ink);margin-inline-end:8px;vertical-align:1px}
 .cols{display:grid;grid-template-columns:7fr 5fr;gap:96px;padding:72px 0 56px}
 .h2x{font-weight:900;font-size:56px;line-height:1;letter-spacing:-.04em;margin-bottom:28px;padding-bottom:20px;border-bottom:2px solid var(--ink);display:flex;align-items:baseline;justify-content:space-between;color:var(--ink)}
 .h2x span{font-family:var(--f-mono);font-size:12px;font-weight:400;letter-spacing:.06em;color:var(--muted)}
@@ -1099,31 +1099,38 @@ function pChart(o){
   const t0=+o.x0,t1=Math.max(+o.x1,t0+864e5),X=d=>+(P+(+d-t0)/(t1-t0)*(W-2*P)).toFixed(1);
   let lo=o.lo,hi=o.hi;if(hi-lo<2){hi+=1;lo-=1}const pv=(hi-lo)*.12;if(!o.zero)lo-=pv;hi+=pv;
   const Y=v=>{const f=(v-lo)/(hi-lo);return +(o.inv?T+f*(B-T):T+(1-f)*(B-T)).toFixed(1)};
-  const f=o.fmt||(v=>String(Math.round(v))),tip=o.tip||((d,v)=>short(new Date(+d))+': '+f(v));
+  const f=o.fmt||(v=>String(Math.round(v))),tip=o.tip||((d,v)=>'תאריך '+short(new Date(+d))+' · '+f(v));
   const cx=x=>Math.min(W-P-8,Math.max(P+8,x));
   const lab=(x,y,t)=>'<text class="pv" x="'+cx(x)+'" y="'+y.toFixed(1)+'" text-anchor="middle">'+esc(t)+'</text>';
-  const ttl=t=>'<title>'+esc(t)+'</title>';
+  const hits=[],hit=(d,v,t)=>hits.push([X(d),Y(v),t]);
   const heb=t=>/[\u0590-\u05FF]/.test(t),ta=(x,y,anc,t)=>heb(t)?'<text class="he" direction="rtl" x="'+x+'" y="'+y+'" text-anchor="'+({start:'end',end:'start'}[anc]||anc)+'">'+esc(t)+'</text>':'<text x="'+x+'" y="'+y+'" text-anchor="'+anc+'">'+esc(t)+'</text>';
   const pts=(L,step)=>{let s='',prev=null;for(const [d,v] of L){if(step&&prev!=null)s+=X(d)+','+Y(prev)+' ';s+=X(d)+','+Y(v)+' ';prev=v}return s.trim()};
   let g='<line x1="'+P+'" y1="'+B+'" x2="'+(W-P)+'" y2="'+B+'" stroke="var(--line)"/>';
   if(o.hint)g+=ta(P,9,'start',o.hint);
   (o.bars||[]).forEach(b=>{const w=(W-2*P)/o.bars.length*.62,x=X(b.d)-w/2,y=Y(b.v);
     g+='<g><rect x="'+x.toFixed(1)+'" y="'+Math.min(y,B-1)+'" width="'+w.toFixed(1)+'" height="'+Math.max(1,B-y).toFixed(1)+'" fill="'+(b.on?'var(--accent)':'var(--ink)')+'"'+(b.on?' stroke="var(--ink)"':'')+'/>'+
-      '<rect x="'+x.toFixed(1)+'" y="'+T+'" width="'+w.toFixed(1)+'" height="'+(B-T)+'" fill="transparent"/>'+ttl(b.tip||tip(b.d,b.v))+'</g>';
+      '</g>';hit(b.d,Math.max(b.v,lo),b.tip||tip(b.d,b.v));
     if(b.v>0)g+=lab(X(b.d),Math.min(y,B-1)-4,f(b.v))});
   (o.lines||[]).forEach(l=>{if(!l.pts.length)return;g+='<polyline points="'+pts(l.pts,l.step)+'" fill="none" stroke="'+(l.dash?'var(--muted)':'var(--ink)')+'" stroke-width="'+(l.dash?1.5:2)+'"'+(l.dash?' stroke-dasharray="4 4"':'')+'/>';
     if(l.label){const e=l.pts[l.pts.length-1];g+=ta(W-P,Y(e[1])-5,'end',l.label)}});
   (o.dots||[]).forEach(s=>s.pts.forEach(([d,v])=>{g+='<g>'+(s.big?'<circle cx="'+X(d)+'" cy="'+Y(v)+'" r="4.5" fill="var(--accent)" stroke="var(--ink)"/>':'<circle cx="'+X(d)+'" cy="'+Y(v)+'" r="2" fill="var(--muted)"/>')+
-    '<circle cx="'+X(d)+'" cy="'+Y(v)+'" r="9" fill="transparent"/>'+ttl((s.tip||tip)(d,v))+'</g>'}));
+    '</g>';hit(d,v,(s.tip||tip)(d,v))}));
+  (o.hits||[]).forEach(([d,v,t])=>hit(d,v,t));
   const put=[];(o.marks||[]).forEach(([d,v,t])=>{const x=cx(X(d)),y=Y(v)-9;if(put.some(q=>Math.abs(q[0]-x)<30&&Math.abs(q[1]-y)<18))return;put.push([x,y]);g+=lab(X(d),y,t!=null?t:f(v))});
   const tk=o.ticks||[0,1,2,3].map(i=>new Date(t0+(t1-t0)*i/3));
   tk.forEach((d,i)=>{const last=i===tk.length-1,anc=i===0&&tk.length>1?'start':last?'end':'middle';g+=ta(last?W-P:X(d),H-4,anc,last&&o.end?o.end:short(new Date(+d)))});
-  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||'')+'">'+g+'</svg>';
+  hits.sort((a,b)=>a[0]-b[0]);
+  const cur=hits.length?'<line class="pc-cur" x1="0" x2="0" y1="'+T+'" y2="'+B+'" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 2" visibility="hidden"/>':'';
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||'')+'"'+(hits.length?' data-hits="'+esc(JSON.stringify(hits))+'"':'')+'>'+cur+g+'</svg>';
 }
 function pCard(id,label,value,sub,svg,empty){
   const el=$(id);if(!el)return;
-  el.innerHTML='<figcaption class="pc-l">'+esc(label)+'</figcaption>'+(value!=null?'<div class="pc-v mono">'+esc(value)+'</div>':'')+(sub?'<p class="pc-s">'+fmt(sub)+'</p>':'')+(empty?'<p class="pc-e">'+fmt(empty)+'</p>':svg);
+  el.innerHTML='<figcaption class="pc-l">'+esc(label)+'</figcaption>'+(value!=null?'<div class="pc-v mono">'+esc(value)+'</div>':'')+(sub?'<p class="pc-s">'+fmt(sub)+'</p>':'')+(empty?'<p class="pc-e">'+fmt(empty)+'</p>':svg+(svg?'<p class="pc-r" aria-live="polite"></p>':''));
+  const sv=el.querySelector('svg[data-hits]');if(sv){const h=JSON.parse(sv.dataset.hits);progShow(sv,h[h.length-1])}
 }
+function progShow(sv,b){const c=sv.querySelector('.pc-cur');if(c){c.setAttribute('x1',b[0]);c.setAttribute('x2',b[0]);c.setAttribute('visibility','visible')}const r=sv.closest('.pc').querySelector('.pc-r');if(r)r.textContent=b[2]}
+function progPick(e){const sv=e.target.closest&&e.target.closest('.pc svg[data-hits]');if(!sv)return;const h=JSON.parse(sv.dataset.hits),r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*300;let b=h[0];for(const p of h)if(Math.abs(p[0]-x)<=Math.abs(b[0]-x))b=p;progShow(sv,b)}
+{const pr=document.getElementById('prog');if(pr){pr.addEventListener('pointerdown',progPick);pr.addEventListener('pointermove',progPick)}}
 function drawProg(){
   if(!E||!C||!$('prog'))return;
   const w0=progStart(),st=mk(C.start),t0=st>w0?st:w0,wEnd=add(wk0(today),7),DAY=864e5;
@@ -1137,7 +1144,7 @@ function drawProg(){
    const gap=Math.round(cur-goal);
    const sub=(gap>0?'חסרות '+gap+' שניות ליעד '+mmss(goal):'מתחת ליעד '+mmss(goal)+(gap<0?' ב־'+(-gap)+' שניות':''))+(nt?' · מבחן הבא '+nt:'')+(Object.keys(S.tests||{}).length?'':' · עוד לא היה מבחן');
    pCard('pcTime','זמן '+D+' ק״מ · השיא שלך מול היעד',mmss(cur),sub,
-     pChart({x0:t0,x1:today,end:'היום',lo:Math.min(...all),hi:Math.max(...all),inv:true,hint:'↑ מהיר יותר',fmt:mmss,aria:'השיא והיעד לאורך הזמן',lines:[{pts:gs,step:true,dash:true,label:'יעד '+mmss(goal)},{pts:cs,step:true}],dots:[{pts:ts,big:true,tip:(d,v)=>'מבחן '+short(d)+': '+mmss(v)}],marks:ts.length?ts.map(p=>[p[0],p[1]]):[[t0,cs[0][1]]]}));}
+     pChart({x0:t0,x1:today,end:'היום',lo:Math.min(...all),hi:Math.max(...all),inv:true,hint:'↑ מהיר יותר',fmt:mmss,aria:'השיא והיעד לאורך הזמן',lines:[{pts:gs,step:true,dash:true,label:'יעד '+mmss(goal)},{pts:cs,step:true}],dots:[{pts:ts,big:true,tip:(d,v)=>'מבחן ב־'+short(d)+' · '+mmss(v)}],marks:ts.length?ts.map(p=>[p[0],p[1]]):[[t0,cs[0][1]]],hits:cs.map(([d,v])=>[d,v,(+d===+today?'היום':'מ־'+short(d))+' · שיא '+mmss(v)+' · יעד '+mmss(E.goalSec(d))])}));}
   /* 2+3. Strava: weekly easy pace and weekly km */
   const wait=mcpState==='wait'||(mcpState==='ok'&&!progActs&&!progErr);
   const noStrava=mcpState==='none'?'סטרווה לא זמינה בתצוגה הזאת.':progErr&&!progActs?'לא הצלחתי לקרוא את סטרווה כרגע. אנסה שוב בעוד חצי שעה.':wait?'טוען מסטרווה…':null;
@@ -1152,16 +1159,16 @@ function drawProg(){
     const ago=n=>n<=1?'משבוע שעבר':n===2?'מלפני שבועיים':'מלפני '+n+' שבועות',calm=n=>n<=1?'כמו בשבוע שעבר':n===2?'יציב בשבועיים האחרונים':'יציב ב־'+n+' השבועות האחרונים';
     const x0of=has=>{const i=W.findIndex(has);const m=add(wk0(today),-21);return i<0||W[i].s>m?(m<w0?w0:m):W[i].s};
     const wTicks=x0=>{const ws=W.filter(w=>w.s>=x0),n=ws.length,k=n>8?3:n>4?2:1;return ws.filter((w,i)=>(n-1-i)%k===0).map(mid)};
-    const wk=w=>short(w.s)+'–'+short(add(w.s,6));
+    const wk=w=>short(w.s)+' עד '+short(add(w.s,6));
     if(!pp.length)pCard('pcPace','קצב ריצה קלה · ממוצע שבועי לק״מ',null,'',null,'אין ריצות קלות בסטרווה ב־12 השבועות האחרונים.');
     else{const last=pp[pp.length-1],ref=pp[Math.max(0,pp.length-5)],n=Math.round((last[0]-ref[0])/(7*DAY)),diff=Math.round(ref[1]-last[1]);
       const sub=pp.length<2?'צריך לפחות שבועיים של ריצות קלות כדי לראות מגמה':(diff>2?'מהיר ב־'+diff+' שניות '+ago(n):diff<-2?'איטי ב־'+(-diff)+' שניות '+ago(n):calm(n));
       const v=pp.map(p=>p[1]);
-      pCard('pcPace','קצב ריצה קלה · ממוצע שבועי לק״מ',mmss(last[1]),sub+cut,pp.length<2?'':pChart({x0:x0of(w=>w.em>0),x1:wEnd,end:'השבוע',ticks:wTicks(x0of(w=>w.em>0)),lo:Math.min(...v),hi:Math.max(...v),inv:true,hint:'↑ מהיר יותר',fmt:mmss,tip:(d,v)=>{const w=W.find(w=>+mid(w)===+d);return 'שבוע '+wk(w)+': '+mmss(v)+' לק״מ · '+w.em.toFixed(1)+' ק״מ קלים'},aria:'קצב הריצות הקלות לפי שבוע',lines:[{pts:pp}],dots:[{pts:pp.slice(0,-1)},{pts:[last],big:true}],marks:[last].concat(pp.length<=6?pp.slice(0,-1):[pp[0],pp.reduce((a,b)=>b[1]<a[1]?b:a)]).filter((p,i,a)=>a.indexOf(p)===i)}))}
+      pCard('pcPace','קצב ריצה קלה · ממוצע שבועי לק״מ',mmss(last[1]),sub+cut,pp.length<2?'':pChart({x0:x0of(w=>w.em>0),x1:wEnd,end:'השבוע',ticks:wTicks(x0of(w=>w.em>0)),lo:Math.min(...v),hi:Math.max(...v),inv:true,hint:'↑ מהיר יותר',fmt:mmss,tip:(d,v)=>{const w=W.find(w=>+mid(w)===+d);return 'שבוע '+wk(w)+' · קצב '+mmss(v)+' לק״מ · '+w.em.toFixed(1)+' ק״מ קלים'},aria:'קצב הריצות הקלות לפי שבוע',lines:[{pts:pp}],dots:[{pts:pp.slice(0,-1)},{pts:[last],big:true}],marks:[last].concat(pp.length<=6?pp.slice(0,-1):[pp[0],pp.reduce((a,b)=>b[1]<a[1]?b:a)]).filter((p,i,a)=>a.indexOf(p)===i)}))}
     if(!W.some(w=>w.km>0))pCard('pcKm','ק״מ ריצה בשבוע',null,'',null,'אין ריצות בסטרווה ב־12 השבועות האחרונים.');
     else{const prev=W.slice(-5,-1),avg=prev.reduce((s,w)=>s+w.km,0)/prev.length;
       pCard('pcKm','ק״מ ריצה בשבוע',W[PROG_W-1].km.toFixed(1),'השבוע · ממוצע '+avg.toFixed(1)+' ב־4 השבועות הקודמים'+cut,
-        pChart({x0:x0of(w=>w.km>0),x1:wEnd,end:'השבוע',ticks:wTicks(x0of(w=>w.km>0)),lo:0,hi:Math.max(...W.map(w=>w.km)),zero:true,fmt:v=>v>=10?String(Math.round(v)):v.toFixed(1),aria:'קילומטרים בכל שבוע',bars:W.filter(w=>w.s>=x0of(w=>w.km>0)).map(w=>({d:mid(w),v:w.km,on:w===W[PROG_W-1],tip:'שבוע '+wk(w)+': '+w.km.toFixed(1)+' ק״מ'+(w.n?' · '+w.n+(w.n===1?' ריצה':' ריצות'):'')}))}))}
+        pChart({x0:x0of(w=>w.km>0),x1:wEnd,end:'השבוע',ticks:wTicks(x0of(w=>w.km>0)),lo:0,hi:Math.max(...W.map(w=>w.km)),zero:true,fmt:v=>v>=10?String(Math.round(v)):v.toFixed(1),aria:'קילומטרים בכל שבוע',bars:W.filter(w=>w.s>=x0of(w=>w.km>0)).map(w=>({d:mid(w),v:w.km,on:w===W[PROG_W-1],tip:'שבוע '+wk(w)+' · '+w.km.toFixed(1)+' ק״מ'+(w.n?' · '+(w.n===1?'ריצה אחת':w.n+' ריצות'):'')}))}))}
   }
   /* 4. resting HR from the morning check-in */
   {const from=add(today,-7*PROG_W+1),rs=Object.entries(S.morning||{}).filter(([k,m])=>m&&m.rhr&&k>=key(from)&&k<=key(today)).map(([k,m])=>[mk(k),+m.rhr]).sort((a,b)=>a[0]-b[0]);
@@ -1171,7 +1178,7 @@ function drawProg(){
      const now=av(today),pv=av(add(today,-7)),val=now!=null?now:rs[rs.length-1][1],diff=now!=null&&pv!=null?Math.round(now-pv):null;
      const sub=(now!=null?'ממוצע 7 ימים':'המדידה האחרונה')+(diff==null?'':diff<0?' · פחות '+(-diff)+' מהשבוע שעבר':diff>0?' · יותר '+diff+' מהשבוע שעבר':' · כמו בשבוע שעבר');
      const v=rs.map(p=>p[1]);
-     pCard('pcRhr','דופק במנוחה',String(Math.round(val)),sub,pChart({x0:rs[0][0],x1:today,end:'היום',lo:Math.min(...v),hi:Math.max(...v),aria:'דופק במנוחה וממוצע שבועי',lines:[{pts:line}],dots:[{pts:rs,tip:(d,v)=>short(d)+': '+v+' בבוקר'},{pts:line.slice(-1),big:true,tip:(d,v)=>'ממוצע 7 ימים: '+Math.round(v)}],marks:(()=>{const hi=rs.reduce((a,b)=>b[1]>=a[1]?b:a),lo=rs.reduce((a,b)=>b[1]<=a[1]?b:a),m=[];const e=line[line.length-1];if(e)m.push([e[0],e[1],String(Math.round(e[1]))]);if(hi[1]!==lo[1])m.push(hi,lo);return m})()}))}}
+     pCard('pcRhr','דופק במנוחה',String(Math.round(val)),sub,pChart({x0:rs[0][0],x1:today,end:'היום',lo:Math.min(...v),hi:Math.max(...v),aria:'דופק במנוחה וממוצע שבועי',lines:[{pts:line}],dots:[{pts:rs,tip:(d,v)=>'בוקר '+short(d)+' · דופק '+v},{pts:line.slice(-1),big:true,tip:(d,v)=>'ממוצע 7 ימים · '+Math.round(v)}],marks:(()=>{const hi=rs.reduce((a,b)=>b[1]>=a[1]?b:a),lo=rs.reduce((a,b)=>b[1]<=a[1]?b:a),m=[];const e=line[line.length-1];if(e)m.push([e[0],e[1],String(Math.round(e[1]))]);if(hi[1]!==lo[1])m.push(hi,lo);return m})()}))}}
 }
 function drawStatic(){
   $('rules').innerHTML=E.rules().map((r,i)=>'<li><span class="r-no mono">'+pad(i+1)+'</span><span>'+fmt(r)+'</span></li>').join('');
