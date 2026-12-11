@@ -157,6 +157,8 @@ input,select,textarea{font-size:16px}
 .dot{width:7px;height:7px;background:var(--line-d-strong);border-radius:50%;display:inline-block;flex:none}
 .dot.ok{background:var(--accent)}.dot.bad{background:var(--bad)}
 .status button{border:1px solid var(--line-d-strong);padding:2px 10px;font-size:12px;color:var(--ink-d)}
+#stFile{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#fileMsg{color:var(--accent)}#fileMsg.bad{color:var(--muted-d)}
+.panel .src{font-size:12px;color:var(--muted-d)}
 .loading{padding:56px 0;color:var(--muted-d);font-family:var(--f-mono);font-size:13px}
 
 .hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px;padding:56px 0 32px}
@@ -428,7 +430,7 @@ input,select,textarea{font-size:16px}
   <div class="wrap">
     <header class="bar">
       <div class="brand"><i></i>TEEP<span class="demo-tag" id="demoTag" hidden>מצב הדגמה</span></div>
-      <div class="status"><span id="stStrava"><span class="dot"></span>סטרווה: מתחבר…</span><span id="stSync"><span class="dot"></span>שמירה: במכשיר הזה</span></div>
+      <div class="status"><span id="stStrava"><span class="dot"></span>סטרווה: מתחבר…</span><span id="stSync"><span class="dot"></span>שמירה: במכשיר הזה</span><span id="stFile"><button type="button" id="upBtn">העלאת קובץ אימון</button><span id="fileMsg" aria-live="polite"></span></span></div><input type="file" id="upFile" accept=".gpx,.tcx,.fit" multiple hidden>
     </header>
     <p class="loading" id="loading">טוען את התוכנית…</p>
     <div id="appTop" hidden>
@@ -940,7 +942,7 @@ function demoSample(){
 }
 const DemoPlatform={use:async n=>n==='db'?demoDb():n==='user'?{id:async()=>DEMO_UID}:n==='mcp'?demoMcp():n==='sample'?demoSample():null};
 
-let C=null,E=null,S={done:{},swaps:{},tests:{},morning:{},seen:{},lifts:{}};
+let C=null,E=null,S={done:{},swaps:{},tests:{},morning:{},seen:{},lifts:{},files:{}};
 let sel=today,ws=wk0(today);
 let setRef=null,stRef=null,writing=Promise.resolve(),useLocal=true;
 const LS={get:k=>{try{return JSON.parse(localStorage.getItem(KP+k)||'null')}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(KP+k,JSON.stringify(v))}catch(e){}}};
@@ -971,8 +973,139 @@ function showApp(){
 
 /* Strava */
 let mcp=null,acts={},unwatch=null;
+/* ===== workout files (GPX, TCX, FIT), read on the device. Only summary numbers are kept: distance, time, heart rate,
+   laps and the fastest 5K/10K. The route (GPS points) and the file's own name are never stored. ===== */
+const FILE_MAX=80,FIT_EPOCH=631065600;
+const fileList=()=>Object.values(S.files||{});
+const isFileId=id=>/^f/.test(String(id));
+const fileHooks=new Set();
+function hav(a,b){const R=6371000,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(x)))}
+function sportOf(t){t=String(t||'').toLowerCase();if(/run/.test(t))return 'Run';if(/walk|hik/.test(t))return 'Walk';if(/strength|weight/.test(t))return 'WeightTraining';return t?'Workout':''}
+function xmlDoc(t){const x=new DOMParser().parseFromString(t,'application/xml');return x.getElementsByTagName('parsererror').length?null:x}
+const kid=(el,n)=>el?[...el.children].find(c=>c.localName===n)||null:null;
+function parseGPX(t){
+  const x=xmlDoc(t);if(!x)return null;
+  const ty=x.getElementsByTagName('type')[0];
+  const pts=[...x.getElementsByTagName('trkpt')].map(p=>{const tm=p.getElementsByTagName('time')[0],hr=p.getElementsByTagNameNS('*','hr')[0];
+    return {t:tm?Date.parse(tm.textContent)/1000:NaN,lat:+p.getAttribute('lat'),lon:+p.getAttribute('lon'),d:null,hr:hr?+hr.textContent:null}}).filter(p=>isFinite(p.t));
+  return pts.length>1?{sport:sportOf(ty&&ty.textContent),pts,laps:[]}:null;
+}
+function parseTCX(t){
+  const x=xmlDoc(t);if(!x)return null;const act=x.getElementsByTagName('Activity')[0];if(!act)return null;
+  const num=(el,n)=>{const e=kid(el,n);return e?+e.textContent:0},bpm=(el,n)=>{const e=kid(el,n),v=e&&kid(e,'Value');return v?+v.textContent:null};
+  const laps=[...act.getElementsByTagName('Lap')].map(l=>({elapsed_time:Math.round(num(l,'TotalTimeSeconds')),distance:Math.round(num(l,'DistanceMeters')),avg_hr:bpm(l,'AverageHeartRateBpm'),max_hr:bpm(l,'MaximumHeartRateBpm')}));
+  const pts=[...act.getElementsByTagName('Trackpoint')].map(p=>{const tm=kid(p,'Time'),dm=kid(p,'DistanceMeters'),pos=kid(p,'Position'),la=kid(pos,'LatitudeDegrees'),lo=kid(pos,'LongitudeDegrees'),hb=kid(p,'HeartRateBpm'),hv=kid(hb,'Value');
+    return {t:tm?Date.parse(tm.textContent)/1000:NaN,d:dm?+dm.textContent:null,lat:la?+la.textContent:null,lon:lo?+lo.textContent:null,hr:hv?+hv.textContent:null}}).filter(p=>isFinite(p.t));
+  const sp=act.getAttribute('Sport')||'',timer=laps.reduce((s,l)=>s+l.elapsed_time,0),dist=laps.reduce((s,l)=>s+l.distance,0);
+  const st=kid(act,'Id'),t0=st?Date.parse(st.textContent)/1000:NaN;
+  if(!pts.length&&!(timer>0))return null;
+  return {sport:/^running$/i.test(sp)?'Run':sp&&!/^other$/i.test(sp)?'Workout':'',pts,laps,timer:timer||null,dist:dist||null,start:isFinite(t0)?t0:null};
+}
+function parseFIT(buf){
+  const v=new DataView(buf),u=new Uint8Array(buf);
+  if(buf.byteLength<14||String.fromCharCode(u[8],u[9],u[10],u[11])!=='.FIT')return null;
+  const hs=u[0],end=Math.min(hs+v.getUint32(4,true),buf.byteLength),defs={},recs=[],laps=[];let o=hs,lastTs=0,sess=null;
+  const rd=(d,at)=>{const m={};let q=at;for(const f of d.f){const bt=f.type&0x1F,sg=bt===1||bt===3||bt===5;let val=null;
+      if(q+f.size<=end){if(f.size===1){val=sg?v.getInt8(q):v.getUint8(q);if(val===(sg?0x7F:0xFF))val=null;if(bt===0x0A&&val===0)val=null}
+        else if(f.size===2){val=sg?v.getInt16(q,d.le):v.getUint16(q,d.le);if(val===(sg?0x7FFF:0xFFFF))val=null}
+        else if(f.size===4){val=sg?v.getInt32(q,d.le):v.getUint32(q,d.le);if(val===(sg?0x7FFFFFFF:0xFFFFFFFF))val=null}}
+      if(val!=null)m[f.num]=val;q+=f.size}return m};
+  const use=(g,m)=>{if(g===20&&m[253]!=null)recs.push(m);else if(g===19)laps.push(m);else if(g===18&&!sess)sess=m};
+  while(o<end){
+    const h=u[o++];
+    if(h&0x80){const d=defs[(h>>5)&3];if(!d)return null;const off=h&0x1F;let ts=(lastTs&~0x1F)+off;if(off<(lastTs&0x1F))ts+=0x20;lastTs=ts;const m=rd(d,o);o+=d.size;m[253]=ts;use(d.g,m);continue}
+    const lt=h&0x0F;
+    if(h&0x40){const le=u[o+1]===0,g=v.getUint16(o+2,le),n=u[o+4];o+=5;const f=[];let size=0;
+      for(let i=0;i<n;i++){f.push({num:u[o],size:u[o+1],type:u[o+2]});size+=u[o+1];o+=3}
+      if(h&0x20){const nd=u[o++];for(let i=0;i<nd;i++){size+=u[o+1];o+=3}}
+      defs[lt]={g,le,f,size}}
+    else{const d=defs[lt];if(!d)return null;const m=rd(d,o);o+=d.size;if(m[253]!=null)lastTs=m[253];use(d.g,m)}
+  }
+  const s=sess||{},sp=s[5],sub=s[6];
+  const sport=sp===1?'Run':(sp===11||sp===17)?'Walk':(sp===10&&sub===20)?'WeightTraining':sp!=null?'Workout':'';
+  const pts=recs.map(r=>({t:r[253]+FIT_EPOCH,d:r[5]!=null?r[5]/100:null,lat:r[0]!=null?r[0]*180/2147483648:null,lon:r[1]!=null?r[1]*180/2147483648:null,hr:r[3]!=null?r[3]:null}));
+  const L=laps.map(l=>({elapsed_time:Math.round((l[8]!=null?l[8]:l[7]||0)/1000),distance:Math.round((l[9]||0)/100),avg_hr:l[15]!=null?l[15]:null,max_hr:l[16]!=null?l[16]:null}));
+  const timer=s[8]!=null?s[8]/1000:s[7]!=null?s[7]/1000:null;
+  if(!pts.length&&!timer)return null;
+  return {sport,pts,laps:L,timer,dist:s[9]!=null?s[9]/100:null,start:s[2]!=null?s[2]+FIT_EPOCH:null,avgHr:s[16]!=null?s[16]:null,maxHr:s[17]!=null?s[17]:null};
+}
+const FILE_NAMES={Run:'ריצה',Walk:'הליכה',WeightTraining:'אימון כוח',Workout:'אימון'};
+function fileRec(x){
+  const P=x.pts.slice().sort((a,b)=>a.t-b.t);
+  const hasD=P.length&&P.every(p=>p.d!=null);
+  if(!hasD){let c=0;for(let i=0;i<P.length;i++){const a=P[i-1],b=P[i];if(a&&a.lat!=null&&b.lat!=null&&isFinite(a.lat)&&isFinite(b.lat))c+=hav(a,b);b.d=c}}
+  const t0=x.start||(P.length?P[0].t:null);if(!t0)return null;
+  let mov=0;for(let i=1;i<P.length;i++){const dt=P[i].t-P[i-1].t,dd=P[i].d-P[i-1].d;if(dt>0&&dt<=30&&dd/dt>=0.6)mov+=dt}
+  const el=P.length>1?P[P.length-1].t-P[0].t:0;
+  const dist=x.dist||(P.length?P[P.length-1].d:0)||0;
+  let sport=x.sport;
+  if(!sport){const pace=dist>500&&(x.timer||mov)?(x.timer||mov)/(dist/1000):0;sport=pace>=150&&pace<=600?'Run':'Workout'}
+  const moving=Math.round(x.timer||(sport==='Run'||sport==='Walk'?mov:0)||el);if(!(moving>0))return null;
+  let hs=0,ht=0,hm=0;for(let i=1;i<P.length;i++){const h=P[i].hr,dt=P[i].t-P[i-1].t;if(h>0&&dt>0&&dt<=30){hs+=h*dt;ht+=dt}if(h>hm)hm=h}
+  const avg=ht?hs/ht:(x.avgHr||0),mx=hm||x.maxHr||0;
+  const best=[];
+  if(sport==='Run'&&P.length>1)for(const [T,ty] of [[5000,'Fastest5k'],[10000,'Fastest10k']]){if(dist<T)continue;let i=0,b=Infinity;
+    for(let j=1;j<P.length;j++){while(i+1<j&&P[j].d-P[i+1].d>=T)i++;const dd=P[j].d-P[i].d;if(dd>=T){const tt=(P[j].t-P[i].t)*T/dd;if(tt<b)b=tt}}
+    if(isFinite(b)&&b>0)best.push({type_value:ty,value:Math.round(b),unit:'seconds'})}
+  const D=new Date(t0*1000),km=dist/1000;
+  const laps=(x.laps||[]).filter(l=>l.elapsed_time>0).slice(0,40);
+  return {id:'f'+Math.round(t0).toString(36)+Math.round(dist).toString(36),name:FILE_NAMES[sport]||'אימון',sport_type:sport,
+    start_local:key(D)+'T'+pad(D.getHours())+':'+pad(D.getMinutes())+':'+pad(D.getSeconds()),
+    summary:{distance:+km.toFixed(2),moving_time:moving,avg_pace_display:sport==='Run'&&km>0?mmss(moving/km)+'/km':'',relative_effort:null},
+    perf:{has_heartrate:avg>0,average_heartrate:avg?Math.round(avg):null,max_heartrate:mx||null,laps:laps.length>1?laps:[],best_efforts:best}};
+}
+function fileActsIn(args){const a=String(args.range_start).slice(0,10),b=String(args.range_end).slice(0,10);
+  return fileList().filter(f=>{const k=f.start_local.slice(0,10);return k>=a&&k<=b}).map(f=>({id:f.id,name:f.name,sport_type:f.sport_type,start_local:f.start_local,summary:f.summary}))}
+/* a file run that Strava already has (same start within 3 minutes) is shown once, from Strava */
+function mergeActs(L,F){const t=s=>+new Date(s);return L.concat(F.filter(f=>!L.some(a=>Math.abs(t(a.start_local)-t(f.start_local))<=180000&&isRun(a)===isRun(f))))}
+/* wraps the Strava connection so every reader (week, progress, best 5K, coach) also sees the file workouts, with or without Strava */
+function withFiles(base){
+  return {
+    watchTool(srv,tool,args,cb,opt){
+      if(!(srv==='Strava'&&tool==='list_activities'))return base?base.watchTool(srv,tool,args,cb,opt):()=>{};
+      let last=null,live=true;
+      const out=()=>{if(!live||!last)return;const F=fileActsIn(args);
+        if(last.type==='data'){const p=last.result.payload||{};cb({...last,result:{...last.result,payload:{...p,activities:mergeActs(p.activities||[],F)}}})}
+        else cb({...last,files:F})};
+      let un=null;
+      if(base)un=base.watchTool(srv,tool,args,ev=>{last=ev;out()},opt);
+      else setTimeout(()=>{last={type:'error',error:{code:'no_strava'}};out()},0);
+      fileHooks.add(out);
+      return()=>{live=false;fileHooks.delete(out);if(un)un()};
+    },
+    async callTool(srv,tool,args,opt){
+      if(srv==='Strava'&&tool==='get_activity_performance'&&isFileId(args&&args.activity_id)){const f=(S.files||{})[String(args.activity_id)];return {payload:f?f.perf:{has_heartrate:false}}}
+      if(srv==='Strava'&&tool==='list_activities'){const F=fileActsIn(args);if(!base)return {payload:{activities:F}};
+        try{const r=await base.callTool(srv,tool,args,opt),p=(r&&r.payload)||{};return {...r,payload:{...p,activities:mergeActs(p.activities||[],F)}}}
+        catch(e){if(F.length)return {payload:{activities:F}};throw e}}
+      if(!base)throw new Error('no_strava');
+      return base.callTool(srv,tool,args,opt);
+    }
+  };
+}
+function fileMsg(t,bad){const el=$('fileMsg');if(!el)return;el.textContent=t;el.classList.toggle('bad',!!bad);clearTimeout(fileMsg.tm);fileMsg.tm=setTimeout(()=>{el.textContent=''},9000)}
+async function importFiles(list){
+  const ok=[],bad=[];
+  for(const f of list){try{
+    if(f.size>40e6)throw 0;const ext=String(f.name).split('.').pop().toLowerCase();
+    const x=ext==='fit'?parseFIT(await f.arrayBuffer()):ext==='gpx'?parseGPX(await f.text()):ext==='tcx'?parseTCX(await f.text()):null;
+    const r=x&&fileRec(x);if(!r)throw 0;S.files=S.files||{};
+    /* the same workout uploaded again (same start within 3 minutes) replaces the earlier copy */
+    for(const o of fileList())if(o.id!==r.id&&Math.abs(+new Date(o.start_local)-+new Date(r.start_local))<=180000&&isRun(o)===isRun(r))delete S.files[o.id];
+    S.files[r.id]=r;ok.push(r)}catch(e){bad.push(f.name)}}
+  fileList().sort((a,b)=>a.start_local<b.start_local?1:-1).slice(FILE_MAX).forEach(r=>{delete S.files[r.id]});
+  if(ok.length){save();fileHooks.forEach(h=>h());drawAll()}
+  const one=r=>r.name+(r.summary.distance>0?' '+r.summary.distance.toFixed(2)+' ק״מ':'')+', יום '+DAYS[mk(r.start_local.slice(0,10)).getDay()]+' '+short(mk(r.start_local.slice(0,10)));
+  if(ok.length===1&&!bad.length)fileMsg('נוסף: '+one(ok[0]));
+  else if(ok.length)fileMsg('נוספו '+ok.length+' אימונים'+(bad.length?'. לא הצלחתי לקרוא: '+bad.join(', '):''),!!bad.length);
+  else fileMsg('לא הצלחתי לקרוא את הקובץ. אפשר להעלות קובץ GPX, TCX או FIT מהשעון.',true);
+}
+function removeFile(id){if(!S.files||!S.files[id])return;delete S.files[id];save();fileHooks.forEach(h=>h());drawAll();fileMsg('הקובץ הוסר')}
+{const up=document.getElementById('upFile');if(up)up.addEventListener('change',()=>{const L=[...up.files];up.value='';if(L.length)importFiles(L)})}
+
 const isRun=a=>/Run/.test(a.sport_type||'');
 const isGym=a=>a.sport_type==='WeightTraining';
+const byDay=L=>{const m={};for(const a of L){const k=String(a.start_local||'').slice(0,10);(m[k]=m[k]||[]).push(a)}return m};
 function matched(d,p){
   const L=acts[key(d)]||[];if(!p)return [];
   if(p.c==='run')return L.filter(isRun);
@@ -993,11 +1126,11 @@ function watchWeek(){
       setStrava('ok',DEMO?'סטרווה: נתוני הדגמה':'סטרווה: מחובר · עודכן '+pad(t.getHours())+':'+pad(t.getMinutes()));drawAll();
     }else{
       const c=ev.error&&ev.error.code;
-      if(c==='needs_reauth'){acts={};setStrava('bad','סטרווה: צריך לחבר מחדש בהגדרות Claude ← Connectors');drawAll()}
-      else if(c==='server_not_connected'){acts={};setStrava('bad','סטרווה: לא מחובר. הוסף את Strava בהגדרות Claude ← Connectors');drawAll()}
-      else if(c==='approval_required'||c==='not_in_manifest'||c==='consent_required'){acts={};showConnect();drawAll()}
-      else if(c==='not_granted'||c==='capability_disabled'||c==='capability_removed'||c==='bad_request'){setStrava('','סטרווה: לא זמין בתצוגה הזאת')}
-      else setStrava('bad','סטרווה: לא מעודכן כרגע');
+      if(c==='needs_reauth'){acts=byDay(ev.files||[]);setStrava('bad','סטרווה: צריך לחבר מחדש בהגדרות Claude ← Connectors');drawAll()}
+      else if(c==='server_not_connected'){acts=byDay(ev.files||[]);setStrava('bad','סטרווה: לא מחובר. הוסף את Strava בהגדרות Claude ← Connectors');drawAll()}
+      else if(c==='approval_required'||c==='not_in_manifest'||c==='consent_required'){acts=byDay(ev.files||[]);showConnect();drawAll()}
+      else if(c==='no_strava'||c==='not_granted'||c==='capability_disabled'||c==='capability_removed'||c==='bad_request'){acts=byDay(ev.files||[]);setStrava('','סטרווה: לא זמין בתצוגה הזאת');drawAll()}
+      else{if(ev.files&&ev.files.length){acts=byDay(ev.files);drawAll()}setStrava('bad','סטרווה: לא מעודכן כרגע')}
     }
   },{refetchInterval:300000});
 }
@@ -1022,8 +1155,8 @@ function drawHero(){
   let act='';
   if(M.length){
     act='<div class="panel">'+M.map(a=>{const s=a.summary||{};
-      if(isRun(a))return '<span class="lab">בפועל</span><span>'+fmt((+s.distance||0).toFixed(2)+' ק״מ · '+String(s.avg_pace_display||'').replace('/km','לק״מ')+' · '+mmss(s.moving_time)+(s.relative_effort!=null?' · מאמץ '+s.relative_effort:''))+'</span><div class="hr" data-id="'+esc(a.id)+'"></div><button type="button" class="btn hrBtn" data-id="'+esc(a.id)+'">דופק מסטרווה</button>';
-      return '<span class="lab">בפועל</span><span>'+esc(a.name)+' · '+fmt(Math.round((+s.moving_time||0)/60)+' דק׳')+'</span>';
+      if(isRun(a))return '<span class="lab">בפועל</span><span>'+fmt((+s.distance||0).toFixed(2)+' ק״מ · '+String(s.avg_pace_display||'').replace('/km','לק״מ')+' · '+mmss(s.moving_time)+(s.relative_effort!=null?' · מאמץ '+s.relative_effort:''))+'</span>'+(isFileId(a.id)?fileExtra(a):'<div class="hr" data-id="'+esc(a.id)+'"></div><button type="button" class="btn hrBtn" data-id="'+esc(a.id)+'">דופק מסטרווה</button>');
+      return '<span class="lab">בפועל</span><span>'+esc(a.name)+' · '+fmt(Math.round((+s.moving_time||0)/60)+' דק׳')+'</span>'+(isFileId(a.id)?fileExtra(a):'');
     }).join('')+'</div>';
   }
   let tres='';
@@ -1045,7 +1178,7 @@ function drawHero(){
   const det=(p.d.length>1?'<ul>'+p.d.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>':'<p class="sub">'+fmt(p.d[0])+'</p>')+(p.note?'<p class="note">'+fmt(p.note)+'</p>':'')+watch;
   hero.innerHTML=bibOf(cls,txt,top)+
    '<div class="t-main"><div><div class="eyebrow">'+(isT?'היום · ':'')+'יום '+DAYS[sel.getDay()]+' <span class="n">'+short(sel)+'</span></div><h2>'+fmt(nameOf(p))+'</h2></div><div class="t-det">'+det+mixRun(k,p)+readyRun(k,p)+act+tres+lf+am+'</div></div>'+
-   '<div class="actions">'+(p.c==='rest'?'':'<label class="done"><span>'+(M.length?'בוצע · סטרווה':'בוצע')+'</span><input type="checkbox" id="chk" aria-label="בוצע"'+(isDone(sel)?' checked':'')+(M.length?' disabled':'')+'></label>')+
+   '<div class="actions">'+(p.c==='rest'?'':'<label class="done"><span>'+(M.length?(M.every(a=>isFileId(a.id))?'בוצע · קובץ':'בוצע · סטרווה'):'בוצע')+'</span><input type="checkbox" id="chk" aria-label="בוצע"'+(isDone(sel)?' checked':'')+(M.length?' disabled':'')+'></label>')+
    (inWeek?'<div class="swap"><label for="mv">החלף עם יום אחר</label><select id="mv"><option value="">בחר יום…</option>'+opts+'</select></div>':'')+'</div>';
   const c=$('chk');if(c&&!M.length)c.addEventListener('change',()=>{if(c.checked)S.done[k]=1;else delete S.done[k];save();drawWeek()});
   const mv=$('mv');if(mv)mv.addEventListener('change',()=>{if(mv.value)swap(k,mv.value)});
@@ -1055,7 +1188,10 @@ function drawHero(){
   const tf=$('tf');if(tf)tf.addEventListener('submit',e=>{e.preventDefault();saveTest(k,$('tIn').value)});
   if($('lf'))wireLifts(k,p);
   hero.querySelectorAll('.hrBtn').forEach(b=>b.addEventListener('click',()=>loadHR(b)));
+  hero.querySelectorAll('.fDel').forEach(b=>b.addEventListener('click',()=>removeFile(b.dataset.id)));
 }
+function fileExtra(a){const f=(S.files||{})[a.id],p=f&&f.perf;
+  return '<span class="src">'+(p&&p.has_heartrate?fmt('דופק ממוצע '+p.average_heartrate+(p.max_heartrate?' · מקסימום '+p.max_heartrate:''))+' · ':'')+'מקובץ</span><button type="button" class="btn fDel" data-id="'+esc(a.id)+'">הסר</button>'}
 /* exercise log: S.lifts[day]=[{n:name,w:kg,r:reps,s:sets}] */
 let lfEdit=-1;
 const liftTxt=e=>(e.w?e.w+' ק״ג':'משקל גוף')+' · '+e.r+' חזרות'+(e.s>1?' · '+e.s+' סטים':'');
@@ -1262,7 +1398,7 @@ function drawWeek(){
     return '<div role="button" tabindex="0" class="day'+(isT?' today':'')+(k===key(sel)?' sel':'')+'" data-i="'+i+'" aria-pressed="'+(k===key(sel))+'"><div class="d-top"><span class="d-name">'+DAYS[d.getDay()]+'</span><span class="d-date mono">'+short(d)+'</span></div>'+
       '<div class="code '+cls+'" aria-hidden="true">'+esc(txt)+'</div>'+
       '<div class="d-bot">'+(tags?'<div class="tags">'+tags+'</div>':'')+'<div class="d-title">'+(p?fmt(nameOf(p)):'—')+'</div><div class="d-place">'+(p?esc(p.s):'')+'</div>'+
-      (isDone(d)?'<div class="d-ok">✓ '+(M.length?'בוצע · סטרווה':'בוצע')+'</div>':'')+(S.swaps[k]?'<div class="d-mv">הוזז</div>':'')+'</div></div>';
+      (isDone(d)?'<div class="d-ok">✓ '+(M.length?(M.every(a=>isFileId(a.id))?'בוצע · קובץ':'בוצע · סטרווה'):'בוצע')+'</div>':'')+(S.swaps[k]?'<div class="d-mv">הוזז</div>':'')+'</div></div>';
   }).join('');
   week.querySelectorAll('.day').forEach(b=>{const go=()=>{sel=add(ws,+b.dataset.i);drawHero();drawWeek();const n=week.querySelector('.day[data-i="'+b.dataset.i+'"]');if(n&&document.activeElement===document.body)n.focus({preventScroll:true})};b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
   drawWarns();drawSum();
@@ -1379,6 +1515,7 @@ function watchProg(){
   parts.forEach(([a,b],i)=>progUn.push(mcp.watchTool('Strava','list_activities',{range_start:key(a)+'T00:00:00',range_end:key(b)+'T23:59:59',use_preferred_units:true,first:50},ev=>{
     if(ev.type==='data'){got[i]=(ev.result.payload&&ev.result.payload.activities)||[];progErr='';
       if(got[0]&&got[1]){progActs=got[0].concat(got[1]);progCut=got.some(g=>g.length>=50);drawProg();scanBest()}}
+    else if(ev.files&&ev.files.length){got[i]=ev.files;progErr='';if(got[0]&&got[1]){progActs=got[0].concat(got[1]);progCut=false;drawProg();scanBest()}}
     else{progErr=(ev.error&&ev.error.code)||'error';drawProg()}
   },{refetchInterval:1800000})));
 }
@@ -1487,7 +1624,7 @@ function drawProg(){
      pChart({x0:t0,x1:today,end:'היום',lo:Math.min(...all),hi:Math.max(...all),inv:true,hint:'↑ מהיר יותר',fmt:mmss,aria:'השיא והיעד לאורך הזמן',lines:[{pts:gs,step:true,dash:true,label:'יעד '+mmss(goal)},{pts:cs,step:true}],dots:[{pts:ts,big:true,tip:(d,v)=>'מבחן ב־'+short(d)+' · '+mmss(v)}],marks:ts.length?ts.map(p=>[p[0],p[1]]):[[t0,cs[0][1]]],hits:cs.map(([d,v])=>[d,v,(+d===+today?'היום':'מ־'+short(d))+' · שיא '+mmss(v)+' · יעד '+mmss(E.goalSec(d))])}));}
   /* 2+3. Strava: weekly easy pace and weekly km */
   const wait=mcpState==='wait'||(mcpState==='ok'&&!progActs&&!progErr);
-  const noStrava=mcpState==='none'?'סטרווה לא זמינה בתצוגה הזאת.':progErr&&!progActs?'לא הצלחתי לקרוא את סטרווה כרגע. אנסה שוב בעוד חצי שעה.':wait?'טוען מסטרווה…':null;
+  const noStrava=mcpState==='none'&&!progActs?'סטרווה לא זמינה בתצוגה הזאת. אפשר להעלות קבצי אימון מהשעון.':progErr&&!progActs?'לא הצלחתי לקרוא את סטרווה כרגע. אנסה שוב בעוד חצי שעה.':wait?'טוען מסטרווה…':null;
   if(noStrava){pCard('pcPace','קצב ריצה קלה · ממוצע שבועי לק״מ',null,'',null,noStrava);pCard('pcKm','ק״מ ריצה בשבוע',null,'',null,noStrava)}
   else{
     const W=[...Array(PROG_W)].map((_,i)=>({s:add(w0,7*i),km:0,em:0,et:0}));
@@ -1771,7 +1908,7 @@ $('openSet').addEventListener('click',openSetup);
 
 /* start: local first, then cloud per user */
 function startLocal(){
-  const st=LS.get('train-state');if(st)S={done:st.done||{},swaps:st.swaps||{},tests:st.tests||{},morning:st.morning||{},seen:st.seen||{},lifts:st.lifts||{}};
+  const st=LS.get('train-state');if(st)S={done:st.done||{},swaps:st.swaps||{},tests:st.tests||{},morning:st.morning||{},seen:st.seen||{},lifts:st.lifts||{},files:st.files||{}};
   const c=LS.get('train-settings');if(c){C=c;showApp()}else openSetup();
 }
 (async()=>{
@@ -1779,7 +1916,8 @@ function startLocal(){
   if(DEMO){$('demoTag').hidden=false;$('resetDemo').hidden=false;document.title='TEEP · הדגמה'}
   Cl.use('sample').then(s=>{sample=s;if(!s)$('coachBand').hidden=true});
   if(DEMO)$('toCal').hidden=$('toBak').hidden=false;else Cl.use('downloads').then(d=>{dl=d;$('toCal').hidden=$('toBak').hidden=!d}).catch(()=>{});
-  Cl.use('mcp').then(m=>{mcp=m;mcpState=m?'ok':'none';if(E)drawProg();if(m){watchWeek();watchProg()}else setStrava('','סטרווה: לא זמין בתצוגה הזאת')});
+  $('upBtn').addEventListener('click',()=>$('upFile').click());
+  Cl.use('mcp').then(m=>{mcp=withFiles(m);mcpState=m?'ok':'none';if(E)drawProg();watchWeek();watchProg()});
   let db=null,id=null;
   try{const [d,u]=await Promise.all([Cl.use('db'),Cl.use('user')]);db=d;id=u?await u.id():null}catch(e){}
   if(!db||!id){startLocal();return}
@@ -1787,7 +1925,7 @@ function startLocal(){
   let gotSet=false;
   const timer=setTimeout(()=>{if(!gotSet){setSync('bad','שמירה בענן: לא זמינה כרגע');setRef=stRef=null;startLocal()}},10000);
   stRef.onSnapshot(snap=>{
-    if(snap.exists){const v=snap.data()||{};S={done:{...(v.done||{})},swaps:{...(v.swaps||{})},tests:{...(v.tests||{})},morning:{...(v.morning||{})},seen:{...(v.seen||{})},lifts:{...(v.lifts||{})}};LS.set('train-state',localState())}
+    if(snap.exists){const v=snap.data()||{};S={done:{...(v.done||{})},swaps:{...(v.swaps||{})},tests:{...(v.tests||{})},morning:{...(v.morning||{})},seen:{...(v.seen||{})},lifts:{...(v.lifts||{})},files:{...(v.files||{})}};LS.set('train-state',localState())}
     if(E&&!$('app').hidden)drawAll();
   },()=>{});
   setRef.onSnapshot(snap=>{
