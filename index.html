@@ -1698,14 +1698,20 @@ function histHTML(n){
    Strength days logged in TEEP without a matching activity are estimated at 3 minutes a set. */
 const isStrAct=a=>/Weight|Strength|Crossfit/i.test(a.sport_type||'');
 function loadWeeks(){
-  const w0=progStart(),DAY=864e5,W=[...Array(PROG_W)].map((_,i)=>({s:add(w0,7*i),run:0,str:0,oth:0,km:0,est:0}));
+  const w0=progStart(),DAY=864e5,W=[...Array(PROG_W)].map((_,i)=>({s:add(w0,7*i),run:0,str:0,oth:0,km:0,est:0,oe:0,re:0}));
   const ix=k=>{const i=Math.floor((mk(k)-w0)/(7*DAY)+1e-6);return i>=0&&i<PROG_W&&k<=key(today)?i:-1};
-  const strDays={};
+  const strDays={},othDays={},othM=[],runDays={},runM=[];
   for(const a of progActs||[]){const k=String(a.start_local||'').slice(0,10),i=ix(k);if(i<0)continue;
     const m=+((a.summary||{}).moving_time||0)/60;if(!(m>0)||/Walk/i.test(a.sport_type||''))continue;
-    if(isRun(a)){W[i].run+=m;W[i].km+=+((a.summary||{}).distance||0)}else if(isStrAct(a)){W[i].str+=m;strDays[k]=1}else W[i].oth+=m}
+    if(isRun(a)){W[i].run+=m;W[i].km+=+((a.summary||{}).distance||0);runDays[k]=1;runM.push(m)}else if(isStrAct(a)){W[i].str+=m;strDays[k]=1}else{W[i].oth+=m;othDays[k]=1;othM.push(m)}}
   for(const [k,L] of Object.entries(S.lifts||{})){const i=ix(k);if(i<0||strDays[k]||!L||!L.length)continue;
     const m=L.reduce((t,e)=>t+(+e.s||1),0)*3;W[i].str+=m;W[i].est+=m}
+  /* a day marked done by hand, with nothing from Strava or a file, counts as a usual session: the other sport and runs at their average (or an hour / 45 minutes), strength without a log at an hour */
+  const om=othM.length?othM.reduce((t,x)=>t+x,0)/othM.length:60,rm=runM.length?runM.reduce((t,x)=>t+x,0)/runM.length:45;
+  for(const k of Object.keys(S.done||{})){const i=ix(k);if(i<0)continue;const p=planOf(mk(k));if(!p)continue;
+    if(p.c==='mt'&&!othDays[k]){W[i].oth+=om;W[i].oe+=om}
+    else if(p.c==='run'&&!runDays[k]){W[i].run+=rm;W[i].re+=rm}
+    else if((p.c==='a'||p.c==='b')&&!strDays[k]&&!((S.lifts||{})[k]||[]).length){W[i].str+=60;W[i].est+=60}}
   W.forEach(w=>w.tot=w.run+w.str+w.oth);
   return W;
 }
@@ -1720,7 +1726,7 @@ function loadChart(W,othName){
     [['run','var(--ink)','var(--ink)'],['str','var(--paper)','var(--ink)'],['oth','url(#ldH)','var(--ink)']].forEach(([c,f,s])=>{if(!(w[c]>0))return;
       const h=Math.max(2,(w[c]/hi)*(B-T)),y=base-h;g+='<rect x="'+x.toFixed(1)+'" y="'+(y+1).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,h-1.5).toFixed(1)+'" fill="'+f+'" stroke="'+s+'" stroke-width="1.2"/>';base=y});
     if(w.tot>0&&(i===cur||i===mx))g+='<text class="pv" x="'+Math.min(Wd-P-8,Math.max(P+8,X(i)))+'" y="'+(Y(w.tot)-4).toFixed(1)+'" text-anchor="middle">'+esc((w.tot/60).toFixed(1))+'</text>';
-    const parts=[w.run>0?'ריצה '+hrs(w.run)+(w.km>0?' ('+w.km.toFixed(1)+' ק״מ)':''):'',w.str>0?'כוח '+hrs(w.str)+(w.est>=w.str-1?' (הערכה לפי סטים)':''):'',w.oth>0?othName+' '+hrs(w.oth):''].filter(Boolean);
+    const parts=[w.run>0?'ריצה '+hrs(w.run)+(w.km>0?' ('+w.km.toFixed(1)+' ק״מ)':'')+(w.re>=w.run-1?' (הערכה, סומן כבוצע)':''):'',w.str>0?'כוח '+hrs(w.str)+(w.est>=w.str-1?' (הערכה)':''):'',w.oth>0?othName+' '+hrs(w.oth)+(w.oe>=w.oth-1?' (הערכה, סומן כבוצע)':''):''].filter(Boolean);
     hits.push([X(i),Y(w.tot),'שבוע '+short(w.s)+' עד '+short(add(w.s,6))+(i===cur?' (עד היום)':'')+' · '+(parts.length?parts.join(' · ')+' · סה״כ '+hrs(w.tot):'בלי אימונים')])});
   const k=n>8?3:n>4?2:1;
   W.forEach((w,i)=>{if((n-1-i)%k)return;const last=i===cur;g+=last?'<text class="he" direction="rtl" x="'+(Wd-P)+'" y="'+(H-4)+'" text-anchor="start">השבוע</text>':'<text x="'+X(i)+'" y="'+(H-4)+'" text-anchor="middle">'+esc(short(w.s))+'</text>'});
