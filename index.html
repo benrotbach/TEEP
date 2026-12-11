@@ -157,8 +157,24 @@ input,select,textarea{font-size:16px}
 .dot{width:7px;height:7px;background:var(--line-d-strong);border-radius:50%;display:inline-block;flex:none}
 .dot.ok{background:var(--accent)}.dot.bad{background:var(--bad)}
 .status button{border:1px solid var(--line-d-strong);padding:2px 10px;font-size:12px;color:var(--ink-d)}
-#stFile{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#fileMsg{color:var(--accent)}#fileMsg.bad{color:var(--muted-d)}
+#stFile{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#fileMsg{color:var(--accent)}.bar .brand{flex:none}#fileMsg.bad{color:var(--muted-d)}
 .panel .src{font-size:12px;color:var(--muted-d)}
+#stFile #howBtn{border:0;padding:2px 0;text-decoration:underline;text-underline-offset:3px;color:var(--muted-d);background:none}
+#howDlg{margin:auto;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:0;width:min(560px,calc(100vw - 32px));max-height:min(86vh,760px);overflow:auto;font-family:var(--f-he);letter-spacing:0;color-scheme:light}
+#howDlg::backdrop{background:rgba(13,12,10,.62)}
+#howDlg .hd{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:1}
+#howDlg h2{font-size:22px;font-weight:800;line-height:1.2;margin:0}
+#howDlg .x{flex:none;width:40px;height:40px;border:1px solid var(--line-strong);font-size:16px;color:var(--ink);background:none;cursor:pointer}
+#howDlg .lead{padding:14px 20px;margin:0;font-size:15px;line-height:1.6}
+#howDlg .note{padding:14px 20px 18px;margin:0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+#howDlg details{border-top:1px solid var(--line)}
+#howDlg summary{padding:14px 20px;font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+#howDlg summary::-webkit-details-marker{display:none}
+#howDlg summary::after{content:'+';font-family:var(--f-mono);font-size:18px}
+#howDlg details[open] summary::after{content:'−'}
+#howDlg details[open] summary{background:var(--accent);color:var(--on-accent)}
+#howDlg ol{list-style:decimal;margin:0;padding:12px 20px 16px;padding-inline-start:42px;font-size:15px;line-height:1.6}
+#howDlg li+li{margin-top:4px}
 .loading{padding:56px 0;color:var(--muted-d);font-family:var(--f-mono);font-size:13px}
 
 .hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px;padding:56px 0 32px}
@@ -430,7 +446,18 @@ input,select,textarea{font-size:16px}
   <div class="wrap">
     <header class="bar">
       <div class="brand"><i></i>TEEP<span class="demo-tag" id="demoTag" hidden>מצב הדגמה</span></div>
-      <div class="status"><span id="stStrava"><span class="dot"></span>סטרווה: מתחבר…</span><span id="stSync"><span class="dot"></span>שמירה: במכשיר הזה</span><span id="stFile"><button type="button" id="upBtn">העלאת קובץ אימון</button><span id="fileMsg" aria-live="polite"></span></span></div><input type="file" id="upFile" accept=".gpx,.tcx,.fit" multiple hidden>
+      <div class="status"><span id="stStrava"><span class="dot"></span>סטרווה: מתחבר…</span><span id="stSync"><span class="dot"></span>שמירה: במכשיר הזה</span><span id="stFile"><button type="button" id="upBtn">העלאת קובץ אימון</button><button type="button" id="howBtn">איך מוציאים קובץ מהשעון?</button><span id="fileMsg" aria-live="polite"></span></span></div><input type="file" id="upFile" accept=".gpx,.tcx,.fit,.zip,.gz" multiple hidden>
+<dialog id="howDlg" aria-labelledby="howT">
+  <div class="hd"><h2 id="howT">איך מוציאים קובץ מהשעון</h2><button type="button" class="x" id="howX" aria-label="סגור">✕</button></div>
+  <p class="lead">מעלים קובץ FIT, GPX או TCX, או את קובץ ה־ZIP כמו שהוא. הקובץ נקרא במכשיר שלך ולא נשלח לשום מקום. בטלפון, שומרים את הקובץ באפליקציית הקבצים ואז בוחרים אותו כאן.</p>
+  <details><summary>Garmin</summary><ol><li>במחשב, נכנסים לאתר Garmin Connect. באפליקציה בטלפון אין ייצוא.</li><li>פותחים את האימון.</li><li>לוחצים על גלגל השיניים למעלה ובוחרים Export Original.</li><li>מעלים כאן את קובץ ה־ZIP שירד, בלי לפתוח אותו.</li></ol></details>
+  <details><summary>Strava</summary><ol><li>במחשב, נכנסים לאתר סטרווה. באפליקציה אין ייצוא.</li><li>פותחים את האימון.</li><li>לוחצים על שלוש הנקודות (⋯) ובוחרים Export Original. אם האפשרות לא מופיעה, Export GPX.</li><li>מעלים כאן את הקובץ שירד.</li></ol></details>
+  <details><summary>COROS</summary><ol><li>באפליקציית COROS פותחים את האימון.</li><li>לוחצים על שלוש הנקודות או על החץ למעלה ובוחרים Export Data.</li><li>בוחרים FIT, ושומרים בקבצים או שולחים לעצמך במייל.</li></ol></details>
+  <details><summary>Polar</summary><ol><li>באתר Polar Flow פותחים את האימון מהיומן (Diary).</li><li>בתפריט Export למעלה בוחרים FIT או TCX.</li><li>מעלים כאן את הקובץ שירד.</li></ol></details>
+  <details><summary>Suunto</summary><ol><li>באפליקציית Suunto פותחים את האימון.</li><li>לוחצים על שלוש הנקודות ובוחרים ייצוא בפורמט FIT. בקובץ GPX של Suunto חסרים נתונים, ולכן עדיף FIT.</li></ol></details>
+  <details><summary>Apple Watch</summary><ol><li>באפליקציות של Apple אין ייצוא של אימון לקובץ.</li><li>צריך אפליקציה שמייצאת אימונים מאפליקציית הבריאות, למשל HealthFit.</li><li>מייצאים בפורמט FIT ומעלים כאן.</li></ol></details>
+  <p class="note">התפריטים באפליקציות משתנים מדי פעם. אם משהו לא תואם, מחפשים שם "ייצוא" או Export.</p>
+</dialog>
     </header>
     <p class="loading" id="loading">טוען את התוכנית…</p>
     <div id="appTop" hidden>
@@ -1084,21 +1111,53 @@ function withFiles(base){
   };
 }
 function fileMsg(t,bad){const el=$('fileMsg');if(!el)return;el.textContent=t;el.classList.toggle('bad',!!bad);clearTimeout(fileMsg.tm);fileMsg.tm=setTimeout(()=>{el.textContent=''},9000)}
+async function inflate(buf,fmt){return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream(fmt))).arrayBuffer()}
+/* ZIP (Garmin's "Export Original", Polar's package): the workout files inside are read, nothing else */
+async function unzip(buf){
+  const v=new DataView(buf),u=new Uint8Array(buf),out=[];let e=-1;
+  for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)return out;
+  const n=v.getUint16(e+10,true);let o=v.getUint32(e+16,true);
+  for(let k=0;k<n&&o+46<=buf.byteLength;k++){
+    if(v.getUint32(o,true)!==0x02014b50)break;
+    const m=v.getUint16(o+10,true),cs=v.getUint32(o+20,true),nl=v.getUint16(o+28,true),xl=v.getUint16(o+30,true),cl=v.getUint16(o+32,true),lo=v.getUint32(o+42,true);
+    const name=new TextDecoder().decode(u.subarray(o+46,o+46+nl));o+=46+nl+xl+cl;
+    if(!/\.(fit|gpx|tcx)$/i.test(name)||out.length>=30||lo+30>buf.byteLength)continue;
+    const st=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true),data=buf.slice(st,st+cs);
+    try{const b=m===0?data:m===8?await inflate(data,'deflate-raw'):null;if(b)out.push({name,buf:b})}catch(err){}
+  }
+  return out;
+}
+async function unpack(f){
+  const ext=String(f.name).split('.').pop().toLowerCase(),buf=await f.arrayBuffer();
+  if(ext==='zip')return unzip(buf);
+  if(ext==='gz')return [{name:String(f.name).replace(/\.gz$/i,''),buf:await inflate(buf,'gzip')}];
+  return [{name:f.name,buf}];
+}
+function readWorkout(name,buf){
+  const ext=String(name).split('.').pop().toLowerCase(),txt=()=>new TextDecoder().decode(buf);
+  const x=ext==='fit'?parseFIT(buf):ext==='gpx'?parseGPX(txt()):ext==='tcx'?parseTCX(txt()):null;
+  return x&&fileRec(x);
+}
 async function importFiles(list){
   const ok=[],bad=[];
-  for(const f of list){try{
-    if(f.size>40e6)throw 0;const ext=String(f.name).split('.').pop().toLowerCase();
-    const x=ext==='fit'?parseFIT(await f.arrayBuffer()):ext==='gpx'?parseGPX(await f.text()):ext==='tcx'?parseTCX(await f.text()):null;
-    const r=x&&fileRec(x);if(!r)throw 0;S.files=S.files||{};
-    /* the same workout uploaded again (same start within 3 minutes) replaces the earlier copy */
-    for(const o of fileList())if(o.id!==r.id&&Math.abs(+new Date(o.start_local)-+new Date(r.start_local))<=180000&&isRun(o)===isRun(r))delete S.files[o.id];
-    S.files[r.id]=r;ok.push(r)}catch(e){bad.push(f.name)}}
+  for(const f of list){
+    let got=0;
+    try{if(f.size>40e6)throw 0;
+      for(const it of await unpack(f)){try{
+        const r=readWorkout(it.name,it.buf);if(!r)continue;S.files=S.files||{};
+        /* the same workout uploaded again (same start within 3 minutes) replaces the earlier copy */
+        for(const o of fileList())if(o.id!==r.id&&Math.abs(+new Date(o.start_local)-+new Date(r.start_local))<=180000&&isRun(o)===isRun(r))delete S.files[o.id];
+        S.files[r.id]=r;ok.push(r);got++}catch(e){}}
+    }catch(e){}
+    if(!got)bad.push(f.name);
+  }
   fileList().sort((a,b)=>a.start_local<b.start_local?1:-1).slice(FILE_MAX).forEach(r=>{delete S.files[r.id]});
   if(ok.length){save();fileHooks.forEach(h=>h());drawAll()}
   const one=r=>r.name+(r.summary.distance>0?' '+r.summary.distance.toFixed(2)+' ק״מ':'')+', יום '+DAYS[mk(r.start_local.slice(0,10)).getDay()]+' '+short(mk(r.start_local.slice(0,10)));
   if(ok.length===1&&!bad.length)fileMsg('נוסף: '+one(ok[0]));
   else if(ok.length)fileMsg('נוספו '+ok.length+' אימונים'+(bad.length?'. לא הצלחתי לקרוא: '+bad.join(', '):''),!!bad.length);
-  else fileMsg('לא הצלחתי לקרוא את הקובץ. אפשר להעלות קובץ GPX, TCX או FIT מהשעון.',true);
+  else fileMsg('לא הצלחתי לקרוא את הקובץ. אפשר להעלות FIT, GPX, TCX או ZIP מהשעון. ההסבר ב"איך מוציאים קובץ מהשעון?".',true);
 }
 function removeFile(id){if(!S.files||!S.files[id])return;delete S.files[id];save();fileHooks.forEach(h=>h());drawAll();fileMsg('הקובץ הוסר')}
 {const up=document.getElementById('upFile');if(up)up.addEventListener('change',()=>{const L=[...up.files];up.value='';if(L.length)importFiles(L)})}
@@ -1917,6 +1976,7 @@ function startLocal(){
   Cl.use('sample').then(s=>{sample=s;if(!s)$('coachBand').hidden=true});
   if(DEMO)$('toCal').hidden=$('toBak').hidden=false;else Cl.use('downloads').then(d=>{dl=d;$('toCal').hidden=$('toBak').hidden=!d}).catch(()=>{});
   $('upBtn').addEventListener('click',()=>$('upFile').click());
+  {const dl=$('howDlg');$('howBtn').addEventListener('click',()=>dl.showModal());$('howX').addEventListener('click',()=>dl.close());dl.addEventListener('click',e=>{if(e.target===dl)dl.close()})}
   Cl.use('mcp').then(m=>{mcp=withFiles(m);mcpState=m?'ok':'none';if(E)drawProg();watchWeek();watchProg()});
   let db=null,id=null;
   try{const [d,u]=await Promise.all([Cl.use('db'),Cl.use('user')]);db=d;id=u?await u.id():null}catch(e){}
