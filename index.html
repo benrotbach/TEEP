@@ -213,6 +213,7 @@ input,select,textarea{font-size:16px}
 .eyebrow .n{color:var(--ink-d)}
 .t-main h2{font-weight:900;font-size:clamp(60px,7.4vw,116px);line-height:.9;letter-spacing:-.045em;margin:20px 0 0;text-wrap:balance}
 .t-det{display:grid;gap:14px}
+.rdy{border:1.5px solid var(--line-d-strong);padding:14px 16px;display:grid;gap:6px;color:var(--ink-d)}.rdy .r-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.rdy .r-q{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--muted-d)}.rdy .r-v{font-size:22px;font-weight:900;letter-spacing:-.01em}.rdy .r-m{display:flex;gap:3px;direction:ltr}.rdy .r-m i{width:18px;height:8px;border:1px solid var(--line-d-strong)}.rdy.go .r-m i{background:var(--accent);border-color:var(--accent)}.rdy.care .r-m i:nth-child(-n+2){background:var(--accent);border-color:var(--accent)}.rdy.easy{border-color:var(--bad)}.rdy.easy .r-m i:first-child{background:var(--bad);border-color:var(--bad)}.rdy.go{border-color:var(--accent)}.rdy .r-t{font-size:16px;margin:0}.rdy .r-w{font-family:var(--f-mono);font-size:12.5px;color:var(--muted-d);margin:0}.rdy .r-go{justify-self:start;height:36px;padding:0 14px;border:1px solid var(--line-d-strong);font-size:14px;color:var(--ink-d)}
 .t-det .sub{font-size:17px;color:var(--muted-d);position:relative;padding-inline-start:20px}
 .t-det .sub:before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:8px;height:8px;background:var(--accent)}
 .t-det ul{display:grid;gap:6px;font-size:17px;color:var(--ink-d)}
@@ -1236,7 +1237,7 @@ function drawHero(){
     p.w.map(s=>s.rep?'<li><b>חזרות ×'+s.rep+'</b><ol>'+s.s.map(wStep).join('')+'</ol></li>':wStep(s)).join('')+'</ol></div>':'';
   const det=(p.d.length>1?'<ul>'+p.d.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>':'<p class="sub">'+fmt(p.d[0])+'</p>')+(p.note?'<p class="note">'+fmt(p.note)+'</p>':'')+watch;
   hero.innerHTML=bibOf(cls,txt,top)+
-   '<div class="t-main"><div><div class="eyebrow">'+(isT?'היום · ':'')+'יום '+DAYS[sel.getDay()]+' <span class="n">'+short(sel)+'</span></div><h2>'+fmt(nameOf(p))+'</h2></div><div class="t-det">'+det+mixRun(k,p)+readyRun(k,p)+act+tres+lf+am+'</div></div>'+
+   '<div class="t-main"><div><div class="eyebrow">'+(isT?'היום · ':'')+'יום '+DAYS[sel.getDay()]+' <span class="n">'+short(sel)+'</span></div><h2>'+fmt(nameOf(p))+'</h2></div><div class="t-det">'+(isT?readyCard(k,p):'')+det+mixRun(k,p)+(isT?'':readyRun(k,p))+act+tres+lf+am+'</div></div>'+
    '<div class="actions">'+(p.c==='rest'?'':'<label class="done"><span>'+(M.length?(M.every(a=>isFileId(a.id))?'בוצע · קובץ':'בוצע · סטרווה'):'בוצע')+'</span><input type="checkbox" id="chk" aria-label="בוצע"'+(isDone(sel)?' checked':'')+(M.length?' disabled':'')+'></label>')+
    (inWeek?'<div class="swap"><label for="mv">החלף עם יום אחר</label><select id="mv"><option value="">בחר יום…</option>'+opts+'</select></div>':'')+'</div>';
   const c=$('chk');if(c&&!M.length)c.addEventListener('change',()=>{if(c.checked)S.done[k]=1;else delete S.done[k];save();drawWeek()});
@@ -1247,6 +1248,7 @@ function drawHero(){
   const tf=$('tf');if(tf)tf.addEventListener('submit',e=>{e.preventDefault();saveTest(k,$('tIn').value)});
   if($('lf'))wireLifts(k,p);
   hero.querySelectorAll('.hrBtn').forEach(b=>b.addEventListener('click',()=>loadHR(b)));
+  const rg=$('rdyGo');if(rg)rg.addEventListener('click',()=>{const a=$('amHr');if(a){a.scrollIntoView({block:'center'});a.focus({preventScroll:true})}});
   hero.querySelectorAll('.fDel').forEach(b=>b.addEventListener('click',()=>removeFile(b.dataset.id)));
 }
 function fileExtra(a){const f=(S.files||{})[a.id],p=f&&f.perf;
@@ -1283,6 +1285,32 @@ const lcS=(s,lc)=>lc?(lc.half?Math.max(1,Math.ceil((+s||1)/2)):Math.max(1,(+s||1
 function allAdj(x,e,lc){if(!lc)return x;const y={...x};if(y.w>=e.w){y.w=e.w;y.r=e.r}y.s=lcS(y.s,lc);y.why=lc.half?'שבוע קל: אותו משקל, פחות סטים':'קל היום: בלי העלאה, סט אחד פחות';delete y.mix;return y}
 const allHead=lc=>lc?'<p class="lf-mix">'+fmt(lc.why+'.')+'</p>':'';
 const mixHead=(ctx,L)=>ctx&&L.some(e=>isLeg(e.n))?'<p class="lf-mix">'+fmt('שילוב: '+ctx.why+'.')+'</p>':'';
+/* "ready today?": one verdict from the morning check, yesterday's load and today's plan */
+function readyToday(k,p){
+  const d=mk(k),y=add(d,-1),yk=key(y),yp=planOf(y),m=(S.morning||{})[k]||{},b=rhrBase(k),why=[],ok=[];let sc=0;
+  if(m.rhr&&b){const up=m.rhr-b;if(up>=7){sc+=2;why.push('דופק במנוחה '+m.rhr+', גבוה ב־'+up+' מהממוצע')}else if(up>=4){sc+=1;why.push('דופק במנוחה '+m.rhr+', מעט גבוה מהממוצע ('+b+')')}else ok.push('דופק במנוחה '+m.rhr+', רגיל')}
+  else if(m.rhr)ok.push('דופק במנוחה '+m.rhr);
+  if(m.sleep==='bad'){sc+=2;why.push('לילה גרוע')}else if(m.sleep==='ok'){sc+=1;why.push('שינה בינונית')}else if(m.sleep==='good')ok.push('שינה טובה');
+  let yl=0;const ls=legLoad(yk),done=isDone(y)||runsOn(y).length>0;
+  if(E.runOn!==false&&hardRun(y)){yl=1;why.push('אתמול '+(yp&&yp.q?(yp.id==='Q3'?'מבחן':'אימון איכות'):'ריצה קשה'))}
+  if(ls>=6){yl=1;why.push('אתמול רגליים ('+ls+' סטים)')}
+  else if(legsSport(yp)&&done){yl=1;why.push('אתמול '+yp.t)}
+  sc+=yl;
+  const morning=!!(m.rhr||m.sleep),lv=sc>=2?'easy':sc===1?'care':'go';
+  if(!morning&&!yl)return {lv:'none'};
+  const c=!p||p.c==='rest'?'rest':p.c==='run'?(p.q?'q':'run'):(p.c==='a'||p.c==='b')?'str':'mt';
+  const ll=c==='str'?lastLifts(k,p):null,mc=c==='str'&&(!ll||ll[1].some(e=>isLeg(e.n)))?mixCtx(k,p):null,lc=c==='str'?lightCtx(k,p):null,st=lc?(lc.half?'שבוע קל: אותו משקל, חצי מהסטים.':'בלי העלאות היום וסט אחד פחות.'):mc?mc.why+'.':null;
+  const T={
+    go:{q:'אפשר ללכת על אימון האיכות כמתוכנן.',run:'ריצה כמתוכנן.',str:st||'אימון כרגיל, עם ההעלאות שבתוכנית.',mt:'יום רגיל, כמתוכנן.',rest:'יום מנוחה. הגוף מתחזק היום.'},
+    care:{q:'עושים את האימון, אבל בקצב היעד ולא מהר יותר. אפשר לוותר על החזרה האחרונה.',run:'ריצה קלה באמת, בקצב שיחה.',str:st||'אימון כרגיל, בלי לרדוף אחרי שיא.',mt:'בעצימות בינונית, בלי להתאמץ עד הסוף.',rest:'יום מנוחה, בדיוק בזמן.'},
+    easy:{q:'עדיף להחליף לריצה קלה, או להזיז את האיכות ליום אחר השבוע.',run:'ריצה קלה וקצרה, ואפשר גם לנוח.',str:st||'המשקלים כמו בתוכנית, אבל אם משהו מרגיש כבד לא מעלים היום.',mt:'בקלות, ואפשר גם לדלג.',rest:'יום מנוחה, בדיוק מה שצריך.'}};
+  const V={go:'מוכן',care:'מוכן, בזהירות',easy:'יום קל'};
+  return {lv,v:c==='rest'&&lv!=='go'?'לנוח':V[lv],t:T[lv][c],why:why.concat(ok),morning};
+}
+function readyCard(k,p){const r=readyToday(k,p);
+  if(r.lv==='none')return '<div class="rdy none"><div class="r-h"><span class="r-q">מוכן להיום?</span></div><p class="r-t">'+fmt('ממלאים דופק במנוחה ושינה, ומקבלים תשובה.')+'</p><button type="button" class="r-go" id="rdyGo">למילוי הבוקר</button></div>';
+  return '<div class="rdy '+r.lv+'"><div class="r-h"><span class="r-q">מוכן להיום?</span><span class="r-m" aria-hidden="true"><i></i><i></i><i></i></span><span class="r-v">'+esc(r.v)+'</span></div><p class="r-t">'+fmt(r.t)+'</p>'+
+    (r.why.length?'<p class="r-w">'+fmt(r.why.join(' · '))+'</p>':'')+(r.morning?'':'<p class="r-w">'+fmt('בלי נתוני בוקר. ')+'<button type="button" class="r-go" id="rdyGo">למילוי הבוקר</button></p>')+'</div>'}
 /* run day: legs worked yesterday */
 function legLoad(k){return ((S.lifts||{})[k]||[]).filter(e=>isLeg(e.n)).reduce((t,e)=>t+(+e.s||1),0)}
 function readyRun(k,p){if(!p||p.c!=='run')return '';const r=readiness(k);if(!r)return '';
