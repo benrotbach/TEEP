@@ -1703,10 +1703,10 @@ function loadWeeks(){
   const strDays={},othDays={},othM=[],runDays={},runM=[];
   for(const a of progActs||[]){const k=String(a.start_local||'').slice(0,10),i=ix(k);if(i<0)continue;
     const m=+((a.summary||{}).moving_time||0)/60;if(!(m>0)||/Walk/i.test(a.sport_type||''))continue;
-    if(isRun(a)){W[i].run+=m;W[i].km+=+((a.summary||{}).distance||0);runDays[k]=1;runM.push(m)}else if(isStrAct(a)){W[i].str+=m;strDays[k]=1}else{W[i].oth+=m;othDays[k]=1;othM.push(m)}}
+    if(isRun(a)){W[i].run+=m;W[i].km+=+((a.summary||{}).distance||0);runDays[k]=1;runM.push(m)}else if(isStrAct(a)){W[i].str+=m;strDays[k]=1}else{W[i].oth+=m;othDays[k]=1;const q=planOf(mk(k));if(q&&q.c==='mt')othM.push(m)}}
   for(const [k,L] of Object.entries(S.lifts||{})){const i=ix(k);if(i<0||strDays[k]||!L||!L.length)continue;
     const m=L.reduce((t,e)=>t+(+e.s||1),0)*3;W[i].str+=m;W[i].est+=m}
-  /* a day marked done by hand, with nothing from Strava or a file, counts as a usual session: the other sport and runs at their average (or an hour / 45 minutes), strength without a log at an hour */
+  /* a day marked done by hand, with nothing from Strava or a file, counts as a usual session: the other sport at the average of its sessions on its own planned days (a short ride on another day says nothing about it), runs at their average (or an hour / 45 minutes), strength without a log at an hour */
   const om=othM.length?othM.reduce((t,x)=>t+x,0)/othM.length:60,rm=runM.length?runM.reduce((t,x)=>t+x,0)/runM.length:45;
   for(const k of Object.keys(S.done||{})){const i=ix(k);if(i<0)continue;const p=planOf(mk(k));if(!p)continue;
     if(p.c==='mt'&&!othDays[k]){W[i].oth+=om;W[i].oe+=om}
