@@ -125,7 +125,7 @@
   --bg:#0D0C0A;--bg-2:#151411;--line-d:#2B2924;--line-d-strong:#5A564C;--ink-d:#EFEBE0;--muted-d:#8F8A7D;
   --paper:#F1EFE8;--ink:#0D0C0A;--muted:#6A665C;--line:#D4CFC4;--line-strong:#0D0C0A;
   --accent:#D7FF2E;--on-accent:#0D0C0A;--bad:#FF6B57;
-  --f-display:"Big Shoulders Display","Heebo",sans-serif;--f-he:"Heebo",system-ui,sans-serif;--f-mono:"Geist Mono","IBM Plex Mono",ui-monospace,monospace;
+  --f-display:"Big Shoulders Display","Heebo",sans-serif;--f-he:"Heebo",system-ui,sans-serif;--f-mono:"Geist Mono","IBM Plex Mono","Heebo",ui-monospace,monospace;
   --pad:72px;--ease-out:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 [hidden]{display:none!important}
@@ -150,9 +150,9 @@ input,select,textarea{font-size:16px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;border-bottom:1px solid var(--line-d)}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
 .brand i{width:14px;height:14px;background:var(--accent);display:block}
-.demo-tag{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);padding:1px 8px;line-height:1.6}
+.demo-tag{font-family:var(--f-he);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);padding:1px 8px;line-height:1.6}
 .out-note{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:10px;padding-inline-start:22px}
-.status{display:flex;flex-wrap:wrap;gap:4px 28px;font-family:var(--f-mono);font-size:12px;color:var(--muted-d);letter-spacing:.02em}
+.status{display:flex;flex-wrap:wrap;gap:4px 28px;font-family:var(--f-he);font-size:12px;color:var(--muted-d);letter-spacing:.02em}
 .status>span{display:flex;align-items:center;gap:8px}
 .dot{width:7px;height:7px;background:var(--line-d-strong);border-radius:50%;display:inline-block;flex:none}
 .dot.ok{background:var(--accent)}.dot.bad{background:var(--bad)}
@@ -208,6 +208,22 @@ input,select,textarea{font-size:16px}
 #howDlg li+li{margin-top:4px}
 .loading{padding:56px 0;color:var(--muted-d);font-family:var(--f-mono);font-size:13px}
 
+#menuBtn{display:none}
+.strip{display:none}
+#menuDlg{margin:auto;border:2px solid var(--ink-d);background:var(--bg);color:var(--ink-d);padding:0;width:min(420px,calc(100vw - 32px));max-height:88vh;overflow:auto;font-family:var(--f-he);color-scheme:dark}
+#menuDlg::backdrop{background:rgba(13,12,10,.72)}
+#menuDlg .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line-d-strong)}
+#menuDlg h2{font-size:20px;font-weight:800;margin:0}
+#menuDlg .x{width:44px;height:44px;border:1px solid var(--line-d-strong);color:var(--ink-d);font-size:16px}
+.am1{border-top:1px solid var(--line-d);padding-top:10px;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:15px;color:var(--ink-d)}
+.am1 .lab{font-size:12px;letter-spacing:.06em;color:var(--muted-d)}
+.am1 button{min-height:44px;padding:0 4px;margin-inline-start:auto;font-size:14px;color:var(--muted-d);text-decoration:underline;text-underline-offset:3px}
+.panel .am-h{flex-basis:100%;font-size:15px;color:var(--muted-d);margin:0}
+.watch>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:28px}
+.watch>summary::-webkit-details-marker{display:none}
+.watch>summary:after{content:'+';font-family:var(--f-mono);font-size:18px;color:var(--muted-d)}
+.watch[open]>summary:after{content:'−'}
+
 .hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px;padding:56px 0 32px}
 .hero h1{font-weight:900;font-size:104px;line-height:.92;letter-spacing:-.045em}
 .tagline{margin-top:18px;max-width:36em}.tagline[hidden]{display:none}.tg-h{font-size:24px;font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--ink-d);text-wrap:balance}.tg-h:before{content:"";display:inline-block;width:12px;height:12px;background:var(--accent);margin-inline-end:10px;vertical-align:.1em}.tg-s{font-size:15px;color:var(--muted-d);line-height:1.55;margin-top:6px}
@@ -245,14 +261,14 @@ input,select,textarea{font-size:16px}
 .eyebrow .n{color:var(--ink-d)}
 .t-main h2{font-weight:900;font-size:clamp(60px,7.4vw,116px);line-height:.9;letter-spacing:-.045em;margin:20px 0 0;text-wrap:balance}
 .t-det{display:grid;gap:14px}
-.rdy{border:1.5px solid var(--line-d-strong);padding:14px 16px;display:grid;gap:6px;color:var(--ink-d)}.rdy .r-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.rdy .r-q{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--muted-d)}.rdy .r-v{font-size:22px;font-weight:900;letter-spacing:-.01em}.rdy .r-m{display:flex;gap:3px;direction:ltr}.rdy .r-m i{width:18px;height:8px;border:1px solid var(--line-d-strong)}.rdy.go .r-m i{background:var(--accent);border-color:var(--accent)}.rdy.care .r-m i:nth-child(-n+2){background:var(--accent);border-color:var(--accent)}.rdy.easy{border-color:var(--bad)}.rdy.easy .r-m i:first-child{background:var(--bad);border-color:var(--bad)}.rdy.go{border-color:var(--accent)}.rdy .r-t{font-size:16px;margin:0}.rdy .r-w{font-family:var(--f-mono);font-size:12.5px;color:var(--muted-d);margin:0}.rdy .r-go{justify-self:start;height:36px;padding:0 14px;border:1px solid var(--line-d-strong);font-size:14px;color:var(--ink-d)}
+.rdy{border:1.5px solid var(--line-d-strong);padding:14px 16px;display:grid;gap:6px;color:var(--ink-d)}.rdy .r-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.rdy .r-q{font-family:var(--f-he);font-size:12px;letter-spacing:.06em;color:var(--muted-d)}.rdy .r-v{font-size:22px;font-weight:900;letter-spacing:-.01em}.rdy .r-m{display:flex;gap:3px;direction:ltr}.rdy .r-m i{width:18px;height:8px;border:1px solid var(--line-d-strong)}.rdy.go .r-m i{background:var(--accent);border-color:var(--accent)}.rdy.care .r-m i:nth-child(-n+2){background:var(--accent);border-color:var(--accent)}.rdy.easy{border-color:var(--bad)}.rdy.easy .r-m i:first-child{background:var(--bad);border-color:var(--bad)}.rdy.go{border-color:var(--accent)}.rdy .r-t{font-size:16px;margin:0}.rdy .r-w{font-family:var(--f-he);font-size:13.5px;color:var(--muted-d);margin:0}.rdy .r-go{justify-self:start;height:36px;padding:0 14px;border:1px solid var(--line-d-strong);font-size:14px;color:var(--ink-d)}
 .t-det .sub{font-size:17px;color:var(--muted-d);position:relative;padding-inline-start:20px}
 .t-det .sub:before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:8px;height:8px;background:var(--accent)}
 .t-det ul{display:grid;gap:6px;font-size:17px;color:var(--ink-d)}
 .t-det li{position:relative;padding-inline-start:20px}
 .t-det li:before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:8px;height:8px;background:var(--accent)}
 .watch{border-top:1px solid var(--line-d);padding-top:12px;font-size:15px;color:var(--ink-d)}
-.watch .lab{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--muted-d)}
+.watch .lab{display:block;font-family:var(--f-he);font-size:12px;letter-spacing:.06em;color:var(--muted-d)}
 .watch .w-how{font-size:13px;color:var(--muted-d);margin:4px 0 10px}
 .watch ol{list-style:none;margin:0;padding:0;counter-reset:w;display:grid;gap:8px}
 .t-det .watch>ol>li{counter-increment:w;position:relative;padding-inline-start:26px}
@@ -264,7 +280,8 @@ input,select,textarea{font-size:16px}
 .t-det .note{font-size:15px;color:var(--ink-d);border-inline-start:2px solid var(--accent);padding-inline-start:12px}
 .panel{border-top:1px solid var(--line-d);padding-top:12px;font-size:15px;color:var(--ink-d);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .panel b{font-weight:700}
-.panel .lab{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--muted-d)}
+.amS{display:flex;align-items:center;gap:12px}
+.panel .lab{font-family:var(--f-he);font-size:12px;letter-spacing:.06em;color:var(--muted-d)}
 .panel input{width:5.2em;height:40px;background:transparent;border:0;border-bottom:1px solid var(--line-d-strong);color:var(--ink-d);font-family:var(--f-mono);font-size:18px;text-align:center}
 .panel input:focus{border-color:var(--accent);outline:none}
 .panel .seg{display:flex;border:1px solid var(--line-d-strong)}
@@ -429,24 +446,43 @@ input,select,textarea{font-size:16px}
   :root{--pad:20px}
   .bar{min-height:56px;padding:10px 0;align-items:flex-start}
   .status{flex-direction:column;gap:2px;font-size:10.5px;align-items:flex-start}
-  .hero{grid-template-columns:1fr;padding:32px 0 24px;gap:20px}
+  .hero{display:none}
+  .hero.first{display:block;padding:18px 0 0}.hero.first h1,.hero.first .range,.hero.first .tg-s{display:none}.hero.first .tagline{margin:0}
+  .bar{align-items:center}
+  #menuBtn:not([hidden]){display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border:1px solid var(--line-d-strong);font-size:15px;font-weight:600;color:var(--ink-d);position:relative}
+  #menuBtn .mb-i{display:grid;gap:4px}#menuBtn .mb-i i{width:16px;height:2px;background:currentColor}
+  #menuBtn.al:after{content:"";position:absolute;top:-5px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+  #menuDlg .nav{display:flex;flex-direction:column;width:100%;border:0}#menuDlg #openSet{order:-1}#menuDlg #resetDemo{order:1}#menuDlg .nav button:not([hidden]){width:100%;flex:none;height:56px;padding:0 16px;justify-content:flex-start;font-size:17px;font-weight:600;border:0;border-bottom:1px solid var(--line-d)}
+  #menuDlg .status{font-size:13px;padding:14px 16px 18px;gap:12px}#menuDlg .status #stFile{order:-1;gap:8px 16px;margin-bottom:4px}
+  #menuDlg #upBtn{min-height:48px;padding:0 16px;font-size:15px;font-weight:600}#menuDlg #howBtn{min-height:44px;font-size:14px}
+  .panel .seg button,.panel .btn{height:44px}.panel input{height:44px}.seg button{padding:0 15px}
+  #dayHd,.tday .eyebrow{display:none}
+  .strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line-d-strong);border-top:0}
+  .strip button{display:grid;justify-items:center;align-content:start;gap:3px;padding:8px 0 7px;min-height:74px;color:var(--ink-d);border-inline-start:1px solid var(--line-d);touch-action:manipulation;position:relative}
+  .strip button:first-child{border-inline-start:0}
+  .strip .s-d{font-size:12px;color:var(--muted-d);line-height:1.2}.strip .s-c{font-family:var(--f-display);font-weight:900;font-size:26px;line-height:1;direction:ltr}.strip .s-c.rest{opacity:.45}
+  .strip .s-k{font-size:11px;line-height:1;height:11px;color:var(--accent)}
+  .strip .today:not([aria-pressed=true]) .s-d{color:var(--accent);font-weight:800}
+  .strip [aria-pressed=true]{background:var(--accent);color:var(--on-accent)}.strip button[aria-pressed=true] span.s-d,.strip button[aria-pressed=true] span{color:var(--on-accent);opacity:1}
+  .week-band .sec-h{align-items:center;padding:10px 0}.week-band .nav{width:auto;margin-inline-start:auto;border-color:var(--on-accent)}.week-band .nav button{color:var(--on-accent);font-family:var(--f-he);letter-spacing:0;padding:0 14px;font-size:14px;font-weight:700;height:44px}
   .hero h1{font-size:68px}.tg-h{font-size:19px}.tg-s{font-size:14px}
   .range{text-align:right;direction:rtl}
   .range .lbl{text-align:right}
   .range .val{font-size:52px;direction:rtl;text-align:right}
-  .navrow{flex-direction:column;align-items:stretch;gap:8px;margin-bottom:32px}
+  .navrow{flex-direction:column;align-items:stretch;gap:8px;margin:14px 0 0}
   .navrow .sp{display:none}
   .nav{width:100%}
   .nav button{padding:0;flex:1;justify-content:center;font-size:12.5px;height:42px}
-  .tday{grid-template-columns:1fr;gap:28px;padding-bottom:32px}
-  .bib{min-height:0;flex-direction:row;align-items:center;gap:16px;padding:16px 18px;justify-content:space-between}
-  .bib .b-letter{font-size:120px;margin:0;line-height:.8}
-  .bib .b-letter.mt{font-size:96px}
-  .bib .b-letter.rest{font-size:72px}
+  .tday{grid-template-columns:1fr;gap:20px;padding:14px 0 32px}.t-main{gap:16px}.t-main h2{margin-top:0}
+  .bib{min-height:0;flex-direction:row;align-items:center;gap:16px;padding:12px 22px;justify-content:space-between}
+  .bib .b-letter{font-size:76px;margin:0;line-height:.8}
+  .bib .b-letter.mt{font-size:64px;-webkit-text-stroke-width:2px}
+  .bib .b-letter.rest{font-size:52px}
+  .bib i{width:7px;height:7px}
   .bib .b-letter.b{-webkit-text-stroke:3px var(--on-accent)}
-  .bib .b-top,.bib .b-bot{flex-direction:column;border:0;padding:0;font-size:12px;gap:0;flex:1}
-  .bib .b-bot{align-items:flex-end}
-  .t-main h2{font-size:60px}
+  .bib .b-top,.bib .b-bot{flex-direction:column;border:0;padding:0;font-size:14px;gap:0;flex:1}
+  .bib .b-top{align-items:flex-start;justify-content:center;font-size:16px}.bib .b-bot{align-items:flex-start}
+  .t-main h2{font-size:48px}
   .week{grid-template-columns:1fr}
   .day{min-height:0;gap:16px;border-inline-start:0;border-bottom:1px solid var(--line);padding:14px 4px;display:grid;grid-template-columns:72px 56px 1fr;grid-template-rows:auto;align-items:center}
   .d-bot{align-self:center}
@@ -480,7 +516,12 @@ input,select,textarea{font-size:16px}
   <div class="wrap">
     <header class="bar">
       <div class="brand"><i></i>TEEP<span class="demo-tag" id="demoTag" hidden>מצב הדגמה</span></div>
-      <div class="status"><span id="stStrava"><span class="dot"></span>סטרווה: מתחבר…</span><span id="stSync"><span class="dot"></span>שמירה: במכשיר הזה</span><span id="stFile"><button type="button" id="upBtn">העלאת קובץ אימון</button><button type="button" id="howBtn">איך מוציאים קובץ מהשעון?</button><span id="fileMsg" aria-live="polite"></span></span></div><input type="file" id="upFile" accept=".gpx,.tcx,.fit,.zip,.gz" multiple hidden>
+      <button type="button" id="menuBtn" aria-haspopup="dialog" hidden><span class="mb-i" aria-hidden="true"><i></i><i></i><i></i></span>תפריט</button>
+      <div class="status" id="statusBox"><span id="stStrava"><span class="dot"></span>סטרווה: מתחבר…</span><span id="stSync"><span class="dot"></span>שמירה: במכשיר הזה</span><span id="stFile"><button type="button" id="upBtn">העלאת קובץ אימון</button><button type="button" id="howBtn">איך מוציאים קובץ מהשעון?</button><span id="fileMsg" aria-live="polite"></span></span></div><input type="file" id="upFile" accept=".gpx,.tcx,.fit,.zip,.gz" multiple hidden>
+<dialog id="menuDlg" aria-labelledby="mnT">
+  <div class="hd"><h2 id="mnT">תפריט</h2><button type="button" class="x" id="mnX" aria-label="סגור">✕</button></div>
+  <div id="menuBody"></div>
+</dialog>
 <dialog id="brkDlg" aria-labelledby="bkT0">
   <div class="hd"><h2 id="bkT0">השבוע לא כרגיל</h2><button type="button" class="x" id="bkX" aria-label="סגור">✕</button></div>
   <div class="bd" id="bkBody"></div>
@@ -504,13 +545,14 @@ input,select,textarea{font-size:16px}
         <div class="range"><span class="lbl">שבוע</span><div class="val" id="rangeVal"></div><span class="yr" id="rangeYr"></span></div>
       </section>
       <div class="navrow">
-        <nav class="nav" aria-label="ניווט שבוע"><button type="button" id="prev">&rarr; שבוע קודם</button><button type="button" id="now">היום</button><button type="button" id="next">שבוע הבא &larr;</button></nav>
+        <nav class="nav" id="weekNav" aria-label="ניווט שבוע"><button type="button" id="prev">&rarr; שבוע קודם</button><button type="button" id="now">היום</button><button type="button" id="next">שבוע הבא &larr;</button></nav>
         <span class="sp"></span>
-        <div class="nav"><button type="button" id="brkBtn">השבוע לא כרגיל</button></div>
-        <nav class="nav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="toCal" hidden>ייצוא ליומן</button><button type="button" id="toBak" hidden>גיבוי</button><button type="button" id="openSet">הגדרות</button></nav>
+        <div class="nav" id="brkBox"><button type="button" id="brkBtn">השבוע לא כרגיל</button></div>
+        <nav class="nav" id="setNav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="toCal" hidden>ייצוא ליומן</button><button type="button" id="toBak" hidden>גיבוי</button><button type="button" id="openSet">הגדרות</button></nav>
       </div>
       <section data-nav-t="today">
-        <div class="sec-h"><b id="dayLbl">היום</b><span>01</span></div>
+        <div class="strip" id="strip" role="group" aria-label="ימי השבוע"></div>
+        <div class="sec-h" id="dayHd"><b id="dayLbl">היום</b><span>01</span></div>
         <div class="tday" id="hero" aria-live="polite"></div>
       </section>
     </div>
@@ -939,7 +981,7 @@ const fmt=s=>esc(s).replace(/(\d[\d:.,×–\-]*\d|\d)/g,'<span class="n">$1</spa
 const dd2=d=>pad(d.getDate())+'.'+pad(d.getMonth()+1);
 function codeOf(p){if(!p||p.c==='rest')return ['rest','—'];if(p.c==='run')return ['r','R'];if(p.c==='a')return ['a','A'];if(p.c==='b')return p.chip==='B'?['b','B']:['a','F'];if(p.c==='mt')return ['mt',p.code||'X'];return ['rest','—']}
 const nameOf=p=>String(p.t).replace(/^[AB] · /,'').replace(/^כוח · /,'');
-function screen(m){$('loading').hidden=m!=='loading';$('appTop').hidden=m!=='app';$('app').hidden=m!=='app';$('setupZone').hidden=m!=='setup'}
+function screen(m){$('menuBtn').hidden=m!=='app';$('loading').hidden=m!=='loading';$('appTop').hidden=m!=='app';$('app').hidden=m!=='app';$('setupZone').hidden=m!=='setup'}
 
 /* ===== platform adapter: real Claude capabilities inside Claude, demo stand-ins outside ===== */
 const DEMO=!(window.claude&&typeof window.claude.use==='function');
@@ -1109,8 +1151,24 @@ let sel=today,ws=wk0(today);
 let setRef=null,stRef=null,writing=Promise.resolve(),useLocal=true;
 const LS={get:k=>{try{return JSON.parse(localStorage.getItem(KP+k)||'null')}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(KP+k,JSON.stringify(v))}catch(e){}}};
 
-function setSync(c,t){$('stSync').innerHTML='<span class="dot '+c+'"></span>'+esc(t)}
-function setStrava(c,t){$('stStrava').innerHTML='<span class="dot '+c+'"></span>'+esc(t)}
+/* phone: one menu holds settings, files and the connection status. The same buttons move there, so there is one copy of each */
+const phone=matchMedia('(max-width:760px)');
+function menuDot(){const m=$('menuBtn'),al=!!$('statusBox').querySelector('.dot.bad,#conn');m.classList.toggle('al',al);m.setAttribute('aria-label',al?'תפריט, יש הודעה':'תפריט')}
+function placeMenu(){const ph=phone.matches;
+  if(ph){$('menuBody').append($('setNav'),$('statusBox'));document.querySelector('.week-band .sec-h').append($('brkBox'))}
+  else{if($('menuDlg').open)$('menuDlg').close();$('menuBtn').after($('statusBox'));const r=document.querySelector('.navrow');r.append($('brkBox'),$('setNav'))}}
+placeMenu();phone.addEventListener('change',()=>{placeMenu();if(E)drawHero()});
+$('menuBtn').addEventListener('click',()=>$('menuDlg').showModal());
+$('mnX').addEventListener('click',()=>$('menuDlg').close());
+$('menuDlg').addEventListener('click',e=>{if(e.target===$('menuDlg')||e.target.id==='openSet')$('menuDlg').close()});
+function drawStrip(){
+  $('strip').innerHTML=[...Array(7)].map((_,i)=>{const d=add(ws,i),p=planOf(d),[cls,txt]=codeOf(p),t=key(d)===key(today),ok=isDone(d);
+    return '<button type="button" data-i="'+i+'" class="'+(t?'today':'')+'" aria-pressed="'+(key(d)===key(sel))+'" aria-label="'+esc((t?'היום, ':'')+'יום '+DAYS[d.getDay()]+' '+short(d)+', '+(p?nameOf(p):'אין תוכנית')+(ok?', בוצע':''))+'"><span class="s-d">'+(t?'היום':'אבגדהוש'[d.getDay()]+'׳ '+d.getDate())+'</span><span class="s-c '+cls+'">'+esc(txt)+'</span><span class="s-k">'+(ok?'✓':'')+'</span></button>'}).join('')}
+$('strip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=add(ws,+b.dataset.i);const i=b.dataset.i;drawHero();drawWeek();const n=$('strip').querySelector('[data-i="'+i+'"]');if(n)n.focus({preventScroll:true})});
+/* a day picked in the week list: bring its details into view when they are off screen */
+function showDay(){const h=hero.querySelector('h2');if(!h)return;const r=h.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)jumpTo('today')}
+function setSync(c,t){$('stSync').innerHTML='<span class="dot '+c+'"></span>'+esc(t);menuDot()}
+function setStrava(c,t){$('stStrava').innerHTML='<span class="dot '+c+'"></span>'+esc(t);menuDot()}
 /* with a live cloud copy, the device copy skips morning health data (resting HR, sleep) */
 const localState=()=>(stRef&&!DEMO)?{...S,morning:{}}:S;
 function save(){
@@ -1134,7 +1192,6 @@ let demoPicked=false;
 function showApp(){
   E=makeEngine(C);
   screen('app');
-  if(DEMO&&!demoPicked){demoPicked=true;const p0=planOf(today);if(!p0||p0.c==='rest'){for(let i=1;i<7-today.getDay();i++){const d=add(today,i),p=planOf(d);if(p&&p.c!=='rest'){sel=d;break}}}}
   drawStatic();drawAll();watchWeek();watchProg();
 }
 
@@ -1335,6 +1392,7 @@ function watchWeek(){
 }
 function showConnect(){
   $('stStrava').innerHTML='<span class="dot"></span>סטרווה: צריך אישור <button type="button" id="conn">חבר</button>';
+  menuDot();
   $('conn').addEventListener('click',async()=>{
     try{await mcp.callTool('Strava','list_activities',{range_start:key(ws)+'T00:00:00',range_end:key(add(ws,6))+'T23:59:59',use_preferred_units:true,first:50});watchWeek()}
     catch(e){setStrava('bad','סטרווה: האישור לא ניתן. אפשר לנסות שוב מאוחר יותר.')}
@@ -1367,31 +1425,32 @@ function drawHero(){
     tres='<form class="panel" id="rf"><span class="lab">תוצאת המרוץ</span><label for="rIn" class="sr">התוצאה במרוץ</label><input id="rIn" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="'+({3:'14:00',5:'23:58',10:'49:30',21.1:'1:50:00'}[E.raceAt(sel).dist])+'" value="'+(v?esc(mmss(v)):'')+'"><button type="submit" class="btn">שמור תוצאה</button></form>'}
   let am='';
   if(sel<=today){const m=S.morning[k]||{},SL=[['good','טובה'],['ok','בינונית'],['bad','גרועה']];
-    am='<div class="panel"><span class="lab">'+(isT?'הבוקר':'בוקר')+'</span><label for="amHr">דופק במנוחה</label><input id="amHr" type="number" inputmode="numeric" enterkeyhint="done" min="30" max="120" placeholder="—" value="'+(m.rhr?esc(m.rhr):'')+'"><span class="amOk" id="amOk" aria-live="polite"></span><span>שינה</span><span class="seg" id="amSl" role="group" aria-label="שינה">'+SL.map(([v,t])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(m.sleep===v)+'">'+t+'</button>').join('')+'</span></div>'}
+    if(isT&&m.rhr&&m.sleep&&amOpen!==k)am='<div class="am1"><span class="lab">הבוקר</span><span>'+fmt('דופק '+m.rhr+' · שינה '+(SL.find(x=>x[0]===m.sleep)||SL[0])[1])+'</span><button type="button" id="amEdit">לשנות</button></div>';
+    else am='<div class="panel">'+(isT&&p.c!=='rest'&&!/^[VDP]$/.test(p.id)&&!m.rhr&&!m.sleep&&!readyCard(k,p)?'<p class="am-h">'+fmt('מוכן להיום? ממלאים דופק ושינה, ומקבלים תשובה.')+'</p>':'')+'<span class="lab">'+(isT?'הבוקר':'בוקר')+'</span><label for="amHr">דופק במנוחה</label><input id="amHr" type="number" inputmode="numeric" enterkeyhint="done" min="30" max="120" placeholder="—" value="'+(m.rhr?esc(m.rhr):'')+'"><span class="amOk" id="amOk" aria-live="polite"></span><span class="amS"><span>שינה</span><span class="seg" id="amSl" role="group" aria-label="שינה">'+SL.map(([v,t])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(m.sleep===v)+'">'+t+'</button>').join('')+'</span></span>'+(isT&&m.rhr&&m.sleep?'<button type="button" class="btn" id="amEdit">סיום</button>':'')+'</div>'}
   const lf=(p.c==='a'||p.c==='b')?(sel<=today?liftPanel(k,p):futureLiftPanel(k,p)):'';
   const days=weekDays();
   const opts=days.filter(d=>key(d)!==k&&!/^[VG]$/.test(idOf(d))).map(d=>'<option value="'+key(d)+'">'+esc(DAYS[d.getDay()]+' '+short(d)+' · '+(planOf(d)?nameOf(planOf(d)):'—'))+'</option>').join('');
   const inWeek=!/^[VG]$/.test(p.id)&&days.some(d=>key(d)===k);
   const wStep=s=>'<li><b>'+esc(s.n)+'</b> · '+fmt(s.g)+(s.a?' · <span class="w-a">התראת '+fmt(s.a)+'</span>':'')+'</li>';
   const wOne=p.w&&p.w.length===1&&!p.w[0].rep;
-  const watch=p.w?'<div class="watch"><span class="lab">לבנות בשעון</span><p class="w-how">'+(wOne?'אימון ← ריצה בחוץ ← ⋯ ← יצירת אימון ← מרחק. את ההתראה מוסיפים בעריכה ← התראות.':'אימון ← ריצה בחוץ ← ⋯ ← יצירת אימון ← מותאם. מוסיפים את השלבים לפי הסדר.')+'</p><ol>'+
-    p.w.map(s=>s.rep?'<li><b>חזרות ×'+s.rep+'</b><ol>'+s.s.map(wStep).join('')+'</ol></li>':wStep(s)).join('')+'</ol></div>':'';
-  const det=(p.d.length>1?'<ul>'+p.d.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>':'<p class="sub">'+fmt(p.d[0])+'</p>')+(p.note?'<p class="note">'+fmt(p.note)+'</p>':'')+watch;
+  const watch=p.w?'<details class="watch"'+(phone.matches?'':' open')+'><summary><span class="lab">לבנות בשעון</span></summary><p class="w-how">'+(wOne?'אימון ← ריצה בחוץ ← ⋯ ← יצירת אימון ← מרחק. את ההתראה מוסיפים בעריכה ← התראות.':'אימון ← ריצה בחוץ ← ⋯ ← יצירת אימון ← מותאם. מוסיפים את השלבים לפי הסדר.')+'</p><ol>'+
+    p.w.map(s=>s.rep?'<li><b>חזרות ×'+s.rep+'</b><ol>'+s.s.map(wStep).join('')+'</ol></li>':wStep(s)).join('')+'</ol></details>':'';
+  const det=(p.d.length>1?'<ul>'+p.d.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>':'<p class="sub">'+fmt(p.d[0])+'</p>')+(p.note?'<p class="note">'+fmt(p.note)+'</p>':'')+(isT&&p.c==='rest'?(n=>n&&n.c!=='rest'?'<p class="note">'+fmt('מחר: '+nameOf(n))+'</p>':'')(planOf(add(sel,1))):'')+watch;
   hero.innerHTML=bibOf(cls,txt,top)+
-   '<div class="t-main"><div><div class="eyebrow">'+(isT?'היום · ':'')+'יום '+DAYS[sel.getDay()]+' <span class="n">'+short(sel)+'</span></div><h2>'+fmt(nameOf(p))+'</h2></div><div class="t-det">'+(isT&&!/^[VDP]$/.test(p.id)?readyCard(k,p):'')+det+mixRun(k,p)+(isT?'':readyRun(k,p))+act+tres+lf+am+'</div></div>'+
+   '<div class="t-main"><div><div class="eyebrow">'+(isT?'היום · ':'')+'יום '+DAYS[sel.getDay()]+' <span class="n">'+short(sel)+'</span></div><h2>'+fmt(nameOf(p))+'</h2></div><div class="t-det">'+(isT?am:'')+(isT&&!/^[VDP]$/.test(p.id)?readyCard(k,p):'')+det+mixRun(k,p)+(isT?'':readyRun(k,p))+act+tres+lf+(isT?'':am)+'</div></div>'+
    '<div class="actions">'+(p.c==='rest'?'':'<label class="done"><span>'+(M.length?(M.every(a=>isFileId(a.id))?'בוצע · קובץ':'בוצע · סטרווה'):'בוצע')+'</span><input type="checkbox" id="chk" aria-label="בוצע"'+(isDone(sel)?' checked':'')+(M.length?' disabled':'')+'></label>')+
    (inWeek?'<div class="swap"><label for="mv">החלף עם יום אחר</label><select id="mv"><option value="">בחר יום…</option>'+opts+'</select></div>':'')+'</div>';
   const c=$('chk');if(c&&!M.length)c.addEventListener('change',()=>{if(c.checked)S.done[k]=1;else delete S.done[k];save();drawWeek()});
   const mv=$('mv');if(mv)mv.addEventListener('change',()=>{if(mv.value)swap(k,mv.value)});
   const ah=$('amHr');if(ah){let tm=null;const commit=e=>{clearTimeout(tm);const v=Math.round(+ah.value),m={...(S.morning[k]||{})};const nv=v>=30&&v<=120?v:undefined;if(ah.value&&!nv){if(!e)return;const say=()=>{const o=$('amOk');if(pressed)setTimeout(say,60);else if(o)o.textContent='בין 30 ל־120'};say();return}if(nv===m.rhr)return;if(nv)m.rhr=nv;else delete m.rhr;setAm(k,m);const ok=$('amOk');if(ok&&nv&&!pressed){ok.textContent='נשמר ✓';setTimeout(()=>{if(ok.isConnected)ok.textContent=''},1800)}};
     ah.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(commit,700)});ah.addEventListener('change',commit);ah.addEventListener('blur',commit)}
-  const as=$('amSl');if(as)as.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m={...(S.morning[k]||{})};const hv=ah?Math.round(+ah.value):0;if(hv>=30&&hv<=120)m.rhr=hv;m.sleep=m.sleep===b.dataset.v?undefined:b.dataset.v;if(!m.sleep)delete m.sleep;setAm(k,m);as.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===m.sleep)))});
+  const as=$('amSl');if(as)as.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m={...(S.morning[k]||{})};const hv=ah?Math.round(+ah.value):0;if(hv>=30&&hv<=120)m.rhr=hv;m.sleep=m.sleep===b.dataset.v?undefined:b.dataset.v;if(!m.sleep)delete m.sleep;amOpen=null;setAm(k,m);as.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===m.sleep)))});
   const rf=$('rf');if(rf)rf.addEventListener('submit',e=>{e.preventDefault();saveRace(k,$('rIn').value)});
   for(const id of ['tIn','rIn']){const x=$(id);if(x)x.addEventListener('input',()=>x.setCustomValidity(''))}
   const tf=$('tf');if(tf)tf.addEventListener('submit',e=>{e.preventDefault();saveTest(k,$('tIn').value)});
   if($('lf'))wireLifts(k,p);
   hero.querySelectorAll('.hrBtn').forEach(b=>b.addEventListener('click',()=>loadHR(b)));
-  const rg=$('rdyGo');if(rg)rg.addEventListener('click',()=>{const a=$('amHr');if(a){a.scrollIntoView({block:'center'});a.focus({preventScroll:true})}});
+  const ae=$('amEdit');if(ae)ae.addEventListener('click',()=>{amOpen=amOpen===k?null:k;drawHero();const a=$('amHr')||$('amEdit');if(a)a.focus({preventScroll:true})});
   hero.querySelectorAll('.fDel').forEach(b=>b.addEventListener('click',()=>removeFile(b.dataset.id)));
 }
 function fileExtra(a){const f=(S.files||{})[a.id],p=f&&f.perf;
@@ -1452,9 +1511,9 @@ function readyToday(k,p){
   return {lv,v:c==='rest'&&lv!=='go'?'לנוח':V[lv],t:T[lv][c],why:why.concat(ok),morning};
 }
 function readyCard(k,p){const r=readyToday(k,p);
-  if(r.lv==='none')return '<div class="rdy none"><div class="r-h"><span class="r-q">מוכן להיום?</span></div><p class="r-t">'+fmt('ממלאים דופק במנוחה ושינה, ומקבלים תשובה.')+'</p><button type="button" class="r-go" id="rdyGo">למילוי הבוקר</button></div>';
+  if(r.lv==='none')return '';
   return '<div class="rdy '+r.lv+'"><div class="r-h"><span class="r-q">מוכן להיום?</span><span class="r-m" aria-hidden="true"><i></i><i></i><i></i></span><span class="r-v">'+esc(r.v)+'</span></div><p class="r-t">'+fmt(r.t)+'</p>'+
-    (r.why.length?'<p class="r-w">'+fmt(r.why.join(' · '))+'</p>':'')+(r.morning?'':'<p class="r-w">'+fmt('בלי נתוני בוקר. ')+'<button type="button" class="r-go" id="rdyGo">למילוי הבוקר</button></p>')+'</div>'}
+    (r.why.length?'<p class="r-w">'+fmt(r.why.join(' · '))+'</p>':'')+(r.morning?'':'<p class="r-w">'+fmt('בלי נתוני בוקר.')+'</p>')+'</div>'}
 /* run day: legs worked yesterday */
 function legLoad(k){return ((S.lifts||{})[k]||[]).filter(e=>isLeg(e.n)).reduce((t,e)=>t+(+e.s||1),0)}
 function readyRun(k,p){if(!p||p.c!=='run')return '';const r=readiness(k);if(!r)return '';
@@ -1591,6 +1650,7 @@ $('gym').addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(
   else if(a==='undo'){const x=G.done.pop();if(x){const j=G.plan.findIndex(e=>e.n===x.n);if(j>=0){G.i=j;G.set=G.done.filter(d=>d.n===x.n).length;G.cur={n:x.n,w:x.w,r:x.r}}}if(G.done.length)S.lifts[G.k]=gymPack(G.done);else delete S.lifts[G.k];save();gymSave()}
   gymDraw()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&G)gymClose(false)});
+let amOpen=null;
 function setAm(k,m){if(Object.keys(m).length)S.morning[k]=m;else delete S.morning[k];save();drawWarns();heroLater()}
 /* leaving a field redraws the card. Wait until the press that left it is over, or the tap is lost */
 let pressed=false,heroT=null,allT=null,pressT=null;
@@ -1647,8 +1707,8 @@ function drawWeek(){
       '<div class="d-bot">'+(tags?'<div class="tags">'+tags+'</div>':'')+'<div class="d-title">'+(p?fmt(nameOf(p)):'—')+'</div><div class="d-place">'+(p?esc(p.s):'')+'</div>'+
       (isDone(d)?'<div class="d-ok">✓ '+(M.length?(M.every(a=>isFileId(a.id))?'בוצע · קובץ':'בוצע · סטרווה'):'בוצע')+'</div>':'')+(S.swaps[k]?'<div class="d-mv">הוזז</div>':'')+'</div></div>';
   }).join('');
-  week.querySelectorAll('.day').forEach(b=>{const go=()=>{sel=add(ws,+b.dataset.i);drawHero();drawWeek();const n=week.querySelector('.day[data-i="'+b.dataset.i+'"]');if(n&&document.activeElement===document.body)n.focus({preventScroll:true})};b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
-  drawWarns();drawSum();
+  week.querySelectorAll('.day').forEach(b=>{const go=()=>{sel=add(ws,+b.dataset.i);drawHero();drawWeek();showDay();const n=week.querySelector('.day[data-i="'+b.dataset.i+'"]');if(n&&document.activeElement===document.body)n.focus({preventScroll:true})};b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  drawStrip();drawWarns();drawSum();
 }
 /* weekly summary: what was done, what improved, what comes next */
 const actDay=a=>String(a.start_local||'').slice(0,10);
@@ -2381,7 +2441,7 @@ function startLocal(){
 }
 (async()=>{
   const Cl=DEMO?DemoPlatform:window.claude;
-  if(DEMO){$('demoTag').hidden=false;$('tagline').hidden=false;$('resetDemo').hidden=false;document.title='TEEP · הדגמה'}
+  if(DEMO){$('demoTag').hidden=false;$('tagline').hidden=false;try{if(!localStorage.getItem('demo_seen')){document.querySelector('section.hero').classList.add('first');localStorage.setItem('demo_seen','1')}}catch(e){}$('resetDemo').hidden=false;document.title='TEEP · הדגמה'}
   Cl.use('sample').then(s=>{sample=s;if(!s)$('coachBand').hidden=true});
   if(DEMO)$('toCal').hidden=$('toBak').hidden=false;else Cl.use('downloads').then(d=>{dl=d;$('toCal').hidden=$('toBak').hidden=!d}).catch(()=>{});
   $('upBtn').addEventListener('click',()=>$('upFile').click());
