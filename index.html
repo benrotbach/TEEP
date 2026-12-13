@@ -184,13 +184,16 @@ input,select,textarea{font-size:16px}
 #brkDlg .pvw.bad{border-color:var(--bad)}
 #resDlg{width:min(460px,calc(100vw - 32px))}#resDlg .bd{font-size:16px;line-height:1.55}#resDlg .warn{border-inline-start:4px solid var(--bad);padding-inline-start:12px}#resDlg .alt{min-height:48px;border:1.5px solid var(--ink);font-size:15px;font-weight:700;color:var(--ink)}
 #runF{align-items:flex-end}#runF .lab{width:100%}#runF label{display:grid;gap:4px;font-size:13px;color:var(--muted-d)}#runF input{width:5.6em}#runF .btn{min-height:40px}#runF .rf-e{width:100%;font-size:14px;color:var(--bad)}#runF .rf-e:empty{display:none}.rf-add{min-height:44px;font-size:15px;color:var(--muted-d);text-decoration:underline;text-underline-offset:4px;text-align:start}
+#bakNote{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border-inline-start:4px solid var(--accent);padding:6px 14px;margin:14px 0;font-size:15px;color:var(--ink-d)}#bakNote[hidden]{display:none}#bakNote span{flex:1 1 220px}#bakNote button{min-height:44px;padding:0 14px;border:1px solid var(--line-d-strong);color:var(--ink-d);font-size:14px;font-weight:600}
+#abDlg .del{padding:14px 20px 20px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:15px;line-height:1.55}#abDlg .del button{min-height:48px;border:1.5px solid var(--ink);font-size:15px;font-weight:700;color:var(--ink)}#abDlg .del .yes{background:var(--ink);color:var(--paper)}#abDlg .tx{padding:12px 20px 16px;font-size:15px;line-height:1.6}#abDlg .tx p+p{margin-top:8px}
+#welcome .wl-i{border-inline-start:4px solid var(--accent);padding-inline-start:12px;font-size:15px;line-height:1.55;color:var(--ink-d);margin-bottom:20px}#welcome .wl-i[hidden]{display:none}
 #welcome{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);padding:40px 0 48px;max-width:760px}#welcome[hidden]{display:none}
 #welcome h1{font-family:var(--f-he);font-size:clamp(36px,6vw,64px);font-weight:900;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
 #welcome .wl-s{font-size:18px;line-height:1.55;color:var(--muted-d);margin-top:16px;max-width:34em}
 #welcome .wl-w{display:grid;grid-template-columns:repeat(7,1fr);border-block:1px solid var(--line-d);margin:32px 0}
 #welcome .wl-w span{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0;font-size:13px;color:var(--muted-d)}#welcome .wl-w b{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,5vw,44px);line-height:1;direction:ltr;color:var(--ink-d)}#welcome .wl-w .q b{color:var(--accent)}#welcome .wl-w .o b{opacity:.4}
 #welcome .wl-b{display:flex;flex-wrap:wrap;gap:12px}#welcome .wl-d{display:flex;align-items:center;justify-content:center;height:64px;padding:0 28px;border:2px solid var(--line-d-strong);color:var(--ink-d);font-weight:700;font-size:18px;text-decoration:none}
-#welcome .wl-n{font-size:14px;line-height:1.55;color:var(--muted-d);margin-top:20px}#welcome .wl-n button{min-height:44px;padding:0 4px;color:var(--ink-d);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#welcome .wl-n{font-size:14px;line-height:1.55;color:var(--muted-d);margin-top:20px}#welcome .wl-i button{min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}#welcome .wl-n button+button{margin-inline-start:12px}#welcome .wl-n button{min-height:44px;padding:0 4px;color:var(--ink-d);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var(--bg)}.bar:has(~#welcome:not([hidden])) .status{display:none}
 @media (max-width:760px){#welcome .wl-b>*{width:100%}}
 #brkDlg .go,#resDlg .go{height:50px;background:var(--ink);color:var(--accent);font-size:16px;font-weight:800;border:0}
@@ -202,21 +205,21 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
 #brkDlg .ist .two button{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);font-size:14px;font-weight:700;color:var(--ink)}
 #brkDlg .ist .two .bk{background:var(--ink);color:var(--accent)}
 #brkDlg .med{border:1.5px solid var(--bad);padding:12px;font-size:14px;line-height:1.55}
-#howDlg{margin:auto;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:0;width:min(560px,calc(100vw - 32px));max-height:min(86vh,760px);overflow:auto;font-family:var(--f-he);letter-spacing:0;color-scheme:light}
-#howDlg::backdrop{background:rgba(13,12,10,.62)}
-#howDlg .hd{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:1}
-#howDlg h2{font-size:22px;font-weight:800;line-height:1.2;margin:0}
-#howDlg .x{flex:none;width:40px;height:40px;border:1px solid var(--line-strong);font-size:16px;color:var(--ink);background:none;cursor:pointer}
+#howDlg,#abDlg{margin:auto;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:0;width:min(560px,calc(100vw - 32px));max-height:min(86vh,760px);overflow:auto;font-family:var(--f-he);letter-spacing:0;color-scheme:light}
+#howDlg::backdrop,#abDlg::backdrop{background:rgba(13,12,10,.62)}
+#howDlg .hd,#abDlg .hd{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:1}
+#howDlg h2,#abDlg h2{font-size:22px;font-weight:800;line-height:1.2;margin:0}
+#howDlg .x,#abDlg .x{flex:none;width:40px;height:40px;border:1px solid var(--line-strong);font-size:16px;color:var(--ink);background:none;cursor:pointer}
 #howDlg .lead{padding:14px 20px;margin:0;font-size:15px;line-height:1.6}
 #howDlg .note{padding:14px 20px 18px;margin:0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
-#howDlg details{border-top:1px solid var(--line)}
-#howDlg summary{padding:14px 20px;font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
-#howDlg summary::-webkit-details-marker{display:none}
-#howDlg summary::after{content:'+';font-family:var(--f-mono);font-size:18px}
-#howDlg details[open] summary::after{content:'−'}
-#howDlg details[open] summary{background:var(--accent);color:var(--on-accent)}
-#howDlg ol{list-style:decimal;margin:0;padding:12px 20px 16px;padding-inline-start:42px;font-size:15px;line-height:1.6}
-#howDlg li+li{margin-top:4px}
+#howDlg details,#abDlg details{border-top:1px solid var(--line)}
+#howDlg summary,#abDlg summary{padding:14px 20px;font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+#howDlg summary::-webkit-details-marker,#abDlg summary::-webkit-details-marker{display:none}
+#howDlg summary::after,#abDlg summary::after{content:'+';font-family:var(--f-mono);font-size:18px}
+#howDlg details[open] summary::after,#abDlg details[open] summary::after{content:'−'}
+#howDlg details[open] summary,#abDlg details[open] summary{background:var(--accent);color:var(--on-accent)}
+#howDlg ol,#abDlg ol{list-style:decimal;margin:0;padding:12px 20px 16px;padding-inline-start:42px;font-size:15px;line-height:1.6}
+#howDlg li+li,#abDlg li+li{margin-top:4px}
 .loading{padding:56px 0;color:var(--muted-d);font-family:var(--f-mono);font-size:13px}
 
 #menuBtn{display:none}
@@ -541,6 +544,14 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
   <div class="hd"><h2 id="rsT">שחזור מגיבוי</h2><button type="button" class="x" id="rsX" aria-label="סגור">✕</button></div>
   <div class="bd" id="rsBody"></div>
 </dialog><input type="file" id="resFile" accept=".json,application/json" hidden>
+<dialog id="abDlg" aria-labelledby="abT">
+  <div class="hd"><h2 id="abT">התקנה ופרטיות</h2><button type="button" class="x" id="abX" aria-label="סגור">✕</button></div>
+  <details id="abIos"><summary>התקנה באייפון</summary><ol><li>פותחים את האתר בספארי.</li><li>לוחצים על כפתור השיתוף ובוחרים "הוספה למסך הבית".</li><li>פותחים את TEEP מהסמל החדש, ורק אז בונים את התוכנית.</li></ol><div class="tx"><p>חשוב להתקין לפני שבונים: האפליקציה במסך הבית לא רואה את מה שנשמר בספארי. כבר בנית בספארי? מורידים שם גיבוי, ומשחזרים אותו באפליקציה.</p></div></details>
+  <details id="abAnd"><summary>התקנה באנדרואיד</summary><ol><li>פותחים את האתר ב־Chrome.</li><li>לוחצים על שלוש הנקודות ובוחרים "הוספה למסך הבית" או "התקנת האפליקציה".</li></ol></details>
+  <details><summary>פרטיות</summary><div class="tx"><p>התוכנית, היומן, הדופק והפציעות נשמרים רק במכשיר שלך. אין הרשמה, אין מעקב, ואף אחד אחר לא רואה אותם, גם לא מי שבנה את TEEP.</p><p>האתר מתארח ב־GitHub. כמו בכל אתר, GitHub רואה את כתובת ה־IP של מי שנכנס.</p><p>הצד השני: אם המכשיר אבד או שהנתונים בדפדפן נמחקו, אי אפשר לשחזר בלי גיבוי. קובץ הגיבוי מכיל גם דופק ופציעות, אז שומרים אותו במקום פרטי.</p></div></details>
+  <details><summary>לא ייעוץ רפואי</summary><div class="tx"><p>TEEP מציעה אימונים לפי כללים כלליים. היא לא מכירה את המצב הרפואי שלך ולא מחליפה רופא או מאמן.</p><p>כאב בחזה, סחרחורת, קוצר נשימה לא רגיל או כאב שמחמיר: עוצרים ופונים לרופא. עם מחלה, פציעה, היריון או אחרי תקופה ארוכה בלי אימונים, מתייעצים עם רופא לפני שמתחילים.</p></div></details>
+  <div class="del" id="abDel"></div>
+</dialog>
 <dialog id="howDlg" aria-labelledby="howT">
   <div class="hd"><h2 id="howT">איך מוציאים קובץ מהשעון</h2><button type="button" class="x" id="howX" aria-label="סגור">✕</button></div>
   <p class="lead">מעלים קובץ FIT, GPX או TCX, או את קובץ ה־ZIP כמו שהוא. הקובץ נקרא במכשיר שלך ולא נשלח לשום מקום. בטלפון, שומרים את הקובץ באפליקציית הקבצים ואז בוחרים אותו כאן.</p>
@@ -558,10 +569,12 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
       <h1 id="wlT">התוכנית השבועית למי שרץ, מרים ועושה עוד ענף.</h1>
       <p class="wl-s">מסדרת את האימונים כך שלא ידרכו זה על זה, ומתעדכנת לפי מה שבאמת עשית.</p>
       <div class="wl-w" role="img" aria-label="שבוע לדוגמה: ריצות, כוח, ענף נוסף ומנוחה"><span>א׳<b>A</b></span><span>ב׳<b>R</b></span><span>ג׳<b>MT</b></span><span>ד׳<b>B</b></span><span>ה׳<b>MT</b></span><span class="q">ו׳<b>R</b></span><span class="o">ש׳<b>—</b></span></div>
+      <p class="wl-i" id="wlIos" hidden>באייפון: קודם מוסיפים את TEEP למסך הבית, ורק אז בונים תוכנית. <button type="button" id="wlHow">איך עושים את זה?</button></p>
       <div class="wl-b"><button type="button" class="pri" id="wlNew">לבנות תוכנית שלי</button><a class="wl-d" href="?demo">לראות הדגמה</a></div>
-      <p class="wl-n">בלי הרשמה. הנתונים נשמרים רק במכשיר הזה.<br><button type="button" id="wlRes">יש לי גיבוי, לשחזר אותו</button></p>
+      <p class="wl-n">בלי הרשמה. הנתונים נשמרים רק במכשיר הזה. האימונים הם הצעה ולא ייעוץ רפואי.<br><button type="button" id="wlRes">יש לי גיבוי, לשחזר אותו</button> <button type="button" id="wlAb">התקנה ופרטיות</button></p>
     </section>
     <div id="appTop" hidden>
+      <div id="bakNote" role="status" hidden></div>
       <section class="hero">
         <div><h1>TEEP</h1><div class="tagline" id="tagline" hidden><p class="tg-h">התוכנית השבועית למי שרץ, מרים ועושה עוד ענף.</p><p class="tg-s">מסדרת את האימונים כך שלא ידרכו זה על זה, ומתעדכנת לפי מה שבאמת עשית. זו הדגמה עם נתונים לדוגמה, בלי הרשמה.</p></div></div>
         <div class="range"><span class="lbl">שבוע</span><div class="val" id="rangeVal"></div><span class="yr" id="rangeYr"></span></div>
@@ -570,7 +583,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
         <nav class="nav" id="weekNav" aria-label="ניווט שבוע"><button type="button" id="prev">&rarr; שבוע קודם</button><button type="button" id="now">היום</button><button type="button" id="next">שבוע הבא &larr;</button></nav>
         <span class="sp"></span>
         <div class="nav" id="brkBox"><button type="button" id="brkBtn">השבוע לא כרגיל</button></div>
-        <nav class="nav" id="setNav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="toCal" hidden>ייצוא ליומן</button><button type="button" id="toBak" hidden>גיבוי</button><button type="button" id="toRes" hidden>שחזור מגיבוי</button><button type="button" id="toOwn" hidden>לתוכנית שלי</button><button type="button" id="openSet">הגדרות</button></nav>
+        <nav class="nav" id="setNav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="toCal" hidden>ייצוא ליומן</button><button type="button" id="toBak" hidden>גיבוי</button><button type="button" id="toRes" hidden>שחזור מגיבוי</button><button type="button" id="toAb" hidden>התקנה ופרטיות</button><button type="button" id="toOwn" hidden>לתוכנית שלי</button><button type="button" id="openSet">הגדרות</button></nav>
       </div>
       <section data-nav-t="today">
         <div class="strip" id="strip" role="group" aria-label="ימי השבוע"></div>
@@ -2268,7 +2281,7 @@ function navSync(){const j=$('jump');if(!j)return;const cb=$('coachBand'),off=!c
  j.addEventListener('click',e=>{const b=e.target.closest('button[data-nav]');if(b){hold=Date.now()+900;mark(b.dataset.nav)}else if(e.target.closest('[data-ask]')){hold=Date.now()+900;mark('coach')}});
  {const mo=new MutationObserver(navSync);mo.observe($('app'),{attributes:true,attributeFilter:['hidden']});mo.observe($('coachBand'),{attributes:true,attributeFilter:['hidden']})}
 }
-function drawAll(){setTimeout(navSync,0);if(!E)return;clearTimeout(allT);if(pressed){allT=setTimeout(drawAll,60);return}if(typing()){drawWeek();drawRuns();drawProg();return}drawHero();drawWeek();drawRuns();drawProg()}
+function drawAll(){setTimeout(navSync,0);if(!E)return;clearTimeout(allT);if(pressed){allT=setTimeout(drawAll,60);return}drawBakNote();if(typing()){drawWeek();drawRuns();drawProg();return}drawHero();drawWeek();drawRuns();drawProg()}
 
 $('prev').addEventListener('click',()=>{ws=add(ws,-7);sel=ws;drawAll();watchWeek()});
 $('next').addEventListener('click',()=>{ws=add(ws,7);sel=ws;drawAll();watchWeek()});
@@ -2453,7 +2466,10 @@ document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('clic
 $('askForm').addEventListener('submit',e=>{e.preventDefault();ask($('askIn').value)});
 /* calendar export: next 4 weeks as an .ics file (all-day events, reminder at 07:00) */
 let dl=null;
-function saveOut(fn,type,txt){if(!OUT)return dl.save({filename:fn,data:txt});
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),HOME=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+async function saveOut(fn,type,txt){if(!OUT)return dl.save({filename:fn,data:txt});
+  /* iPhone: a download from the home screen can get stuck on a preview, the share sheet has "Save to Files" */
+  if(OWN&&IOS&&navigator.canShare){const f=new File([txt],fn,{type:type.split(';')[0]});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name==='AbortError')throw {code:'declined'}}}}
   const u=URL.createObjectURL(new Blob([txt],{type})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r\n|\r|\n/g,'\\n');
 function icsFold(line){const enc=new TextEncoder();let out='',cur='',n=0;for(const ch of line){const b=enc.encode(ch).length;if(n+b>(out?74:75)){out+=cur+'\r\n ';cur='';n=0}cur+=ch;n+=b}return out+cur}
@@ -2481,7 +2497,17 @@ function icsText(){
     done('נשמר ✓');
   }catch(e){const c=e&&e.code;if(c==='declined')done('בוטל');else{done('לא זמין כאן');if(c!=='rate_limited')cb.hidden=true}}
 })}
-const saveBackup=()=>saveOut('TEEP-backup-'+key(today)+'.json','application/json',JSON.stringify({app:'TEEP',kind:'backup',v:1,saved:new Date().toISOString(),settings:C,state:S},null,1));
+const saveBackup=async()=>{await saveOut('TEEP-backup-'+key(today)+'.json','application/json',JSON.stringify({app:'TEEP',kind:'backup',v:1,saved:new Date().toISOString(),settings:C,state:S},null,1));if(OWN){LS.set('backup-at',key(today));drawBakNote()}};
+/* own plan: a reminder once there is something to lose and two weeks passed without a backup. "Not now" waits a week */
+function drawBakNote(){
+  const el=$('bakNote');if(!OWN||!C||!el)return;
+  const ok=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v),at=LS.get('backup-at'),later=LS.get('backup-later'),n=new Set([...Object.keys(S.done),...Object.keys(S.lifts),...Object.keys(S.tests),...fileList().map(f=>f.start_local.slice(0,10))]).size;
+  const days=ok(at)?Math.round((today-mk(at))/864e5):null,show=n>=4&&(days==null||days>=14)&&!(ok(later)&&later>key(today));
+  if(el.hidden===!show&&(!show||el.firstChild))return;el.hidden=!show;if(!show){el.textContent='';return}
+  el.innerHTML='<span>'+(days==null?'עוד לא שמרת גיבוי. אם המכשיר יאבד, היומן יאבד איתו.':'עברו '+fmt(days)+' ימים מהגיבוי האחרון.')+'</span><button type="button" id="bnGo">לגבות עכשיו</button><button type="button" id="bnNo">לא עכשיו</button>';
+  $('bnGo').addEventListener('click',()=>saveBackup().catch(()=>{}));
+  $('bnNo').addEventListener('click',()=>{LS.set('backup-later',key(add(today,7)));drawBakNote()});
+}
 {let busy=false;const bb=$('toBak');bb.addEventListener('click',async()=>{
   if(busy||!C)return;busy=true;
   const done=m=>{bb.textContent=m;setTimeout(()=>{bb.textContent='גיבוי';busy=false},2500)};
@@ -2561,24 +2587,36 @@ function readBackup(txt){
       (r.lost?'<p>'+esc(cnt(r.lost,'רשומה אחת לא הייתה תקינה','רשומות לא היו תקינות'))+' ולא תיכנס.</p>':'')+
       (C?'<p class="warn">השחזור מחליף את התוכנית ואת היומן שנמצאים עכשיו במכשיר.</p>':'')+
       '<button type="button" class="go" id="rsGo">לשחזר</button>'+(C?'<button type="button" class="alt" id="rsBak">להוריד קודם גיבוי של מה שיש עכשיו</button>':''));
-    if(C)$('rsBak').addEventListener('click',e=>{saveBackup();e.target.textContent='הגיבוי ירד ✓'});
+    if(C)$('rsBak').addEventListener('click',e=>{const b=e.target;saveBackup().then(()=>{b.textContent='הגיבוי נשמר ✓'}).catch(()=>{b.textContent='הגיבוי לא נשמר. לנסות שוב'})});
     $('rsGo').addEventListener('click',()=>{
       /* both parts are written, or neither. A write that fails leaves the old value in place, so only the first one is ever put back */
       const old=LS.get('train-state'),w1=LS.set('train-state',r.S);
       if(!w1||!LS.set('train-settings',r.C)){
         if(w1){if(old)LS.set('train-state',old);else try{localStorage.removeItem(KP+'train-state')}catch(e){}}
         err('אין מספיק מקום במכשיר לשחזור. הנתונים הקודמים נשארו.');return}
-      C=r.C;S=r.S;sel=today;ws=wk0(today);acts={};progActs=null;dg.close();setSync('ok','שמירה: במכשיר הזה');showApp();fileHooks.forEach(h=>h());askPersist();window.scrollTo(0,0)});
+      LS.set('backup-at',r.at&&key(r.at)<=key(today)?key(r.at):key(today));C=r.C;S=r.S;sel=today;ws=wk0(today);acts={};progActs=null;dg.close();setSync('ok','שמירה: במכשיר הזה');showApp();fileHooks.forEach(h=>h());askPersist();window.scrollTo(0,0)});
   });
 }
 /* ask the browser not to clear the plan when it runs low on space */
 function askPersist(){if(OWN&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
 /* the same plan open in another tab: take its changes, so the older tab does not write over them */
-if(OWN)addEventListener('storage',e=>{if(!e.newValue||!C)return;
+if(OWN)addEventListener('storage',e=>{if(C&&e.key===KP+'train-settings'&&!e.newValue){location.reload();return}if(!e.newValue||!C)return;
   if(e.key===KP+'train-state'){S=asState(LS.get('train-state')||{});if(!$('app').hidden)drawAll()}
   else if(e.key===KP+'train-settings'){C=LS.get('train-settings')||C;if(!$('app').hidden)showApp()}});
 $('toOwn').addEventListener('click',()=>{location.href=location.pathname});
 $('wlNew').addEventListener('click',openSetup);
+{const dg=$('abDlg'),box=$('abDel');
+  const ask=()=>{box.hidden=!OWN||!C;box.innerHTML='<button type="button" id="abAsk">למחוק את כל הנתונים שלי</button>';$('abAsk').addEventListener('click',()=>{
+    box.innerHTML='<p><b>למחוק הכול?</b> התוכנית, היומן וההגדרות יימחקו מהמכשיר הזה. אי אפשר לבטל.</p><button type="button" id="abBak">להוריד קודם גיבוי</button><button type="button" class="yes" id="abYes">למחוק הכול</button><button type="button" id="abNo">ביטול</button>';
+    box.scrollIntoView({block:'nearest'});$('abNo').focus();
+    $('abBak').addEventListener('click',e=>{const b=e.target;saveBackup().then(()=>{b.textContent='הגיבוי נשמר ✓'}).catch(()=>{b.textContent='הגיבוי לא נשמר. לנסות שוב'})});
+    $('abNo').addEventListener('click',ask);
+    $('abYes').addEventListener('click',()=>{C=null;for(const k of Object.keys(localStorage))if(k.startsWith('own_'))localStorage.removeItem(k);location.href=location.pathname})})};
+  const open=ios=>{if($('menuDlg').open)$('menuDlg').close();ask();if(ios)$('abIos').open=true;dg.showModal()};
+  $('toAb').addEventListener('click',()=>open());$('wlAb').addEventListener('click',()=>open());$('wlHow').addEventListener('click',()=>open(true));
+  $('abX').addEventListener('click',()=>dg.close());dg.addEventListener('click',e=>{if(e.target===dg)dg.close()});
+  $('wlIos').hidden=!(OWN&&IOS&&!HOME);
+}
 {let armed=null;const rb=$('resetDemo');rb.addEventListener('click',()=>{
   if(!DEMO)return;
   if(!armed){rb.textContent='לחץ שוב לאיפוס';armed=setTimeout(()=>{armed=null;rb.textContent='אפס הדגמה'},3000);return}
@@ -2594,7 +2632,7 @@ function startLocal(){
 }
 (async()=>{
   const Cl=DEMO?DemoPlatform:OWN?OwnPlatform:window.claude;
-  if(OWN){$('stStrava').hidden=true;$('toRes').hidden=false;setSync('ok','שמירה: במכשיר הזה');document.querySelectorAll('[data-own]').forEach(e=>{e.textContent=e.dataset.own})}
+  if(OWN){$('stStrava').hidden=true;$('toRes').hidden=$('toAb').hidden=false;setSync('ok','שמירה: במכשיר הזה');document.querySelectorAll('[data-own]').forEach(e=>{e.textContent=e.dataset.own})}
   if(DEMO){$('demoTag').hidden=false;$('tagline').hidden=false;try{if(!localStorage.getItem('demo_seen')){document.querySelector('section.hero').classList.add('first');localStorage.setItem('demo_seen','1')}}catch(e){}$('resetDemo').hidden=$('toOwn').hidden=false;try{if(!localStorage.getItem('own_train-settings'))$('toOwn').textContent='לבנות תוכנית שלי'}catch(e){}document.title='TEEP · הדגמה'}
   Cl.use('sample').then(s=>{sample=s;if(!s)$('coachBand').hidden=true});
   if(OUT)$('toCal').hidden=$('toBak').hidden=false;else Cl.use('downloads').then(d=>{dl=d;$('toCal').hidden=$('toBak').hidden=!d}).catch(()=>{});
