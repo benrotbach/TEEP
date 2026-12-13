@@ -213,6 +213,41 @@ for (let n = 1; n <= 300; n++) {
   if (/NaN|undefined/.test(E.profile())) fail(C, `${tag}: coach text is broken`);
 }
 console.log(`injury profiles checked: ${iChecked}`);
+
+// ---------- distances: 3 km, half marathon, and plans with no times at all ----------
+let dChecked = 0;
+for (let n = 1; n <= 400; n++) {
+  const C = profile('מרחק ' + n), D = C.goal.dist = pick([3, 5, 10, 21.1, 21.1]), half = D === 21.1, T = half ? 10 : D;
+  if (half) { C.runs = pick([2, 2, 3]); C.easyStart = pick([5, 6, 8, 10]) } else if (D === 3) C.easyStart = pick([2, 3, 4]);
+  const per = 230 + Math.floor(rnd() * 220), mode = pick(['both', 'cur', 'none']);
+  C.curs = mode === 'none' ? [] : [{ from: C.start, sec: Math.round(per * T) }];
+  C.goals = mode === 'both' ? [{ from: C.start, sec: Math.round(per * D * 1.02) }] : [];
+  if (n % 4 === 0) C.breaks = [{ from: key(add(mk(C.start), 30)), to: key(add(mk(C.start), 30 + pick([2, 9, 20]))) }];
+  if (n % 6 === 0) C.distFrom = key(add(mk(C.start), 42));
+  const W = buildWeek(C); if (W.main == null) continue;
+  const E = makeEngine(C), tag = `${D} km, ${mode}`; let maxL = null, prevQ = null, lastL = -1; dChecked++;
+  const from = C.distFrom ? 42 : 0;
+  for (let i = from; i < 7 * 26; i++) {
+    const d = add(mk(C.start), i), id = String(E.baseId(d) || ''), p = E.workout(id, d); if (!p) continue;
+    const txt = JSON.stringify(p);
+    if (/NaN|undefined|null|Infinity/.test(txt)) fail(C, `${tag}: broken text ${txt.slice(0, 160)}`);
+    if (mode === 'none' && /קצב \d|בקצב \d/.test(txt)) fail(C, `${tag}: a pace with no time to base it on`);
+    if (id[0] === 'L') {
+      const km = +id.slice(1); if (!half) fail(C, `${tag}: a long run outside half marathon`);
+      if (p.q) fail(C, `${tag}: the long run is a quality run`);
+      if (km > 18) fail(C, `${tag}: long run of ${km} km`);
+      if (maxL == null && km > Math.max(6, +C.easyStart + 1)) fail(C, `${tag}: first long run is already ${km} km`);
+      if (maxL != null && km > maxL + 1) fail(C, `${tag}: long run jumped from ${maxL} to ${km} km`);
+      if (lastL >= 0 && Math.floor(i / 7) === lastL) fail(C, `${tag}: two long runs in one week`);
+      maxL = Math.max(maxL || 0, km); lastL = Math.floor(i / 7);
+    }
+    if (p.q) { const q = +id[1]; if (prevQ != null && q !== prevQ && q !== (prevQ + 1) % 4) fail(C, `${tag}: Q${q} after Q${prevQ}`); prevQ = q; if (q === 3 && !p.t.includes(T + ' ק״מ')) fail(C, `${tag}: test is ${p.t}`); }
+  }
+  if (half && maxL == null) fail(C, `${tag}: half marathon plan with no long run`);
+  if (half && !C.breaks && !C.distFrom && W.T.includes('X') && C.easyStart >= 8 && maxL < 18) fail(C, `${tag}: long run only reached ${maxL} km`);
+  if (/NaN|undefined|null/.test(E.profile() + E.rules().join(' '))) fail(C, `${tag}: coach text is broken`);
+}
+console.log(`distance profiles checked: ${dChecked}`);
 console.log(`strength-only profiles checked: ${sChecked}`);
 console.log(`profiles checked: ${checked}, skipped (no free day): ${skipped}, weeks each: ${WEEKS}`);
 errors.forEach(e => console.log('::error::' + e));

@@ -2,7 +2,7 @@
 
 # TEEP
 
-**A training planner for runners who also lift and fight.** Set a 5K or 10K goal, your free days, strength sessions and other sports, and TEEP builds your weekly schedule by clear training rules, tracks what you actually did, and coaches you on what's next.
+**A training planner for runners who also lift and fight.** Pick a distance from 3K to a half marathon, with or without a goal time, add your free days, strength sessions and other sports, and TEEP builds your weekly schedule by clear training rules, tracks what you actually did, and coaches you on what's next.
 
 Named after the *teep*, the Muay Thai front kick that controls distance and rhythm in a fight. TEEP does the same for your training week.
 
@@ -22,7 +22,7 @@ TEEP הוא מתכנן אימונים בעברית, לריצה, לכוח ולע�
 
 ## מה היא עושה
 
-- **מסך הגדרה עם תצוגה מקדימה:** מטרה של 5 או 10 ק״מ, ימים פנויים, 0–5 אימוני כוח (A/B או גוף מלא), ענפים נוספים בימים קבועים, דופק מקסימלי או אזורים ידניים, ומגרש עם אורך הקפה.
+- **מסך הגדרה עם תצוגה מקדימה:** 3, 5, 10 ק״מ או חצי מרתון, עם זמן יעד או בלי, ימים פנויים, 0–5 אימוני כוח (A/B או גוף מלא), ענפים נוספים בימים קבועים, דופק מקסימלי או אזורים ידניים, ומגרש עם אורך הקפה.
 - **בונה תוכניות לפי כללים:**
   - לא אימון רגליים יום לפני אימון איכות.
   - לפחות יום מנוחה מלא אחד בשבוע.
