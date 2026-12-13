@@ -248,6 +248,43 @@ for (let n = 1; n <= 400; n++) {
   if (/NaN|undefined|null/.test(E.profile() + E.rules().join(' '))) fail(C, `${tag}: coach text is broken`);
 }
 console.log(`distance profiles checked: ${dChecked}`);
+
+// ---------- race date: load comes down before it and back up slowly after it ----------
+let rChecked = 0;
+for (let n = 1; n <= 400; n++) {
+  const C = profile('מרוץ ' + n), D = C.goal.dist = pick([3, 5, 10, 21.1]), half = D === 21.1, T = half ? 10 : D;
+  if (half) { C.runs = pick([2, 3]); C.easyStart = pick([6, 8]) }
+  const per = 230 + Math.floor(rnd() * 200), mode = pick(['both', 'cur', 'none']);
+  C.curs = mode === 'none' ? [] : [{ from: C.start, sec: per * T }]; C.goals = mode === 'both' ? [{ from: C.start, sec: Math.round(per * D) }] : [];
+  const at = 3 + Math.floor(rnd() * 110), rd = add(mk(C.start), at); C.races = [{ d: key(rd), dist: D }];
+  if (n % 5 === 0) C.races.push({ d: key(add(rd, 8 + Math.floor(rnd() * 30))), dist: D });
+  const brk = n % 4 === 0 ? [add(rd, -20), add(rd, -10)] : null; if (brk && at > 25) C.breaks = [{ from: key(brk[0]), to: key(brk[1]) }];
+  const W = buildWeek(C); if (W.main == null) continue; rChecked++;
+  const E = makeEngine(C), plain = makeEngine({ ...C, races: [] }), tag = `race ${D} km`, taper = { 3: 7, 5: 7, 10: 10, 21.1: 14 }[D], back = { 3: 3, 5: 4, 10: 6, 21.1: 14 }[D];
+  const heavy = id => /^[BF]/.test(id) || (id[0] === 'S' && C.sports[+id.slice(1)].legs);
+  const one = C.races.length === 1; let kmB = 0, kmP = 0;
+  for (let i = -30; i <= 30; i++) {
+    const d = add(rd, i); if (d < mk(C.start)) continue;
+    const id = String(E.baseId(d) || ''), p = E.workout(id, d), n2 = -i, id0 = String(plain.baseId(d) || '');
+    if (!p) { fail(C, `${tag}: day ${i} is empty`); continue }
+    if (/NaN|undefined|null|Infinity/.test(JSON.stringify(p))) fail(C, `${tag}: broken text ${JSON.stringify(p).slice(0, 160)}`);
+    if (E.fix(id, d) !== id && !/^[VP]/.test(id)) fail(C, `${tag}: day ${i} changes when it is read twice, ${id} to ${E.fix(id, d)}`);
+    if (n2 === 0 && (id !== 'G' || !p.race)) fail(C, `${tag}: race day is ${id}`);
+    if (n2 !== 0 && id === 'G' && one) fail(C, `${tag}: a race on day ${i}`);
+    if (n2 === 1 && p.c !== 'rest') fail(C, `${tag}: ${p.t} the day before`);
+    if (n2 >= 1 && n2 <= 3 && p.q) fail(C, `${tag}: quality ${n2} days before`);
+    if (n2 >= 1 && n2 <= 3 && heavy(id)) fail(C, `${tag}: heavy legs ${n2} days before`);
+    if (n2 >= 1 && n2 <= taper && id === 'Q3') fail(C, `${tag}: a test ${n2} days before`);
+    if (!one) continue;
+    if (n2 === -1 && p.c !== 'rest') fail(C, `${tag}: ${p.t} the day after`);
+    if (i > 0 && i <= back && p.q) fail(C, `${tag}: quality ${i} days after`);
+    if ((n2 > taper || i > back) && id !== id0) fail(C, `${tag}: day ${i} changed outside the race days, ${id0} to ${id}`);
+    if (n2 >= 1 && n2 <= taper && /^[EL]/.test(id) && /^[EL]/.test(id0)) { kmB += +id.slice(1); kmP += +id0.slice(1); if (+id.slice(1) > +id0.slice(1)) fail(C, `${tag}: longer run before the race`) }
+  }
+  if (kmP > 12 && !C.breaks && kmB > kmP * .85) fail(C, `${tag}: runs only came down from ${kmP} to ${kmB} km`);
+  if (/NaN|undefined|null/.test(E.profile() + E.rules().join(' '))) fail(C, `${tag}: coach text is broken`);
+}
+console.log(`race profiles checked: ${rChecked}`);
 console.log(`strength-only profiles checked: ${sChecked}`);
 console.log(`profiles checked: ${checked}, skipped (no free day): ${skipped}, weeks each: ${WEEKS}`);
 errors.forEach(e => console.log('::error::' + e));

@@ -596,6 +596,9 @@ input,select,textarea{font-size:16px}
           <label><span id="curLab">הזמן הנוכחי שלך (לא חובה)</span><input id="fCur" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="25:30"></label>
         </div>
         <p class="hint">הזמן הנוכחי הוא השיא או המבחן האחרון. כותבים דקות:שניות, או שעות:דקות:שניות. בלי זמנים, התוכנית תהיה לפי מאמץ ודופק, ואחרי המבחן הראשון יהיו גם קצבים.</p>
+        <label>תאריך מרוץ (לא חובה)<input id="fRace" type="date"></label>
+        <p class="hint" id="raceHint"></p>
+        <button type="button" id="raceX" class="add" hidden>להסיר את המרוץ</button>
       </fieldset>
       <fieldset>
         <legend>ימים וריצות</legend>
@@ -760,7 +763,7 @@ function makeEngine(C){
   /* injuries: each kind of session stops on its own and comes back on its own: up to 5 days off: one easy week; 6+: two; 21+: three. No quality on the way back. */
   const inj=(C.injuries||[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.from||'')&&(!x.to||x.from<=x.to)).map(x=>({a:mk(x.from),b:x.to?mk(x.to):null,off:x.off||[],part:x.part})).sort((x,y)=>x.a-y.a);
   const injOf=d=>inj.find(x=>d>=x.a&&(!x.b||d<=x.b))||null;
-  const catOf=id=>{id=String(id||'');return id[0]==='Q'?'Q':/^[EL]/.test(id)?'run':/^[ABF]/.test(id)?id[0]:id[0]==='S'?'S:'+((sp[+id.slice(1)]||{}).name||''):''};
+  const catOf=id=>{id=String(id||'');return /^[QKG]/.test(id)?'Q':/^[EL]/.test(id)?'run':/^[ABF]/.test(id)?id[0]:id[0]==='S'?'S:'+((sp[+id.slice(1)]||{}).name||''):''};
   const blk=(x,c)=>!!c&&(x.off.includes(c)||(c==='Q'&&x.off.includes('run')));
   const injCat=(c,d)=>{const x=injOf(d);return !!x&&blk(x,c)},blocked=(id,d)=>!!id&&injCat(catOf(id),d);
   const rg={},ranges=c=>rg[c]||(rg[c]=inj.filter(x=>blk(x,c)).reduce((o,x)=>{const l=o[o.length-1];if(l&&l.b&&x.a<=add(l.b,1))l.b=x.b;else o.push({a:x.a,b:x.b});return o},[]));
@@ -781,7 +784,13 @@ function makeEngine(C){
   const easyN=d=>{const w=weekN(d),n=calN(d);return n<=0||(!brk.length&&!inj.length)?w:effE[n]};
   const dl=C.deload==null?4:+C.deload,/* while an injury holds the runs back, light weeks go by the calendar, so the strength that goes on still gets them */
     deN=d=>{const n=calN(d);if(n<0||!inj.length)return weekN(d);grow(n+1);return injF[n]||injF[n-1]?n:weekN(d)},
-    dlW=[],isDeload=d=>{if(!(dl>0&&d>=start))return false;const n=calN(d);if(!inj.length)return (weekN(d)+1)%dl===0;for(let i=dlW.length;i<=n;i++)dlW[i]=(deN(add(wk0(start),7*i+3))+1)%dl===0&&!dlW[i-1];return !!dlW[n]},isLight=d=>isDeload(d)||!!rampOf(d);
+    dlW=[],isDeload=d=>{if(!(dl>0&&d>=start))return false;const n=calN(d);if(!inj.length)return (weekN(d)+1)%dl===0;for(let i=dlW.length;i<=n;i++)dlW[i]=(deN(add(wk0(start),7*i+3))+1)%dl===0&&!dlW[i-1];return !!dlW[n]},isLight=d=>isDeload(d)||!!rampOf(d)||nearRace(d);
+  /* race: {d:date, dist}. Load comes down before it (7 days; 10 for 10 km; 14 for a half) and goes back up slowly after it.
+     n = days to the race, m = days since it */
+  const races=(C.races||[]).filter(r=>r&&/^\d{4}-\d\d-\d\d$/.test(r.d||'')).map(r=>({x:mk(r.d),dist:+r.dist||D})).sort((a,b)=>a.x-b.x);
+  const TAPER={3:7,5:7,10:10,21.1:14},RECOV={3:3,5:4,10:6,21.1:14};
+  function raceAt(d){let b=null,a=null;for(const r of races){const n=Math.round((r.x-d)/DAYMS);if(n>=0&&n<=TAPER[r.dist]&&!b)b={n,dist:r.dist,x:r.x};if(n<0&&-n<=RECOV[r.dist])a={m:-n,dist:r.dist,x:r.x}}return b&&(b.n<=3||!a)?b:a}
+  function nearRace(d){const r=raceAt(d);return !!r&&(r.m?true:r.n>0&&r.n<=7)}
   /* after a change of distance, the distances start growing again from the beginning */
   const df=/^\d{4}-\d\d-\d\d$/.test(C.distFrom||'')?mk(C.distFrom):null,k0=df?easyN(df):0,w0f=df?Math.floor(weekN(df)/2):0,since=(k,z)=>Math.max(0,k-z);
   /* long run: one more km each time, up to 18; from there 18 and 14 take turns */
@@ -794,7 +803,18 @@ function makeEngine(C){
   const chipOf=s=>String(s.name||'ענף').trim().split(/\s+/)[0];
   const codeOf=s=>sportCode(s);
   /* what the plan holds for a day, before vacations */
-  const fix=(id,d)=>{if(!/^Q/.test(id||''))return id;const r=rampOf(d);return (r&&r.noQ)||injCat('Q',d)||injRamp('Q',d)?'E'+easyKm(!oneRun?since(easyN(d),k0):since(Math.floor(weekN(d)/2),w0f)):id};
+  const half5=x=>Math.max(2,Math.round(x*2)/2);
+  const heavy=id=>/^[BF]/.test(id)||(id[0]==='S'&&!!(sp[+id.slice(1)]||{}).legs);
+  function raceFix(id,d){
+    const r=raceAt(d);if(!r)return id&&/^[KG]/.test(id)?'E'+easyKm(since(easyN(d),k0)):id==='Y'?'R':id;
+    if(r.n===0)return 'G';if(!id||id==='R'||id==='Y')return id;
+    const run=/^[QKELG]/.test(id),km=/^[EL]/.test(id)?+id.slice(1):99,ek=easyKm(since(easyN(d),k0)),E=x=>'E'+Math.min(km,half5(x)),big=r.dist===HALF,shorty={3:2,5:3,10:4,21.1:5}[r.dist];
+    if(r.m){if(r.m===1||(big&&r.m<=3&&(run||heavy(id)))||(r.m===2&&heavy(id)))return 'Y';return run?E(Math.min(ek*.6,big?8:6)):id}
+    const n=r.n;
+    if(run){if(n===1)return 'Y';if(n<=3)return E(Math.min(ek*.6,shorty));if(n<=7)return /^[QK]/.test(id)?'K':E(Math.min(ek*.6,8));
+      if(id==='Q3')return 'Q1';if(/^[QK]/.test(id))return id[0]==='K'?'E'+half5(ek*.7):id;return id[0]==='L'?'L'+Math.min(km,half5(Math.max(longKm(since(easyN(d),k0)),longKm(since(easyN(d),k0)+1))*.65)):E(ek*.7)}
+    if(n>2&&n<5&&id[0]==='B')return 'A';if(n<=2||(n===3&&heavy(id))||(n===4&&id[0]==='F'))return 'Y';return id}
+  const fix=(id0,d)=>{const id=races.length||/^[KGY]/.test(id0||'')?raceFix(id0,d):id0;if(!/^[QK]/.test(id||''))return id;const r=rampOf(d);return (r&&r.noQ)||injCat('Q',d)||injRamp('Q',d)?(e=>raceAt(d)?raceFix(e,d):e)('E'+easyKm(!oneRun?since(easyN(d),k0):since(Math.floor(weekN(d)/2),w0f))):id};
   const planId=d=>fix(rawBase(d),d),baseId=d=>{if(breakOf(d)&&d>=start)return 'V';const id=planId(d);return blocked(id,d)?'P':id};
   function rawBase(d){
     const k=key(d);if(C.overrides&&C.overrides[k])return C.overrides[k];
@@ -808,6 +828,17 @@ function makeEngine(C){
     if(t==='X'){const k=since(easyN(d),k0);return d.getDay()===longD?'L'+longKm(k):'E'+easyKm(k)}
     return t;
   }
+  const raceNm=x=>x===HALF?'חצי מרתון':x+' ק״מ';
+  function race(d){const r=raceAt(d),x=r?r.dist:D,g=x===D?goalSec(d):null,es=x===D?estSec(d):null,slow=g&&es&&es>g*1.03,pc=g||es,gp=pc?pc/x:0;
+    return {c:'run',q:1,race:1,chip:'מרוץ',t:'מרוץ '+raceNm(x),s:'בהצלחה!',d:['חימום 10 דקות ריצה קלה, ו־3 האצות קצרות',
+      raceNm(x)+(g?', היעד: מתחת ל־'+mmss(g)+' ('+mmss(gp)+' לק״מ)':es?', לפי הזמן הנוכחי שלך כ־'+mmss(es)+' ('+mmss(gp)+' לק״מ)':', לפי הרגשה: מתחילים רגוע ומגבירים'),
+      ...(slow?['הזמן הנוכחי שלך מתאים לכ־'+mmss(es)+'. בטוח יותר להתחיל בקצב '+mmss(es/x)+' לק״מ, ולהאיץ בחצי השני.']:['הקילומטר הראשון לא מהיר מהיעד. מאיצים בסוף.']),
+      'בלי ניסויים היום: נעליים ואוכל שכבר מכירים.'],
+      w:[{n:'מרוץ',g:'מרחק '+x+' ק״מ',a:gp?'קצב '+mmss((slow?es/x:gp)-5)+'–'+mmss((slow?es/x:gp)+5)+' לק״מ':''}]}}
+  /* a few short reps at race pace, 4-7 days before */
+  function sharp(d){const r=raceAt(d),x=r?r.dist:D,rs=x===D?refSec(d):null,gp=rs?rs/x:0,rp=x>=10?3:4,tg=x>=10?800:400,n=tr?Math.max(1,Math.round(tg/lap)):0,len=tr?n*lap:tg,lp=tr?' ('+(n===1?'הקפה':n+' הקפות')+')':'';
+    return {c:'run',q:1,chip:'חידוד',t:rp+'×'+dist(len),s:where,d:['חימום 10 דקות ריצה קלה',rp+' חזרות של '+dist(len)+lp+(gp?' בקצב המרוץ, '+mmss(gp):' בקצב שבו תרצה לרוץ את המרוץ'),'2:00 התאוששות בהליכה. מסיימים עם תחושה שיש עוד כוח.','קירור 5 דקות'],
+      w:[{n:'חימום',g:'זמן 10:00',a:Z?'דופק עד '+Z[1]:''},{rep:rp,s:[{n:'עבודה',g:'מרחק '+dist(len)+lp,a:gp?'קצב '+mmss(gp-5)+'–'+mmss(gp+5)+' לק״מ':''},{n:'התאוששות',g:'זמן 2:00',a:''}]},{n:'קירור',g:'זמן 5:00',a:''}]}}
   function easy(km,d,lg){const es=easySec(d),nm=lg?'ריצה ארוכה':'ריצה קלה';return {c:'run',...(lg?{long:1}:{}),chip:nm,t:nm+' '+km+' ק״מ',s:Z?'דופק עד '+Z[1]:'קצב שיחה',
     d:[km+' ק״מ בפארק או ברחוב',Z?'דופק '+(Z[0]+1)+'–'+Z[1]+' לאורך כל הריצה':'קצב נוח שמאפשר לדבר לאורך כל הריצה',...(es?['כ־'+Math.round(km*es/60)+' דקות (הערכה)']:[]),...(lg&&km>=12?['לוקחים מים. אם הריצה ארוכה משעה וחצי, גם משהו קטן לאכול.']:[])],
     w:[{n:'ריצה',g:'מרחק '+km+' ק״מ',a:Z?'דופק עד '+Z[1]:''}]}}
@@ -838,9 +869,12 @@ function makeEngine(C){
     if(!id)return null;
     const st=C.strength||{},gym=st.gym||'';
     let p=null;
-    const ir=injRamp(catOf(id),d),lt=isLight(d)||!!ir;
-    if(id[0]==='E'||id[0]==='L')p=easy(lt?Math.max(2,Math.round(+id.slice(1)*1.4)/2):+id.slice(1),d,id[0]==='L');
+    const ir=injRamp(catOf(id),d),lt=isLight(d)||!!ir,rx=raceAt(d);
+    if(id[0]==='E'||id[0]==='L')p=easy(lt&&!rx?Math.max(2,Math.round(+id.slice(1)*1.4)/2):+id.slice(1),d,id[0]==='L');
     else if(/^Q[0-3]$/.test(id))p=quality(+id[1],d,lt);
+    else if(id==='G')p=race(d);
+    else if(id==='K')p=sharp(d);
+    else if(id==='Y')p=rx&&rx.m?{c:'rest',chip:'מנוחה',t:'התאוששות',s:'אחרי המרוץ',d:['מתאוששים מהמרוץ. הליכה קלה תעזור לרגליים.']}:{c:'rest',chip:'מנוחה',t:'מנוחה',s:'לפני המרוץ',d:['נחים לקראת המרוץ'+(rx?' של '+rx.x.getDate()+'.'+(rx.x.getMonth()+1):'')+'. האימון שהיה כאן ירד, כדי להגיע עם רגליים רעננות.']};
     else if(id==='V'){const x=breakOf(d);p={c:'rest',chip:'חופשה',t:'חופשה',s:'התוכנית מחכה',d:['התוכנית בהפסקה'+(x?' עד '+x.b.getDate()+'.'+(x.b.getMonth()+1):'')+'. ממשיכים מאיפה שעצרת.']}}
     else if(id==='P'){const x=injOf(d);p={c:'rest',chip:'פציעה',t:'ירד: פציעה',s:'מתאוששים',d:['האימון ירד בגלל הפציעה'+(x&&!x.b?', עד שמסמנים "חזרתי"':'')+'. הוא לא נחשב כפספוס.']}}
     else if(id==='D')p={c:'rest',chip:'ירד',t:'ירד השבוע',s:'שבוע עמוס',d:['האימון ירד כי השבוע עמוס. הוא לא נחשב כפספוס.']};
@@ -853,7 +887,9 @@ function makeEngine(C){
       else return null;
       if(id.includes('W:')){const t=W.T[+id.split(':')[1]],s=t&&sp[+t.slice(1)];if(s)p.note='מחר '+chipOf(s)+': אם הרגליים כבדות, להוריד סט מתרגילי הרגליים הכבדים.'}
     }
-    if(lt&&p.c!=='rest'){const rp=rampOf(d)||ir;p.light=1;if(rp)p.ramp=ir?2:1;p.d=p.d.concat(rp?(p.c==='run'?(p.q?'חזרה הדרגתית: פחות מהרגיל, באותו קצב.':'חזרה הדרגתית: ריצה קצרה, בקצב שיחה.'):p.c==='mt'?'חזרה הדרגתית: אם אפשר, בעצימות נמוכה יותר.':'חזרה הדרגתית: חצי מהסטים, בלי העלאות. אם כבד, מורידים 10% מהמשקל.'):p.c==='run'?(id==='Q3'?'שבוע קל: המבחן נשאר, עם רגליים רעננות.':p.q?'שבוע קל: פחות מהרגיל, באותו קצב.':'שבוע קל: ריצה קצרה מהרגיל.'):p.c==='mt'?'שבוע קל: אם אפשר, בעצימות נמוכה יותר.':'שבוע קל: אותו משקל, חצי מהסטים, בלי העלאות.');if(ir)p.d.push('אם הכאב חוזר, עוצרים.')}
+    if(rx&&!p.race&&p.c!=='rest'&&(nearRace(d)||p.c==='run')&&!(ir||rampOf(d))){p.near=rx.m?2:1;if(nearRace(d))p.light=1;
+      p.d=p.d.concat(rx.m?(p.c==='run'?'אחרי המרוץ: ריצה קצרה, רק אם הרגליים מרגישות טוב.':p.c==='mt'?'אחרי המרוץ: בעצימות נמוכה.':'אחרי המרוץ: אותו משקל, חצי מהסטים, בלי העלאות.'):p.c==='run'?(p.q?'לקראת המרוץ: לא מוסיפים חזרות ולא מאיצים.':'לקראת המרוץ: פחות ק״מ, כדי להגיע רענן.'):p.c==='mt'?'לקראת המרוץ: בעצימות נמוכה.':'לקראת המרוץ: אותו משקל, חצי מהסטים, בלי העלאות.')}
+    else if(lt&&!p.race&&p.c!=='rest'){const rp=rampOf(d)||ir;p.light=1;if(rp)p.ramp=ir?2:1;p.d=p.d.concat(rp?(p.c==='run'?(p.q?'חזרה הדרגתית: פחות מהרגיל, באותו קצב.':'חזרה הדרגתית: ריצה קצרה, בקצב שיחה.'):p.c==='mt'?'חזרה הדרגתית: אם אפשר, בעצימות נמוכה יותר.':'חזרה הדרגתית: חצי מהסטים, בלי העלאות. אם כבד, מורידים 10% מהמשקל.'):p.c==='run'?(id==='Q3'?'שבוע קל: המבחן נשאר, עם רגליים רעננות.':p.q?'שבוע קל: פחות מהרגיל, באותו קצב.':'שבוע קל: ריצה קצרה מהרגיל.'):p.c==='mt'?'שבוע קל: אם אפשר, בעצימות נמוכה יותר.':'שבוע קל: אותו משקל, חצי מהסטים, בלי העלאות.');if(ir)p.d.push('אם הכאב חוזר, עוצרים.')}
     if(p.c!=='rest'&&injOf(d))p.d=p.d.concat('יש פציעה: עושים רק מה שלא כואב. אם כואב, עוצרים.');
     p.id=id;return p;
   }
@@ -869,6 +905,7 @@ function makeEngine(C){
     if(dlR)R.push(dlR);
     if(half)R.push('ריצה ארוכה בקצב שיחה'+(longD==null?'':' פעם בשבוע')+'. היא מתארכת בקילומטר בכל פעם, עד '+LONG+' ק״מ.','המבחן הוא על 10 ק״מ, וממנו מעריכים את הזמן לחצי מרתון.');
     if(runOn&&!refSec(new Date()))R.push('בלי זמן יעד, אימוני האיכות לפי מאמץ מ־1 עד 10. אחרי המבחן הראשון יהיו גם קצבים.');
+    const nx=races.find(r=>r.x>=new Date(new Date().setHours(0,0,0,0)));if(nx)R.push('לפני מרוץ מורידים עומס '+TAPER[nx.dist]+' ימים: פחות ק״מ, בלי מבחן, ובלי רגליים כבדות ב־4 הימים האחרונים. יום לפני נחים. אחרי המרוץ '+RECOV[nx.dist]+' ימים קלים.');
     R.push('ריצה נוספת בשבוע תמיד קלה.','אחרי אימון קשה במיוחד, הריצה הבאה קלה.','יום מנוחה מלא אחד בשבוע לפחות.');
     if(tr){const o=[0,1,2,3,4,5,6].filter(d=>C.track.open[d]);
       R.push('אימוני איכות במגרש'+(C.track.name?' '+bi(C.track.name):'')+' (הקפה '+lap+' מ׳)'+(o.length===1?', פתוח כל '+DAYS[o[0]]:o.length&&o.length<7?', פתוח בימים '+o.map(x=>DAYS[x]).join(', '):'')+'.')}
@@ -884,9 +921,10 @@ function makeEngine(C){
       'לו״ז קבוע: '+T+'.'+(+st.n&&st.split!=='F'?' A = '+st.a+', B = '+st.b+(st.gym?' ('+st.gym+')':'')+'.':'')+(tr?' מגרש'+(C.track.name?' '+C.track.name:'')+': הקפה '+lap+' מ׳.':'')+'\n'+
       'כללים: '+rules().join(' ')+(Z?' באינטרוולים הדופק בהתאוששות צריך לרדת ל־'+(Z[2]+1)+'.':'')+' אחרי אימון קשה (Relative Effort מעל 100) הריצה הבאה קלה.\n'+
       (x=>x?'פציעה פעילה מאז '+key(x.a)+(x.part?', אזור: '+({leg:'רגל',arm:'יד או כתף',back:'גב'}[x.part]||'אחר'):'')+'. אימונים שירדו מופיעים בתוכנית כ"ירד: פציעה". אל תאבחן, אל תציע להחזיר אותם לפני שהמתאמן מסמן "חזרתי", ואם הכאב חזק או נמשך הפנה לרופא או לפיזיותרפיסט.\n':'')(injOf(new Date(new Date().setHours(0,0,0,0))))+
+      (r=>r?'המרוץ הבא: '+raceNm(r.dist)+' בתאריך '+key(r.x)+'. אל תציע להוסיף עומס בימי הורדת העומס שלפניו.\n':'')(races.find(r=>r.x>=new Date(new Date().setHours(0,0,0,0))))+
       'אם אתה מציע לשנות ימים, כתוב בדיוק אילו ימים להחליף (המתאמן מחליף ביומן בעצמו).';
   }
-  return {W,Z,baseId,planId,fix,breakOf,rampOf,injOf,injRamp,catOf,blocked,isDeload,workout,rules,profile,easySec,goalSec,curSec,goalT,estSec,refSec,longD,oneRun,TD,start,D,runOn,isLight};
+  return {W,Z,baseId,planId,fix,breakOf,rampOf,injOf,injRamp,catOf,blocked,isDeload,workout,rules,profile,easySec,goalSec,curSec,goalT,estSec,refSec,longD,oneRun,TD,start,D,races,raceAt,nearRace,raceNm,TAPER,RECOV,runOn,isLight};
 }
 /*END*/
 
@@ -1064,7 +1102,7 @@ function demoSample(){
 }
 const DemoPlatform={use:async n=>n==='db'?demoDb():n==='user'?{id:async()=>DEMO_UID}:n==='mcp'?demoMcp():n==='sample'?demoSample():null};
 
-let C=null,E=null,S={done:{},swaps:{},tests:{},morning:{},seen:{},lifts:{},files:{},skip:{}};
+let C=null,E=null,S={done:{},swaps:{},tests:{},morning:{},seen:{},lifts:{},files:{},skip:{},races:{}};
 let sel=today,ws=wk0(today);
 let setRef=null,stRef=null,writing=Promise.resolve(),useLocal=true;
 const LS={get:k=>{try{return JSON.parse(localStorage.getItem(KP+k)||'null')}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(KP+k,JSON.stringify(v))}catch(e){}}};
@@ -1323,16 +1361,18 @@ function drawHero(){
     const v=S.tests[k];
     tres='<form class="panel" id="tf"><span class="lab">תוצאת המבחן</span><label for="tIn" class="sr">התוצאה במבחן</label><input id="tIn" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="23:58" value="'+(v?esc(mmss(v)):'')+'"><button type="submit" class="btn">שמור תוצאה</button></form>';
   }
+  if(p.race&&sel<=today){const v=raceRes()[k];
+    tres='<form class="panel" id="rf"><span class="lab">תוצאת המרוץ</span><label for="rIn" class="sr">התוצאה במרוץ</label><input id="rIn" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="'+({3:'14:00',5:'23:58',10:'49:30',21.1:'1:50:00'}[E.raceAt(sel).dist])+'" value="'+(v?esc(mmss(v)):'')+'"><button type="submit" class="btn">שמור תוצאה</button></form>'}
   let am='';
   if(sel<=today){const m=S.morning[k]||{},SL=[['good','טובה'],['ok','בינונית'],['bad','גרועה']];
     am='<div class="panel"><span class="lab">'+(isT?'הבוקר':'בוקר')+'</span><label for="amHr">דופק במנוחה</label><input id="amHr" type="number" inputmode="numeric" enterkeyhint="done" min="30" max="120" placeholder="—" value="'+(m.rhr?esc(m.rhr):'')+'"><span class="amOk" id="amOk" aria-live="polite"></span><span>שינה</span><span class="seg" id="amSl" role="group" aria-label="שינה">'+SL.map(([v,t])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(m.sleep===v)+'">'+t+'</button>').join('')+'</span></div>'}
   const lf=(p.c==='a'||p.c==='b')?(sel<=today?liftPanel(k,p):futureLiftPanel(k,p)):'';
   const days=weekDays();
-  const opts=days.filter(d=>key(d)!==k&&idOf(d)!=='V').map(d=>'<option value="'+key(d)+'">'+esc(DAYS[d.getDay()]+' '+short(d)+' · '+(planOf(d)?nameOf(planOf(d)):'—'))+'</option>').join('');
-  const inWeek=p.id!=='V'&&days.some(d=>key(d)===k);
+  const opts=days.filter(d=>key(d)!==k&&!/^[VG]$/.test(idOf(d))).map(d=>'<option value="'+key(d)+'">'+esc(DAYS[d.getDay()]+' '+short(d)+' · '+(planOf(d)?nameOf(planOf(d)):'—'))+'</option>').join('');
+  const inWeek=!/^[VG]$/.test(p.id)&&days.some(d=>key(d)===k);
   const wStep=s=>'<li><b>'+esc(s.n)+'</b> · '+fmt(s.g)+(s.a?' · <span class="w-a">התראת '+fmt(s.a)+'</span>':'')+'</li>';
   const wOne=p.w&&p.w.length===1&&!p.w[0].rep;
-  const watch=p.w?'<div class="watch"><span class="lab">לבנות בשעון</span><p class="w-how">'+(wOne?'אימון ← ריצה בחוץ ← ⋯ ← יצירת אימון ← מרחק. את התראת הדופק מוסיפים בעריכה ← התראות.':'אימון ← ריצה בחוץ ← ⋯ ← יצירת אימון ← מותאם. מוסיפים את השלבים לפי הסדר.')+'</p><ol>'+
+  const watch=p.w?'<div class="watch"><span class="lab">לבנות בשעון</span><p class="w-how">'+(wOne?'אימון ← ריצה בחוץ ← ⋯ ← יצירת אימון ← מרחק. את ההתראה מוסיפים בעריכה ← התראות.':'אימון ← ריצה בחוץ ← ⋯ ← יצירת אימון ← מותאם. מוסיפים את השלבים לפי הסדר.')+'</p><ol>'+
     p.w.map(s=>s.rep?'<li><b>חזרות ×'+s.rep+'</b><ol>'+s.s.map(wStep).join('')+'</ol></li>':wStep(s)).join('')+'</ol></div>':'';
   const det=(p.d.length>1?'<ul>'+p.d.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>':'<p class="sub">'+fmt(p.d[0])+'</p>')+(p.note?'<p class="note">'+fmt(p.note)+'</p>':'')+watch;
   hero.innerHTML=bibOf(cls,txt,top)+
@@ -1344,6 +1384,8 @@ function drawHero(){
   const ah=$('amHr');if(ah){let tm=null;const commit=()=>{clearTimeout(tm);const v=Math.round(+ah.value),m={...(S.morning[k]||{})};const nv=v>=30&&v<=120?v:undefined;if(nv===m.rhr)return;if(nv)m.rhr=nv;else delete m.rhr;setAm(k,m);const ok=$('amOk');if(ok&&nv){ok.textContent='נשמר ✓';setTimeout(()=>{if(ok.isConnected)ok.textContent=''},1800)}};
     ah.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(commit,700)});ah.addEventListener('change',commit);ah.addEventListener('blur',commit)}
   const as=$('amSl');if(as)as.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m={...(S.morning[k]||{})};const hv=ah?Math.round(+ah.value):0;if(hv>=30&&hv<=120)m.rhr=hv;m.sleep=m.sleep===b.dataset.v?undefined:b.dataset.v;if(!m.sleep)delete m.sleep;setAm(k,m);as.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===m.sleep)))});
+  const rf=$('rf');if(rf)rf.addEventListener('submit',e=>{e.preventDefault();saveRace(k,$('rIn').value)});
+  for(const id of ['tIn','rIn']){const x=$(id);if(x)x.addEventListener('input',()=>x.setCustomValidity(''))}
   const tf=$('tf');if(tf)tf.addEventListener('submit',e=>{e.preventDefault();saveTest(k,$('tIn').value)});
   if($('lf'))wireLifts(k,p);
   hero.querySelectorAll('.hrBtn').forEach(b=>b.addEventListener('click',()=>loadHR(b)));
@@ -1373,16 +1415,16 @@ function mixCtx(k,p){
   if(run&&nx&&nx.long)return {cut:1,why:'מחר ריצה ארוכה: ברגליים בלי העלאה וסט אחד פחות'};
   if(run&&n2&&n2.id==='Q3')return {cut:1,why:'מבחן בעוד יומיים: ברגליים בלי העלאה וסט אחד פחות'};
   if(String(p.id).includes('W:'))return {cut:1,why:'מחר ענף שמעמיס על הרגליים: ברגליים בלי העלאה וסט אחד פחות'};
-  if(run&&hardRun(add(d,-1))){const yp=planOf(add(d,-1));return {cut:0,why:'אתמול '+(yp&&yp.q?(yp.id==='Q3'?'מבחן':'אימון איכות'):'ריצה קשה')+': ברגליים לא מעלים היום'}}
+  if(run&&hardRun(add(d,-1))){const yp=planOf(add(d,-1));return {cut:0,why:'אתמול '+(yp&&yp.q?(yp.race?'מרוץ':yp.id==='Q3'?'מבחן':'אימון איכות'):'ריצה קשה')+': ברגליים לא מעלים היום'}}
   return null;
 }
 function mixAdj(x,e,ctx){if(!ctx||!isLeg(x.n))return x;const y={...x};if(y.w>=e.w){y.w=e.w;y.r=e.r}if(ctx.cut)y.s=Math.max(1,(+y.s||1)-1);y.why='בלי העלאה היום'+(ctx.cut?', סט אחד פחות':'')+' (שילוב)';y.mix=1;return y}
 function readiness(k){const m=S.morning&&S.morning[k];if(!m)return '';const b=rhrBase(k),up=b&&m.rhr?m.rhr-b:0;
   return up>=7?'הדופק במנוחה גבוה ב־'+up+' מהממוצע':m.sleep==='bad'?'אחרי לילה גרוע':''}
-function lightCtx(k,p){if(!E||!p)return null;if(p.light){const rp=p.ramp;return {half:1,ramp:!!rp,why:rp?'חזרה הדרגתית: חצי מהסטים, ואם כבד מורידים 10% מהמשקל':'שבוע קל: אותו משקל, חצי מהסטים'}}
+function lightCtx(k,p){if(!E||!p)return null;if(p.light){const rp=p.ramp;return {half:1,ramp:!!rp,near:p.near,why:p.near?(p.near===2?'אחרי המרוץ':'לקראת המרוץ')+': אותו משקל, חצי מהסטים':rp?'חזרה הדרגתית: חצי מהסטים, ואם כבד מורידים 10% מהמשקל':'שבוע קל: אותו משקל, חצי מהסטים'}}
   const r=readiness(k);return r?{half:0,why:'הבוקר '+r+': היום בלי העלאות וסט אחד פחות'}:null}
 const lcS=(s,lc)=>lc?(lc.half?Math.max(1,Math.ceil((+s||1)/2)):Math.max(1,(+s||1)-1)):s;
-function allAdj(x,e,lc){if(!lc)return x;const y={...x};if(y.w>=e.w){y.w=e.w;y.r=e.r}y.s=lcS(y.s,lc);y.why=lc.half?(lc.ramp?'חזרה הדרגתית: בלי העלאה, פחות סטים':'שבוע קל: אותו משקל, פחות סטים'):'קל היום: בלי העלאה, סט אחד פחות';delete y.mix;return y}
+function allAdj(x,e,lc){if(!lc)return x;const y={...x};if(y.w>=e.w){y.w=e.w;y.r=e.r}y.s=lcS(y.s,lc);y.why=lc.half?(lc.near?(lc.near===2?'אחרי המרוץ':'לקראת המרוץ')+': אותו משקל, פחות סטים':lc.ramp?'חזרה הדרגתית: בלי העלאה, פחות סטים':'שבוע קל: אותו משקל, פחות סטים'):'קל היום: בלי העלאה, סט אחד פחות';delete y.mix;return y}
 const allHead=lc=>lc?'<p class="lf-mix">'+fmt(lc.why+'.')+'</p>':'';
 const mixHead=(ctx,L)=>ctx&&L.some(e=>isLeg(e.n))?'<p class="lf-mix">'+fmt('שילוב: '+ctx.why+'.')+'</p>':'';
 /* "ready today?": one verdict from the morning check, yesterday's load and today's plan */
@@ -1392,18 +1434,18 @@ function readyToday(k,p){
   else if(m.rhr)ok.push('דופק במנוחה '+m.rhr);
   if(m.sleep==='bad'){sc+=2;why.push('לילה גרוע')}else if(m.sleep==='ok'){sc+=1;why.push('שינה בינונית')}else if(m.sleep==='good')ok.push('שינה טובה');
   let yl=0;const ls=legLoad(yk),done=isDone(y)||runsOn(y).length>0;
-  if(E.runOn!==false&&hardRun(y)){yl=1;why.push('אתמול '+(yp&&yp.q?(yp.id==='Q3'?'מבחן':'אימון איכות'):'ריצה קשה'))}
+  if(E.runOn!==false&&hardRun(y)){yl=1;why.push('אתמול '+(yp&&yp.q?(yp.race?'מרוץ':yp.id==='Q3'?'מבחן':'אימון איכות'):'ריצה קשה'))}
   if(ls>=6){yl=1;why.push('אתמול רגליים ('+ls+' סטים)')}
   else if(legsSport(yp)&&done){yl=1;why.push('אתמול '+yp.t)}
   sc+=yl;
   const morning=!!(m.rhr||m.sleep),lv=sc>=2?'easy':sc===1?'care':'go';
   if(!morning&&!yl)return {lv:'none'};
-  const c=!p||p.c==='rest'?'rest':p.c==='run'?(p.q?'q':'run'):(p.c==='a'||p.c==='b')?'str':'mt';
+  const c=!p||p.c==='rest'?'rest':p.c==='run'?(p.race?'race':p.q?'q':'run'):(p.c==='a'||p.c==='b')?'str':'mt';
   const ll=c==='str'?lastLifts(k,p):null,mc=c==='str'&&(!ll||ll[1].some(e=>isLeg(e.n)))?mixCtx(k,p):null,lc=c==='str'?lightCtx(k,p):null,st=lc?(lc.half?lc.why+'.':'בלי העלאות היום וסט אחד פחות.'):mc?mc.why+'.':null;
   const T={
-    go:{q:'אפשר ללכת על אימון האיכות כמתוכנן.',run:'ריצה כמתוכנן.',str:st||'אימון כרגיל, עם ההעלאות שבתוכנית.',mt:'יום רגיל, כמתוכנן.',rest:'יום מנוחה. הגוף מתחזק היום.'},
-    care:{q:'עושים את האימון, אבל בקצב היעד ולא מהר יותר. אפשר לוותר על החזרה האחרונה.',run:'ריצה קלה באמת, בקצב שיחה.',str:st||'אימון כרגיל, בלי לרדוף אחרי שיא.',mt:'בעצימות בינונית, בלי להתאמץ עד הסוף.',rest:'יום מנוחה, בדיוק בזמן.'},
-    easy:{q:'עדיף להחליף לריצה קלה, או להזיז את האיכות ליום אחר השבוע.',run:'ריצה קלה וקצרה, ואפשר גם לנוח.',str:st||'המשקלים כמו בתוכנית, אבל אם משהו מרגיש כבד לא מעלים היום.',mt:'בקלות, ואפשר גם לדלג.',rest:'יום מנוחה, בדיוק מה שצריך.'}};
+    go:{race:'יום מרוץ. עשית את העבודה, עכשיו נהנים.',q:'אפשר ללכת על אימון האיכות כמתוכנן.',run:'ריצה כמתוכנן.',str:st||'אימון כרגיל, עם ההעלאות שבתוכנית.',mt:'יום רגיל, כמתוכנן.',rest:'יום מנוחה. הגוף מתחזק היום.'},
+    care:{race:'מתחילים מעט לאט מהיעד, ומאיצים בחצי השני אם מרגישים טוב.',q:'עושים את האימון, אבל בקצב היעד ולא מהר יותר. אפשר לוותר על החזרה האחרונה.',run:'ריצה קלה באמת, בקצב שיחה.',str:st||'אימון כרגיל, בלי לרדוף אחרי שיא.',mt:'בעצימות בינונית, בלי להתאמץ עד הסוף.',rest:'יום מנוחה, בדיוק בזמן.'},
+    easy:{race:'הבוקר פחות טוב. אם אתה חולה או עם חום, לא רצים. אחרת מתחילים לאט, בלי לחץ על התוצאה.',q:'עדיף להחליף לריצה קלה, או להזיז את האיכות ליום אחר השבוע.',run:'ריצה קלה וקצרה, ואפשר גם לנוח.',str:st||'המשקלים כמו בתוכנית, אבל אם משהו מרגיש כבד לא מעלים היום.',mt:'בקלות, ואפשר גם לדלג.',rest:'יום מנוחה, בדיוק מה שצריך.'}};
   const V={go:'מוכן',care:'מוכן, בזהירות',easy:'יום קל'};
   return {lv,v:c==='rest'&&lv!=='go'?'לנוח':V[lv],t:T[lv][c],why:why.concat(ok),morning};
 }
@@ -1550,6 +1592,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&G)gymClose(false)})
 function setAm(k,m){if(Object.keys(m).length)S.morning[k]=m;else delete S.morning[k];save();drawWarns();const f=document.activeElement;if(!(f&&f.tagName==='INPUT'&&hero.contains(f)))drawHero()}
 function rhrBase(k){const d=mk(k),v=[];for(let i=1;i<=14;i++){const m=S.morning[key(add(d,-i))];if(m&&m.rhr)v.push(m.rhr)}return v.length>=4?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null}
 let newGoalFor=null;
+function saveRace(k,v){
+  const x=E.raceAt(mk(k)).dist,s=parseD(v,x);if(!s){$('rIn').setCustomValidity('כתוב זמן כמו '+$('rIn').placeholder);$('rIn').reportValidity();return}
+  S.races={...raceRes(),[k]:s};save();
+  if(x===E.D){const d=mk(k),from=key(add(d,1)),q=Math.round(proj(s,x,E.TD)),cu=E.curSec(d),g=E.goalSec(d);
+    if(!cu||q<cu){C.curs=C.curs.filter(e=>e.from!==from).concat({from,sec:q}).sort((a,b)=>a.from<b.from?-1:1);saveSettings();E=makeEngine(C)}
+    newGoalFor=g&&s<=g?from:null}
+  drawAll();
+}
 function saveTest(k,v){
   const s=parseD(v,E.TD);if(!s){$('tIn').setCustomValidity('כתוב זמן כמו 23:58');$('tIn').reportValidity();return}
   S.tests[k]=s;save();
@@ -1629,7 +1679,7 @@ function drawSum(){
   const past=d=>d<today||(key(d)===key(today)&&isDone(d));
   let plan=0,done=0,sp=0,sd=0;const miss=[];let q=null;
   for(const d of days){const p=planOf(d);if(!p||p.c==='rest'||!past(d))continue;
-    plan++;const ok=isDone(d);if(ok)done++;else miss.push((p.c==='run'?(p.q?'אימון האיכות':p.chip):p.c==='mt'?nameOf(p):p.c==='a'||p.c==='b'?'כוח '+codeOf(p)[1]:nameOf(p))+' ('+DAYS[d.getDay()]+')');
+    plan++;const ok=isDone(d);if(ok)done++;else miss.push((p.c==='run'?(p.race?'המרוץ':p.q?'אימון האיכות':p.chip):p.c==='mt'?nameOf(p):p.c==='a'||p.c==='b'?'כוח '+codeOf(p)[1]:nameOf(p))+' ('+DAYS[d.getDay()]+')');
     if(p.c==='a'||p.c==='b'){sp++;if(ok)sd++}
     if(p.q)q={p,ok,d}}
   const T=[],G=[],M=[];
@@ -1646,15 +1696,15 @@ function drawSum(){
   else if(mo.length){const g=mo.filter(m=>m.sleep==='good').length;T.push(['שינה',g+'<small>/'+mo.length+'</small>','לילות טובים',''])}
   for(const x of LB)G.push('שיא חדש ב'+x.n+': '+liftTxt(x.e).replace(/ · \d+ סטים$/,''));
   if(q&&q.ok)G.push('אימון האיכות בוצע: '+nameOf(q.p));
-  for(const d of days){const t=S.tests&&S.tests[key(d)];if(t&&key(d)>=(C.distFrom||''))G.push('מבחן '+E.TD+' ק״מ: '+mmss(t)+(E.curSec(add(d,-1))&&t<E.curSec(add(d,-1))?' · שיא חדש':''))}
+  for(const d of days){const t=S.tests&&S.tests[key(d)];if(t&&key(d)>=(C.distFrom||''))G.push('מבחן '+E.TD+' ק״מ: '+mmss(t)+(E.curSec(add(d,-1))&&t<E.curSec(add(d,-1))?' · שיא חדש':''));const rr=raceRes()[key(d)],ra=E.raceAt(d);if(rr&&ra&&ra.n===0)G.push('מרוץ '+E.raceNm(ra.dist)+': '+mmss(rr))}
   if(mo.length>=3){const g=mo.filter(m=>m.sleep==='good').length;if(g/mo.length>=.7&&rh.length)G.push('ישנת טוב ב־'+g+' מתוך '+mo.length+' לילות')}
   if(miss.length)M.push((miss.length>1?'לא סומנו כבוצעו: ':'לא סומן כבוצע: ')+miss.join(', '));
   let nx='';
   if(cur){const nd=[...Array(7)].map((_,i)=>add(ws,7+i)),P=nd.map(d=>[d,planOf(d)]).filter(([,p])=>p&&p.c!=='rest'),cnt={};
     for(const [,p] of P){const k=p.c==='run'?'ריצה':p.c==='a'||p.c==='b'?'כוח':nameOf(p);cnt[k]=(cnt[k]||0)+1}
-    const mq=P.find(([,p])=>p.q),lr=P.filter(([,p])=>p.c==='run'&&!p.q).map(([,p])=>+String(p.id).slice(1)).filter(x=>x>0);
-    nx='<div class="ws-nx"><b>בשבוע הבא'+(E.breakOf(add(ws,10))?' · חופשה':E.rampOf(add(ws,10))?' · חזרה הדרגתית':E.isLight(add(ws,10))?' · שבוע קל':'')+'</b>'+fmt(Object.entries(cnt).map(([k,n])=>n+' '+k).join(' · ')||'שבוע מנוחה')+
-      (mq?'<br>'+fmt('אימון האיכות: '+nameOf(mq[1])+', ביום '+DAYS[mq[0].getDay()])+'':'')+(lr.length?'<br>'+fmt((P.some(([,p])=>p.long)?'ריצה ארוכה: ':'ריצה קלה: ')+Math.max(...lr)+' ק״מ'):'')+'</div>'}
+    const mq=P.find(([,p])=>p.race)||P.find(([,p])=>p.q),lr=P.filter(([,p])=>p.c==='run'&&!p.q).map(([,p])=>+String(p.id).slice(1)).filter(x=>x>0);
+    nx='<div class="ws-nx"><b>בשבוע הבא'+(E.breakOf(add(ws,10))?' · חופשה':E.rampOf(add(ws,10))?' · חזרה הדרגתית':P.some(([,p])=>p.race)?' · שבוע המרוץ':E.isLight(add(ws,10))?' · שבוע קל':'')+'</b>'+fmt(Object.entries(cnt).map(([k,n])=>n+' '+k).join(' · ')||'שבוע מנוחה')+
+      (mq?'<br>'+fmt((mq[1].race?'המרוץ: '+E.raceNm(E.raceAt(mq[0]).dist):'אימון האיכות: '+nameOf(mq[1]))+', ביום '+DAYS[mq[0].getDay()])+'':'')+(lr.length?'<br>'+fmt((P.some(([,p])=>p.long)?'ריצה ארוכה: ':'ריצה קלה: ')+Math.max(...lr)+' ק״מ'):'')+'</div>'}
   el.hidden=false;
   el.innerHTML='<div class="ws-h">'+(cur?'השבוע עד עכשיו':'סיכום השבוע')+'<span>'+short(days[0])+' — '+short(days[6])+'</span></div>'+
     '<div class="ws-g">'+T.map(([l,v,sub,c])=>'<div class="ws-t"><div class="ws-l">'+esc(l)+'</div><div class="ws-v mono">'+v+'</div><div class="ws-s'+(c?' '+c:'')+'">'+fmt(sub)+'</div></div>').join('')+'</div>'+
@@ -1666,7 +1716,7 @@ const wName=d=>key(wk0(d))===key(wk0(today))?'השבוע':'השבוע הבא';
 function busyDays(w0){const L=[];for(let i=0;i<7;i++){const d=add(w0,i);if(d<today||E.breakOf(d)||E.blocked(rawId(d),d))continue;const p=E.workout(rawId(d),d);if(!p||p.c==='rest'||didIt(d,p))continue;L.push({d,k:key(d),p})}return L}
 /* which n sessions to keep: one of each kind before a second of the same kind; legs do not sit the day before a quality run */
 function busyPick(w0,n){
-  const L=busyDays(w0),str=C.focus==='strength',cat=p=>p.c==='run'?'run':p.c==='mt'?'mt':'str',base=p=>p.c==='run'?(str?(p.q?75:55):(p.q?100:p.long?90:80)):p.c==='mt'?60:(str?100:70);
+  const L=busyDays(w0),str=C.focus==='strength',cat=p=>p.c==='run'?'run':p.c==='mt'?'mt':'str',base=p=>p.race?300:p.c==='run'?(str?(p.q?75:55):(p.q?100:p.long?90:80)):p.c==='mt'?60:(str?100:70);
   const got=[],keep=new Set();for(let i=0;i<7;i++){const d=add(w0,i),p=E.workout(rawId(d),d);if(p&&p.c!=='rest'&&didIt(d,p))got.push({d,p})}
   while(keep.size<n&&keep.size<L.length){let b=null,bs=-1e9;
     for(const x of L){if(keep.has(x.k))continue;let s=base(x.p)-x.d.getDay()/100;
@@ -1781,28 +1831,40 @@ function breakNotes(days){
   if(off.length)h+='<div class="warn lt"><span>'+fmt('שבוע עמוס: '+(off.length===1?'ירד אימון אחד':'ירדו '+off.length+' אימונים')+' ('+off.map(d=>nameOf(E.workout(rawId(d),d))+', יום '+DAYS[d.getDay()]).join('; ')+').')+'</span>'+(off.some(d=>d>=today)?'<button type="button" id="unskip">להחזיר אותם</button>':'')+'</div>';
   return h;
 }
+const raceRes=()=>S.races||{};
+/* race: countdown, when the load starts to come down, and the way back */
+function raceNote(days){
+  const out=t=>'<div class="warn lt"><span>'+fmt(t)+'</span></div>',inW=d=>d>=days[0]&&d<=days[6],now=inW(today);
+  if(E.runOn===false)return '';
+  const r=E.races.find(x=>x.x>=today),l=[...E.races].reverse().find(x=>x.x<today);let h='';
+  if(l&&(inW(l.x)||now)){const m=Math.round((today-l.x)/864e5),rc=E.RECOV[l.dist];if(m<=rc)h+=out('התאוששות מהמרוץ, עד '+short(add(l.x,rc))+'. ריצות קצרות, בלי אימון איכות, וחצי מהסטים בכוח.'+(raceRes()[key(l.x)]?'':' את התוצאה רושמים ביום המרוץ, '+short(l.x)+'.'))}
+  if(!r||!(now||inW(r.x)))return h;
+  const n=Math.round((r.x-today)/864e5),tp=E.TAPER[r.dist],nm=E.raceNm(r.dist);
+  let t=n===0?'היום המרוץ: '+nm+'. בהצלחה!':(n===1?'מחר המרוץ: '+nm+'.':n===2?'עוד יומיים למרוץ: '+nm+', '+short(r.x)+'.':'עוד '+n+' ימים למרוץ: '+nm+', '+short(r.x)+'.')+(n>tp?' הורדת העומס מתחילה ב־'+short(add(r.x,-tp))+'.':n===1?' היום נחים.':' מורידים עומס: פחות ק״מ, והכוח קל יותר. זה הזמן לנוח, לא להשלים.');
+  if(r.dist===HALF&&n>7){let mx=0;for(let d=add(today,-21);d<r.x;d=add(d,1)){const id=String(d<E.start?'':E.baseId(d)||'');if(id[0]==='L')mx=Math.max(mx,+id.slice(1))}if(mx<14)t+=' עד המרוץ הריצה הארוכה תגיע רק ל־'+mx+' ק״מ, וזה מעט לחצי מרתון. כדאי לשקול מרוץ מאוחר יותר, או לרוץ בו רגוע.'}
+  return h+out(t)}
 function drawWarns(){
   const Wn=[],days=weekDays();
   for(let i=-1;i<7;i++){
     const d=add(ws,i),p=planOf(d),n=planOf(add(d,1)),dn=DAYS[add(d,1).getDay()];
-    if(!p||!n)continue;
+    if(!p||!n||p.race||n.race)continue;
     if(p.c==='b'&&n.q)Wn.push((p.chip==='B'?'B':'אימון כוח')+' יום לפני אימון האיכות של יום '+dn+'. כדאי להחליף.');
     if(legsSport(p)&&n.q)Wn.push('אימון איכות ביום '+dn+', יום אחרי '+p.t+'.');
     if(p.q&&legsSport(n))Wn.push(n.t+' ביום '+dn+', יום אחרי אימון איכות. עדיף יום ביניים.');
   }
   let run=0,mx=0;for(let i=-6;i<13;i++){const p=planOf(add(ws,i));if(p&&p.c!=='rest'){run++;mx=Math.max(mx,run)}else run=0}
   if(mx>=7)Wn.push('אין יום מנוחה במשך '+mx+' ימים ברצף.');
-  const q=days.filter(d=>{const p=planOf(d);return p&&p.q}).length;if(q>1)Wn.push('יש '+q+' אימוני איכות השבוע. מספיק אחד.');
+  const q=days.filter(d=>{const p=planOf(d);return p&&p.q&&!p.race}).length;if(q>1)Wn.push('יש '+q+' אימוני איכות השבוע. מספיק אחד.');
   const tk=key(today),tm=S.morning[tk],tp=planOf(today);
-  if(tm&&tp&&tp.q&&days.some(d=>key(d)===tk)){const b=rhrBase(tk),up=b&&tm.rhr?tm.rhr-b:0;
+  if(tm&&tp&&tp.q&&!tp.race&&days.some(d=>key(d)===tk)){const b=rhrBase(tk),up=b&&tm.rhr?tm.rhr-b:0;
     if(up>=7)Wn.push('הדופק במנוחה הבוקר גבוה ב־'+up+' מהממוצע שלך ('+b+'). שקול להחליף את אימון האיכות לריצה קלה.');
     else if(tm.sleep==='bad')Wn.push('ישנת גרוע הלילה ויש היום אימון איכות. אם אתה מרגיש כבד, עדיף להחליף לריצה קלה.')}
   const moved=days.some(d=>S.swaps[key(d)]);
   let h=Wn.map(w=>'<div class="warn"><span>'+fmt(w)+'</span></div>').join('');
   if(newGoalFor)h='<form class="warn" id="ngf"><span>עברת את היעד! מה היעד הבא?</span><span><label for="ngIn" class="sr">יעד חדש</label><input id="ngIn" inputmode="numeric" placeholder="23:10"> <button type="submit">קבע יעד</button> <button type="button" id="ngNo">לא עכשיו</button></span></form>'+h;
   if(moved)h+='<div class="warn"><span>השבוע שונה מהתוכנית המקורית.</span><button type="button" id="reset">החזר לתוכנית המקורית</button></div>';
-  h=breakNotes(days)+h;
-  if(E.isDeload(add(ws,3))&&!days.some(d=>E.rampOf(d)||E.breakOf(d)))h='<div class="warn lt"><span>'+fmt('שבוע קל: '+(E.runOn!==false?'ריצות קצרות יותר, פחות חזרות, ו':'')+'חצי מהסטים בכוח. הגוף מתחזק בשבוע כזה.')+'</span></div>'+h;
+  h=raceNote(days)+breakNotes(days)+h;
+  if(E.isDeload(add(ws,3))&&!days.some(d=>E.rampOf(d)||E.breakOf(d)||E.nearRace(d)))h='<div class="warn lt"><span>'+fmt('שבוע קל: '+(E.runOn!==false?'ריצות קצרות יותר, פחות חזרות, ו':'')+'חצי מהסטים בכוח. הגוף מתחזק בשבוע כזה.')+'</span></div>'+h;
   $('warns').innerHTML=h;
   $('warns').querySelectorAll('[data-bk]').forEach(b=>b.addEventListener('click',()=>endBreak(b.dataset.f,b.dataset.bk==='1')));
   const io=$('ijOpen');if(io)io.addEventListener('click',()=>brkOpen('inj'));
@@ -1990,13 +2052,13 @@ function drawProg(){
   else if(ro){const D=E.D,cur=E.estSec(today),goal=E.goalSec(today);
    const ds=[t0,today,...(C.curs||[]).concat(C.goals||[]).map(e=>mk(e.from)).filter(d=>d>t0&&d<today)].sort((a,b)=>a-b);
    const cs=ds.map(d=>[d,E.estSec(d)]),gs=goal?ds.map(d=>[d,E.goalSec(d)]):[];
-   const ts=Object.entries(S.tests||{}).filter(([k])=>k>=key(t0)&&k>=(C.distFrom||'')&&k<=key(today)).map(([k,s])=>[mk(k),proj(+s,E.TD,D)]).sort((a,b)=>a[0]-b[0]);
+   const ts=Object.entries(S.tests||{}).filter(([k])=>k>=key(t0)&&k>=(C.distFrom||'')&&k<=key(today)).map(([k,s])=>[mk(k),proj(+s,E.TD,D)]).concat(E.races.filter(r=>r.dist===D&&r.x>=t0&&r.x<=today&&raceRes()[key(r.x)]).map(r=>[r.x,+raceRes()[key(r.x)],1])).sort((a,b)=>a[0]-b[0]);
    const all=cs.concat(gs,ts).map(p=>p[1]);
-   let nt=null;for(let i=0;i<70;i++){const d=add(today,i),p=planOf(d);if(p&&p.id==='Q3'){nt=i===0?'היום':short(d);break}}
+   let nt=null;for(let i=0;i<70;i++){const d=add(today,i),p=planOf(d);if(p&&(p.id==='Q3'||p.race)){nt=(p.race?'המרוץ ':'מבחן הבא ')+(i===0?'היום':short(d));break}}
    const gap=Math.round(cur-goal),wd=half?'הערכה':'שיא';
-   const sub=(half?'הערכה מהזמן שלך ב־10 ק״מ: '+mmss(E.curSec(today))+' · ':'')+(!goal?'בלי זמן יעד':gap>0?'חסרות '+(gap>=120?Math.round(gap/60)+' דקות':gap+' שניות')+' ליעד '+mmss(goal):'מתחת ליעד '+mmss(goal)+(gap<0?' ב־'+(-gap)+' שניות':''))+(nt?' · מבחן הבא '+nt:'')+(Object.keys(S.tests||{}).length?'':' · עוד לא היה מבחן');
+   const sub=(half?'הערכה מהזמן שלך ב־10 ק״מ: '+mmss(E.curSec(today))+' · ':'')+(!goal?'בלי זמן יעד':gap>0?'חסרות '+(gap>=120?Math.round(gap/60)+' דקות':gap+' שניות')+' ליעד '+mmss(goal):'מתחת ליעד '+mmss(goal)+(gap<0?' ב־'+(-gap)+' שניות':''))+(nt?' · '+nt:'')+(Object.keys(S.tests||{}).length?'':' · עוד לא היה מבחן');
    pCard('pcTime','זמן '+distName(D)+' · '+(half?'הערכה':'השיא שלך')+(goal?' מול היעד':''),mmss(cur),sub,
-     pChart({x0:t0,x1:today,end:'היום',lo:Math.min(...all),hi:Math.max(...all),inv:true,hint:'↑ מהיר יותר',fmt:mmss,aria:'השיא והיעד לאורך הזמן',lines:[...(goal?[{pts:gs,step:true,dash:true,label:'יעד '+mmss(goal)}]:[]),{pts:cs,step:true}],dots:[{pts:ts,big:true,tip:(d,v)=>'מבחן ב־'+short(d)+' · '+mmss(v)}],marks:ts.length?ts.map(p=>[p[0],p[1]]):[[t0,cs[0][1]]],hits:cs.map(([d,v])=>[d,v,(+d===+today?'היום':'מ־'+short(d))+' · '+wd+' '+mmss(v)+(goal?' · יעד '+mmss(E.goalSec(d)):'')])}));}
+     pChart({x0:t0,x1:today,end:'היום',lo:Math.min(...all),hi:Math.max(...all),inv:true,hint:'↑ מהיר יותר',fmt:mmss,aria:'השיא והיעד לאורך הזמן',lines:[...(goal?[{pts:gs,step:true,dash:true,label:'יעד '+mmss(goal)}]:[]),{pts:cs,step:true}],dots:[{pts:ts,big:true,tip:(d,v)=>(E.races.some(r=>+r.x===+d)?'מרוץ ב־':'מבחן ב־')+short(d)+' · '+mmss(v)}],marks:ts.length?ts.map(p=>[p[0],p[1]]):[[t0,cs[0][1]]],hits:cs.map(([d,v])=>[d,v,(+d===+today?'היום':'מ־'+short(d))+' · '+wd+' '+mmss(v)+(goal?' · יעד '+mmss(E.goalSec(d)):'')])}));}
   /* 2+3. Strava: weekly easy pace and weekly km */
   const wait=mcpState==='wait'||(mcpState==='ok'&&!progActs&&!progErr);
   const noStrava=mcpState==='none'&&!progActs?'סטרווה לא זמינה בתצוגה הזאת. אפשר להעלות קבצי אימון מהשעון.':progErr&&!progActs?'לא הצלחתי לקרוא את סטרווה כרגע. אנסה שוב בעוד חצי שעה.':wait?'טוען מסטרווה…':null;
@@ -2095,12 +2157,14 @@ function openSetup(){
   $('fMax').value=F.hr.max||'';$('fZman').checked=!!F.hr.zones;
   ['z0','z1','z2','z3'].forEach((z,i)=>$(z).value=F.hr.zones?F.hr.zones[i]:'');
   $('fTrack').checked=!!F.track.has;$('fLap').value=F.track.lap||400;$('fTName').value=F.track.name||'';$('fRoute').value=F.route||'';
-  $('fFirst').value=F.firstRun;$('fQs').value=F.qStart;$('sfErr').textContent='';
+  {const r=nextRace();$('fRace').value=r?r.d:'';$('fRace').min=key(today);$('fRace').max=key(add(today,366))}$('fFirst').value=F.firstRun;$('fQs').value=F.qStart;$('sfErr').textContent='';
   screen('setup');
   drawForm();window.scrollTo(0,0);
 }
 let distMem={};
 /* another distance: keep what was typed for each one, and carry the current time over as an estimate */
+const nextRace=()=>(F.races||[]).find(r=>r.d>=key(today));
+function raceErr(v){const n=v?Math.round((mk(v)-today)/864e5):1;return v&&!/^\d{4}-\d\d-\d\d$/.test(v)?'התאריך לא תקין.':n<0?'התאריך כבר עבר.':n>366?'אפשר לבחור מרוץ עד שנה קדימה.':''}
 function setDist(D){
   const o=+F.goal.dist;if(D===o)return;
   distMem[o]={g:$('fGoal').value,c:$('fCur').value,e:F.easyStart,r:F.runs};F.goal.dist=D;const m=distMem[D],old=(F.past||{})[D],cs=parseD($('fCur').value,testDist(o));
@@ -2129,6 +2193,8 @@ function drawForm(){
   $('zones').hidden=!F.hr.zones;$('trackBox').hidden=!F.track.has;$('noTrackHint').hidden=!!F.track.has;
   {const D=+F.goal.dist,hf=D===HALF,[g,c]={3:['14:00','15:00'],5:['24:00','25:30'],10:['50:00','53:00'],21.1:['1:50:00','53:00']}[D];$('fGoal').placeholder=g;$('fCur').placeholder=c;
    $('curLab').textContent='הזמן הנוכחי שלך'+(hf?' ב־10 ק״מ':'')+' (לא חובה)';$('distHint').hidden=!hf;$('distHint').textContent='לפחות 2 ריצות בשבוע, ואחת מהן ארוכה ומתארכת עד '+LONG+' ק״מ. המבחן הוא על 10 ק״מ, וממנו מעריכים את הזמן לחצי.'}
+  {const v=$('fRace').value,e=raceErr(v),n=v?Math.round((mk(v)-today)/864e5):0,tp={3:7,5:7,10:10,21.1:14}[F.goal.dist];$('raceX').hidden=!v;
+   $('raceHint').textContent=e||(!v?'יש מרוץ? התוכנית תוריד עומס לקראתו גם בריצה וגם בכוח, ותחזור בהדרגה אחריו.':(n===0?'המרוץ היום.':n===1?'המרוץ מחר.':'עוד '+n+' ימים.')+' ב־'+tp+' הימים שלפניו יורדים בק״מ ובכוח, בלי רגליים כבדות בסוף, ויום לפני נחים.'+(n<=tp?' נשאר מעט זמן, אז מורידים עומס כבר עכשיו.':''))}
   const zz=F.hr.zones||(+F.hr.max?[.64,.79,.87,.945].map(f=>Math.floor(f*F.hr.max)):null);
   $('zHint').textContent=zz?'אזור 2 לריצה קלה: '+(zz[0]+1)+'–'+zz[1]+'. בהתאוששות בחזרות מחכים שהדופק ירד ל־'+(zz[2]+1)+'.':'בלי דופק, ההנחיות יהיו לפי קצב ומאמץ.';
   $('fSports').innerHTML=F.sports.map((s,i)=>'<div class="sport" data-i="'+i+'"><div class="two"><label>שם הענף<input data-k="name" value="'+esc(s.name)+'" placeholder="איגרוף תאילנדי"></label><label>הערה (לא חובה)<input data-k="note" value="'+esc(s.note||'')+'" placeholder="אימון ערב"></label></div><label>קוד ביומן (עד 3 אותיות באנגלית)<input data-k="code" dir="ltr" maxlength="3" value="'+esc(s.code||'')+'" placeholder="'+esc(sportCode({name:s.name}))+'"></label><p class="lab">באילו ימים</p><div class="chips">'+chipsHTML(DAYS.map((_,d)=>(s.days||[]).includes(d)))+'</div><label class="check"><input type="checkbox" data-k="legs"'+(s.legs?' checked':'')+'> מעמיס על הרגליים</label><button type="button" class="rm">הסר ענף</button></div>').join('');
@@ -2146,7 +2212,8 @@ function drawPreview(){
 }
 $('sf').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.closest('#fDist'))setDist(+b.dataset.v);
+  if(b.id==='raceX'){$('fRace').value='';drawForm()}
+  else if(b.closest('#fDist'))setDist(+b.dataset.v);
   else if(b.closest('#fSplit')){F.strength.split=b.dataset.v;drawForm()}
   else if(b.closest('#fSGoal')){F.strength.goal=b.dataset.v;drawForm()}
   else if(b.closest('#fLog')){F.strength.log=b.dataset.v;drawForm()}
@@ -2189,6 +2256,7 @@ $('sf').addEventListener('submit',e=>{
   if(ro&&gv&&!g)err.push('זמן היעד לא תקין (למשל '+$('fGoal').placeholder+').');
   if(ro&&cv&&!c)err.push('הזמן הנוכחי לא תקין (למשל '+$('fCur').placeholder+').');
   if(ro&&gv&&!cv)err.push('עם זמן יעד צריך גם זמן נוכחי, כדי שהקצבים יתאימו לך. אפשר גם להשאיר את שניהם ריקים.');
+  const rv=$('fRace').value;if(ro&&(raceErr(rv)||$('fRace').validity.badInput))err.push('תאריך המרוץ: '+(raceErr(rv)||'התאריך לא תקין.'));
   if(F.focus==='strength'&&!+F.strength.n)err.push('במטרת כוח צריך לפחות אימון כוח אחד בשבוע.');
   if(!F.days.some(Boolean))err.push('צריך לפחות יום פנוי אחד.');
   if(ro&&!(+F.easyStart>=2))err.push('מרחק הריצה הקלה הראשונה חסר.');
@@ -2202,6 +2270,7 @@ $('sf').addEventListener('submit',e=>{
   if(ro&&C&&+C.goal.dist!==+F.goal.dist){const l=a=>a&&a.length?a[a.length-1].sec:null;F.past={...(C.past||{}),[C.goal.dist]:{g:l(C.goals),c:l(C.curs)}};F.goals=[];F.curs=[];F.distFrom=tk}
   const push=(a,s)=>{if(!s)return [];if(!a.length)return [{from:F.start,sec:s}];if(a[a.length-1].sec===s)return a;return a.filter(x=>x.from!==tk).concat({from:tk,sec:s})};
   if(ro){F.goals=push(F.goals,g);F.curs=push(F.curs,c)}
+  if(ro){const R=(F.races||[]).filter(r=>r.d<tk).concat(rv?{d:rv,dist:+F.goal.dist}:[]);if(R.length||F.races)F.races=R}
   if(!F.focus)F.focus='run';
   C=F;saveSettings();showApp();
 });
@@ -2212,7 +2281,7 @@ const out=$('out');
 function planText(){
   const L=[];for(let i=-7;i<14;i++){const d=add(today,i),p=planOf(d);if(!p)continue;
     const k=key(d),adj=(p.c==='a'||p.c==='b')?[mixCtx(k,p),lightCtx(k,p)].filter(Boolean).map(x=>x.why).join('; '):p.c==='run'?[mixRunTxt(k,p),readiness(k)?'הבוקר '+readiness(k):''].filter(Boolean).join('; '):'';
-    L.push(k+' ('+DAYS[d.getDay()]+')'+(i===0?' [היום]':'')+': '+p.t+(p.q?' [איכות]':'')+(p.ramp?' [חזרה הדרגתית אחרי '+(p.ramp===2?'פציעה':'חופשה')+']':p.light?' [שבוע קל]':'')+' | '+p.d.join('; ')+(isDone(d)?' | בוצע':'')+(adj?' | התאמה באפליקציה: '+adj:''))}
+    L.push(k+' ('+DAYS[d.getDay()]+')'+(i===0?' [היום]':'')+': '+p.t+(p.q?' [איכות]':'')+(p.race?' [מרוץ]':p.near?(p.near===2?' [התאוששות ממרוץ]':' [הורדת עומס לפני מרוץ]'):p.ramp?' [חזרה הדרגתית אחרי '+(p.ramp===2?'פציעה':'חופשה')+']':p.light?' [שבוע קל]':'')+' | '+p.d.join('; ')+(isDone(d)?' | בוצע':'')+(adj?' | התאמה באפליקציה: '+adj:''))}
   return L.join('\n');
 }
 async function recentActs(){
@@ -2296,7 +2365,7 @@ $('openSet').addEventListener('click',openSetup);
 
 /* start: local first, then cloud per user */
 function startLocal(){
-  const st=LS.get('train-state');if(st)S={done:st.done||{},swaps:st.swaps||{},tests:st.tests||{},morning:st.morning||{},seen:st.seen||{},lifts:st.lifts||{},files:st.files||{},skip:st.skip||{}};
+  const st=LS.get('train-state');if(st)S={done:st.done||{},swaps:st.swaps||{},tests:st.tests||{},morning:st.morning||{},seen:st.seen||{},lifts:st.lifts||{},files:st.files||{},skip:st.skip||{},races:st.races||{}};
   const c=LS.get('train-settings');if(c){C=c;showApp()}else openSetup();
 }
 (async()=>{
@@ -2314,7 +2383,7 @@ function startLocal(){
   let gotSet=false;
   const timer=setTimeout(()=>{if(!gotSet){setSync('bad','שמירה בענן: לא זמינה כרגע');setRef=stRef=null;startLocal()}},10000);
   stRef.onSnapshot(snap=>{
-    if(snap.exists){const v=snap.data()||{};S={done:{...(v.done||{})},swaps:{...(v.swaps||{})},tests:{...(v.tests||{})},morning:{...(v.morning||{})},seen:{...(v.seen||{})},lifts:{...(v.lifts||{})},files:{...(v.files||{})},skip:{...(v.skip||{})}};LS.set('train-state',localState())}
+    if(snap.exists){const v=snap.data()||{};S={done:{...(v.done||{})},swaps:{...(v.swaps||{})},tests:{...(v.tests||{})},morning:{...(v.morning||{})},seen:{...(v.seen||{})},lifts:{...(v.lifts||{})},files:{...(v.files||{})},skip:{...(v.skip||{})},races:{...(v.races||{})}};LS.set('train-state',localState())}
     if(E&&!$('app').hidden)drawAll();
   },()=>{});
   setRef.onSnapshot(snap=>{
