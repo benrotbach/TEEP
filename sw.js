@@ -1,7 +1,7 @@
 /* TEEP demo: offline support.
    Pages: network first, cached copy when offline.
    Static files (fonts included): cache first. */
-const VERSION = 'teep-v2';
+const VERSION = 'teep-v3';
 const CORE = [
   './',
   './index.html',
@@ -36,14 +36,18 @@ self.addEventListener('activate', e => {
   );
 });
 
+/* every page is kept under its own address, so the case study never replaces the app */
+const pageKey = url => /\/(index\.html)?$/.test(url.pathname) ? './index.html' : url.origin + url.pathname;
+
 async function networkFirst(req) {
+  const page = pageKey(new URL(req.url));
   const cache = await caches.open(VERSION);
   try {
     const res = await fetch(req);
-    if (res && res.ok) cache.put('./index.html', res.clone());
+    if (res && res.ok) cache.put(page, res.clone());
     return res;
   } catch (err) {
-    return (await cache.match('./index.html')) || (await cache.match('./')) || Response.error();
+    return (await cache.match(page)) || (await cache.match('./index.html')) || (await cache.match('./')) || Response.error();
   }
 }
 
