@@ -178,6 +178,41 @@ for (let n = 1; n <= 300; n++) {
   }
 }
 console.log(`vacation profiles checked: ${bChecked}`);
+
+// ---------- injuries: blocked sessions stop, the rest go on, the way back is gradual ----------
+let iChecked = 0;
+for (let n = 1; n <= 300; n++) {
+  const C = profile('פציעה ' + n);
+  if (n % 5 === 0) { C.focus = 'strength'; C.runs = 0; C.goals = []; C.curs = []; C.strength.n = 3; }
+  const W = buildWeek(C); if (C.runs && W.main == null) continue;
+  const at = 7 + Math.floor(rnd() * 35), len = pick([1, 3, 5, 6, 14, 21, 40]), open = n % 7 === 0;
+  const a = add(mk(C.start), at), z = add(a, len - 1), sport = C.sports.filter(s => s.legs).map(s => 'S:' + s.name);
+  const off = n % 3 === 0 ? ['Q'] : ['run', 'Q', 'B', ...sport];
+  // a change of what is possible in the middle splits the injury in two; it must still count as one
+  const cut = len > 6 && n % 2 ? add(a, 2) : null;
+  const list = cut ? [{ from: key(a), to: key(cut), off }, { from: key(add(cut, 1)), to: open ? null : key(z), off }] : [{ from: key(a), to: open ? null : key(z), off }];
+  const E0 = makeEngine(C), E = makeEngine(Object.assign({}, C, { injuries: list }));
+  const ease = len >= 21 ? 21 : len >= 6 ? 14 : 7, tag = `${open ? 'open' : len + ' days'} injury from day ${at}`;
+  let prevQ = null, km = null; iChecked++;
+  for (let i = 0; i < 7 * 20; i++) {
+    const d = add(mk(C.start), i), id = E.baseId(d), p = E.workout(id, d), was = E0.baseId(d), hurt = i >= at && (open || i < at + len), after = open ? 0 : i - at - len + 1;
+    if (id && !p) { fail(C, `${tag}: id ${id} has no workout`); continue; }
+    if (i < at && id !== was) fail(C, `${tag}: a day before the injury changed`);
+    if (hurt && p && p.q) fail(C, `${tag}: quality while injured`);
+    if (hurt && id !== 'P' && off.includes(E.catOf(id))) fail(C, `${tag}: ${id} planned while injured`);
+    if (hurt && off.includes('run') && p && p.c === 'run') fail(C, `${tag}: a run while injured`);
+    if (id === 'P' && !hurt) fail(C, `${tag}: blocked outside the injury`);
+    if (/^A/.test(was || '') && id !== was) fail(C, `${tag}: ${was} was not blocked but changed to ${id}`);
+    if (after > 0 && after <= ease && p && p.q) fail(C, `${tag}: quality ${after} days after`);
+    if (after > 0 && after <= ease && p && p.c !== 'rest' && off.includes(E.catOf(id)) && !p.light) fail(C, `${tag}: ${id} on day ${after} back is not eased`);
+    if (p && p.q) { const q = +id[1]; if (prevQ != null && q !== prevQ && q !== (prevQ + 1) % 4) fail(C, `${tag}: Q${q} after Q${prevQ}, the plan skipped ahead`); prevQ = q; }
+    if (/^E/.test(id || '') && W.T[d.getDay()] === 'X') { const k = +id.slice(1); if (km != null && k > km + 0.5) fail(C, `${tag}: easy run jumped from ${km} to ${k} km`); km = k; }
+  }
+  // strength that goes on keeps getting light weeks, and never two in a row
+  let run = 0, gap = 0; for (let w = 0; w < 20; w++) { if (E.isDeload(add(mk(C.start), 7 * w + 3))) { run++; gap = 0 } else { run = 0; gap++ } if (run > 1) fail(C, `${tag}: two light weeks in a row (week ${w + 1})`); if (gap > 8) fail(C, `${tag}: no light week for ${gap} weeks`) }
+  if (/NaN|undefined/.test(E.profile())) fail(C, `${tag}: coach text is broken`);
+}
+console.log(`injury profiles checked: ${iChecked}`);
 console.log(`strength-only profiles checked: ${sChecked}`);
 console.log(`profiles checked: ${checked}, skipped (no free day): ${skipped}, weeks each: ${WEEKS}`);
 errors.forEach(e => console.log('::error::' + e));
