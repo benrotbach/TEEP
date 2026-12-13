@@ -187,6 +187,7 @@ input,select,textarea{font-size:16px}
 #bakNote{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border-inline-start:4px solid var(--accent);padding:6px 14px;margin:14px 0;font-size:15px;color:var(--ink-d)}#bakNote[hidden]{display:none}#bakNote span{flex:1 1 220px}#bakNote button{min-height:44px;padding:0 14px;border:1px solid var(--line-d-strong);color:var(--ink-d);font-size:14px;font-weight:600}
 #abDlg .del{padding:14px 20px 20px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:15px;line-height:1.55}#abDlg .del button{min-height:48px;border:1.5px solid var(--ink);font-size:15px;font-weight:700;color:var(--ink)}#abDlg .del .yes{background:var(--ink);color:var(--paper)}#abDlg .tx{padding:12px 20px 16px;font-size:15px;line-height:1.6}#abDlg .tx p+p{margin-top:8px}
 #welcome .wl-i{border-inline-start:4px solid var(--accent);padding-inline-start:12px;font-size:15px;line-height:1.55;color:var(--ink-d);margin-bottom:20px}#welcome .wl-i[hidden]{display:none}
+.set-top{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}.set-top[hidden]{display:none}.set-top button,.set-top a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);font-size:15px;font-weight:700;color:var(--ink);text-decoration:none}.bar.noplan .status{display:none}
 #welcome{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);padding:40px 0 48px;max-width:760px}#welcome[hidden]{display:none}
 #welcome h1{font-family:var(--f-he);font-size:clamp(36px,6vw,64px);font-weight:900;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
 #welcome .wl-s{font-size:18px;line-height:1.55;color:var(--muted-d);margin-top:16px;max-width:34em}
@@ -583,7 +584,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
         <nav class="nav" id="weekNav" aria-label="ניווט שבוע"><button type="button" id="prev">&rarr; שבוע קודם</button><button type="button" id="now">היום</button><button type="button" id="next">שבוע הבא &larr;</button></nav>
         <span class="sp"></span>
         <div class="nav" id="brkBox"><button type="button" id="brkBtn">השבוע לא כרגיל</button></div>
-        <nav class="nav" id="setNav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="toCal" hidden>ייצוא ליומן</button><button type="button" id="toBak" hidden>גיבוי</button><button type="button" id="toRes" hidden>שחזור מגיבוי</button><button type="button" id="toAb" hidden>התקנה ופרטיות</button><button type="button" id="toOwn" hidden>לתוכנית שלי</button><button type="button" id="openSet">הגדרות</button></nav>
+        <nav class="nav" id="setNav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="toCal" hidden>ייצוא ליומן</button><button type="button" id="toBak" hidden>גיבוי</button><button type="button" id="toRes" hidden>שחזור מגיבוי</button><button type="button" id="toAb" hidden>התקנה ופרטיות</button><button type="button" id="toDemo" hidden>לראות הדגמה</button><button type="button" id="toOwn" hidden>לתוכנית שלי</button><button type="button" id="openSet">הגדרות</button></nav>
       </div>
       <section data-nav-t="today">
         <div class="strip" id="strip" role="group" aria-label="ימי השבוע"></div>
@@ -656,6 +657,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
 <div class="zone-light" id="setupZone" hidden>
   <div class="wrap">
   <section class="setup" id="setup">
+    <div class="set-top" id="setTop" hidden><button type="button" id="setBack">&rarr; חזרה</button><a href="?demo" target="_blank" rel="noopener" id="setDemo">לראות הדגמה</a></div>
     <h2 id="setTitle">בונים לך תוכנית</h2>
     <p class="sub">ממלאים פעם אחת, וכל שבוע נבנה מזה. אפשר לשנות בכל רגע מכפתור "הגדרות".</p>
     <form id="sf" novalidate>
@@ -1016,7 +1018,7 @@ const fmt=s=>esc(s).replace(/(\d[\d:.,×–\-]*\d|\d)/g,'<span class="n">$1</spa
 const dd2=d=>pad(d.getDate())+'.'+pad(d.getMonth()+1);
 function codeOf(p){if(!p||p.c==='rest')return ['rest','—'];if(p.c==='run')return ['r','R'];if(p.c==='a')return ['a','A'];if(p.c==='b')return p.chip==='B'?['b','B']:['a','F'];if(p.c==='mt')return ['mt',p.code||'X'];return ['rest','—']}
 const nameOf=p=>String(p.t).replace(/^[AB] · /,'').replace(/^כוח · /,'');
-function screen(m){$('menuBtn').hidden=m!=='app';$('loading').hidden=m!=='loading';$('appTop').hidden=m!=='app';$('app').hidden=m!=='app';$('setupZone').hidden=m!=='setup';$('welcome').hidden=m!=='welcome'}
+function screen(m){$('menuBtn').hidden=m!=='app';$('loading').hidden=m!=='loading';$('appTop').hidden=m!=='app';$('app').hidden=m!=='app';$('setupZone').hidden=m!=='setup';$('welcome').hidden=m!=='welcome';document.querySelector('.bar').classList.toggle('noplan',OWN&&!C)}
 
 /* ===== platform adapter: real Claude capabilities inside Claude, demo stand-ins outside ===== */
 /* outside Claude there are two modes with separate data: the person's own plan (default) and the demo (?demo) */
@@ -2306,8 +2308,14 @@ function openSetup(){
   $('fTrack').checked=!!F.track.has;$('fLap').value=F.track.lap||400;$('fTName').value=F.track.name||'';$('fRoute').value=F.route||'';
   {const r=nextRace();$('fRace').value=r?r.d:'';$('fRace').min=key(today);$('fRace').max=key(add(today,366))}$('fFirst').value=F.firstRun;$('fQs').value=F.qStart;$('sfErr').textContent='';
   screen('setup');
+  $('setTop').hidden=!OWN;$('setDemo').hidden=!!C;
+  if(OWN&&!(history.state&&history.state.setup))history.pushState({setup:1},'');
   drawForm();window.scrollTo(0,0);
 }
+/* leaving the form without saving. What was typed before the first plan is kept until the page closes */
+function leaveSetup(){if(C)showApp();else{screen('welcome');window.scrollTo(0,0)}}
+const backSetup=()=>{if(OWN&&history.state&&history.state.setup)history.back();else leaveSetup()};
+if(OWN){addEventListener('popstate',()=>{if(!$('setupZone').hidden)leaveSetup()});if(history.state&&history.state.setup)history.replaceState(null,'')}
 let distMem={};
 /* another distance: keep what was typed for each one, and carry the current time over as an estimate */
 const nextRace=()=>(F.races||[]).find(r=>r.d>=key(today));
@@ -2369,7 +2377,7 @@ $('sf').addEventListener('click',e=>{
   else if(b.closest('#fOpen')){const d=+b.dataset.d;F.track.open[d]=!F.track.open[d];drawForm()}
   else if(b.closest('.sport')){const i=+b.closest('.sport').dataset.i;if(b.classList.contains('rm'))F.sports.splice(i,1);else if(b.dataset.d!=null){const d=+b.dataset.d,a=F.sports[i].days;F.sports[i].days=a.includes(d)?a.filter(x=>x!==d):a.concat(d).sort()}drawForm()}
   else if(b.id==='addSport'){F.sports.push({name:'',days:[],legs:true,note:''});drawForm()}
-  else if(b.id==='cancelSet'){if(C)showApp();else{screen('welcome');window.scrollTo(0,0)}}
+  else if(b.id==='cancelSet')backSetup()
 });
 $('sf').addEventListener('input',e=>{
   const t=e.target,v=t.value;
@@ -2420,7 +2428,7 @@ $('sf').addEventListener('submit',e=>{
   if(ro){F.goals=push(F.goals,g);F.curs=push(F.curs,c)}
   if(ro){const R=(F.races||[]).filter(r=>r.d<tk).concat(rv?{d:rv,dist:+F.goal.dist}:[]);if(R.length||F.races)F.races=R}
   if(!F.focus)F.focus='run';
-  C=F;saveSettings();showApp();askPersist();
+  C=F;saveSettings();showApp();askPersist();if(OWN&&history.state&&history.state.setup)history.back();
 });
 
 /* Coach */
@@ -2604,7 +2612,8 @@ if(OWN)addEventListener('storage',e=>{if(C&&e.key===KP+'train-settings'&&!e.newV
   if(e.key===KP+'train-state'){S=asState(LS.get('train-state')||{});if(!$('app').hidden)drawAll()}
   else if(e.key===KP+'train-settings'){C=LS.get('train-settings')||C;if(!$('app').hidden)showApp()}});
 $('toOwn').addEventListener('click',()=>{location.href=location.pathname});
-$('wlNew').addEventListener('click',openSetup);
+$('wlNew').addEventListener('click',()=>{if(F&&!C){screen('setup');if(!(history.state&&history.state.setup))history.pushState({setup:1},'');window.scrollTo(0,0)}else openSetup()});
+$('setBack').addEventListener('click',backSetup);$('toDemo').addEventListener('click',()=>{location.href=location.pathname+'?demo'});
 {const dg=$('abDlg'),box=$('abDel');
   const ask=()=>{box.hidden=!OWN||!C;box.innerHTML='<button type="button" id="abAsk">למחוק את כל הנתונים שלי</button>';$('abAsk').addEventListener('click',()=>{
     box.innerHTML='<p><b>למחוק הכול?</b> התוכנית, היומן וההגדרות יימחקו מהמכשיר הזה. אי אפשר לבטל.</p><button type="button" id="abBak">להוריד קודם גיבוי</button><button type="button" class="yes" id="abYes">למחוק הכול</button><button type="button" id="abNo">ביטול</button>';
@@ -2632,7 +2641,7 @@ function startLocal(){
 }
 (async()=>{
   const Cl=DEMO?DemoPlatform:OWN?OwnPlatform:window.claude;
-  if(OWN){$('stStrava').hidden=true;$('toRes').hidden=$('toAb').hidden=false;setSync('ok','שמירה: במכשיר הזה');document.querySelectorAll('[data-own]').forEach(e=>{e.textContent=e.dataset.own})}
+  if(OWN){$('stStrava').hidden=true;$('toRes').hidden=$('toAb').hidden=$('toDemo').hidden=false;setSync('ok','שמירה: במכשיר הזה');document.querySelectorAll('[data-own]').forEach(e=>{e.textContent=e.dataset.own})}
   if(DEMO){$('demoTag').hidden=false;$('tagline').hidden=false;try{if(!localStorage.getItem('demo_seen')){document.querySelector('section.hero').classList.add('first');localStorage.setItem('demo_seen','1')}}catch(e){}$('resetDemo').hidden=$('toOwn').hidden=false;try{if(!localStorage.getItem('own_train-settings'))$('toOwn').textContent='לבנות תוכנית שלי'}catch(e){}document.title='TEEP · הדגמה'}
   Cl.use('sample').then(s=>{sample=s;if(!s)$('coachBand').hidden=true});
   if(OUT)$('toCal').hidden=$('toBak').hidden=false;else Cl.use('downloads').then(d=>{dl=d;$('toCal').hidden=$('toBak').hidden=!d}).catch(()=>{});
