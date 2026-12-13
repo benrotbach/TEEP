@@ -278,13 +278,19 @@ for (let n = 1; n <= 400; n++) {
     if (!one) continue;
     if (n2 === -1 && p.c !== 'rest') fail(C, `${tag}: ${p.t} the day after`);
     if (i > 0 && i <= back && p.q) fail(C, `${tag}: quality ${i} days after`);
-    if ((n2 > taper || i > back) && id !== id0) fail(C, `${tag}: day ${i} changed outside the race days, ${id0} to ${id}`);
+    if (i > 0 && i <= (D >= 10 ? 21 : 14) && id === 'Q3') fail(C, `${tag}: an all-out test ${i} days after`);
+    if ((n2 > taper || i > back) && id !== id0 && !(id0 === 'Q3' && i > 0 && id === 'Q1')) fail(C, `${tag}: day ${i} changed outside the race days, ${id0} to ${id}`);
     if (n2 >= 1 && n2 <= taper && /^[EL]/.test(id) && /^[EL]/.test(id0)) { kmB += +id.slice(1); kmP += +id0.slice(1); if (+id.slice(1) > +id0.slice(1)) fail(C, `${tag}: longer run before the race`) }
   }
   if (kmP > 12 && !C.breaks && kmB > kmP * .85) fail(C, `${tag}: runs only came down from ${kmP} to ${kmB} km`);
   if (/NaN|undefined|null/.test(E.profile() + E.rules().join(' '))) fail(C, `${tag}: coach text is broken`);
 }
 console.log(`race profiles checked: ${rChecked}`);
+// a track that is closed on the day: no laps and no "at the track"
+for (let n = 1; n <= 100; n++) {
+  const C = profile('מגרש ' + n); C.track = { has: true, lap: 400, name: '', open: [0, 1, 2, 3, 4, 5, 6].map(() => rnd() < .4) }; if (!C.track.open.some(Boolean)) C.track.open[6] = true;
+  const E = makeEngine(C); for (let i = 0; i < 7; i++) for (const q of ['Q0', 'Q1', 'Q2']) { const d = add(mk(C.start), i), t = JSON.stringify(E.workout(q, d)), on = C.track.open[d.getDay()]; if (/במגרש|הקפ/.test(t) !== on) fail(C, `track open=${on} but the workout says ${t.slice(0, 120)}`) }
+}
 console.log(`strength-only profiles checked: ${sChecked}`);
 console.log(`profiles checked: ${checked}, skipped (no free day): ${skipped}, weeks each: ${WEEKS}`);
 errors.forEach(e => console.log('::error::' + e));

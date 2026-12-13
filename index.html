@@ -798,7 +798,8 @@ function makeEngine(C){
   const mainEasy=w=>{const k=since(Math.floor(w/2),w0f);return half?'L'+longKm(k):'E'+easyKm(k)};
   const tr=C.track&&C.track.has,lap=tr?+C.track.lap:0;
   const route=C.route||'המסלול הקבוע';
-  const where=tr?('במגרש'+(C.track.name?' '+bi(C.track.name):'')):'ברחוב או בפארק, לפי GPS';
+  const trOn=d=>!!tr&&(!!C.track.open[d.getDay()]||!C.track.open.some(Boolean));
+  const whereOn=d=>trOn(d)?('במגרש'+(C.track.name?' '+bi(C.track.name):'')):'ברחוב או בפארק, לפי GPS';
   const dist=m=>m<1000?m+' מ׳':(m/1000)+' ק״מ';
   const chipOf=s=>String(s.name||'ענף').trim().split(/\s+/)[0];
   const codeOf=s=>sportCode(s);
@@ -814,7 +815,7 @@ function makeEngine(C){
     if(run){if(n===1)return 'Y';if(n<=3)return E(Math.min(ek*.6,shorty));if(n<=7)return /^[QK]/.test(id)?'K':E(Math.min(ek*.6,8));
       if(id==='Q3')return 'Q1';if(/^[QK]/.test(id))return id[0]==='K'?'E'+half5(ek*.7):id;return id[0]==='L'?'L'+Math.min(km,half5(Math.max(longKm(since(easyN(d),k0)),longKm(since(easyN(d),k0)+1))*.65)):E(ek*.7)}
     if(n>2&&n<5&&id[0]==='B')return 'A';if(n<=2||(n===3&&heavy(id))||(n===4&&id[0]==='F'))return 'Y';return id}
-  const fix=(id0,d)=>{const id=races.length||/^[KGY]/.test(id0||'')?raceFix(id0,d):id0;if(!/^[QK]/.test(id||''))return id;const r=rampOf(d);return (r&&r.noQ)||injCat('Q',d)||injRamp('Q',d)?(e=>raceAt(d)?raceFix(e,d):e)('E'+easyKm(!oneRun?since(easyN(d),k0):since(Math.floor(weekN(d)/2),w0f))):id};
+  const fix=(id0,d)=>{let id=races.length||/^[KGY]/.test(id0||'')?raceFix(id0,d):id0;if(id==='Q3'&&races.some(r=>{const m=Math.round((d-r.x)/DAYMS);return m>0&&m<=(r.dist>=10?21:14)}))id='Q1';if(!/^[QK]/.test(id||''))return id;const r=rampOf(d);return (r&&r.noQ)||injCat('Q',d)||injRamp('Q',d)?(e=>raceAt(d)?raceFix(e,d):e)('E'+easyKm(!oneRun?since(easyN(d),k0):since(Math.floor(weekN(d)/2),w0f))):id};
   const planId=d=>fix(rawBase(d),d),baseId=d=>{if(breakOf(d)&&d>=start)return 'V';const id=planId(d);return blocked(id,d)?'P':id};
   function rawBase(d){
     const k=key(d);if(C.overrides&&C.overrides[k])return C.overrides[k];
@@ -836,13 +837,14 @@ function makeEngine(C){
       'בלי ניסויים היום: נעליים ואוכל שכבר מכירים.'],
       w:[{n:'מרוץ',g:'מרחק '+x+' ק״מ',a:gp?'קצב '+mmss((slow?es/x:gp)-5)+'–'+mmss((slow?es/x:gp)+5)+' לק״מ':''}]}}
   /* a few short reps at race pace, 4-7 days before */
-  function sharp(d){const r=raceAt(d),x=r?r.dist:D,rs=x===D?refSec(d):null,gp=rs?rs/x:0,rp=x>=10?3:4,tg=x>=10?800:400,n=tr?Math.max(1,Math.round(tg/lap)):0,len=tr?n*lap:tg,lp=tr?' ('+(n===1?'הקפה':n+' הקפות')+')':'';
+  function sharp(d){const tr=trOn(d),where=whereOn(d),r=raceAt(d),x=r?r.dist:D,rs=x===D?refSec(d):null,gp=rs?rs/x:0,rp=x>=10?3:4,tg=x>=10?800:400,n=tr?Math.max(1,Math.round(tg/lap)):0,len=tr?n*lap:tg,lp=tr?' ('+(n===1?'הקפה':n+' הקפות')+')':'';
     return {c:'run',q:1,chip:'חידוד',t:rp+'×'+dist(len),s:where,d:['חימום 10 דקות ריצה קלה',rp+' חזרות של '+dist(len)+lp+(gp?' בקצב המרוץ, '+mmss(gp):' בקצב שבו תרצה לרוץ את המרוץ'),'2:00 התאוששות בהליכה. מסיימים עם תחושה שיש עוד כוח.','קירור 5 דקות'],
       w:[{n:'חימום',g:'זמן 10:00',a:Z?'דופק עד '+Z[1]:''},{rep:rp,s:[{n:'עבודה',g:'מרחק '+dist(len)+lp,a:gp?'קצב '+mmss(gp-5)+'–'+mmss(gp+5)+' לק״מ':''},{n:'התאוששות',g:'זמן 2:00',a:''}]},{n:'קירור',g:'זמן 5:00',a:''}]}}
   function easy(km,d,lg){const es=easySec(d),nm=lg?'ריצה ארוכה':'ריצה קלה';return {c:'run',...(lg?{long:1}:{}),chip:nm,t:nm+' '+km+' ק״מ',s:Z?'דופק עד '+Z[1]:'קצב שיחה',
     d:[km+' ק״מ בפארק או ברחוב',Z?'דופק '+(Z[0]+1)+'–'+Z[1]+' לאורך כל הריצה':'קצב נוח שמאפשר לדבר לאורך כל הריצה',...(es?['כ־'+Math.round(km*es/60)+' דקות (הערכה)']:[]),...(lg&&km>=12?['לוקחים מים. אם הריצה ארוכה משעה וחצי, גם משהו קטן לאכול.']:[])],
     w:[{n:'ריצה',g:'מרחק '+km+' ק״מ',a:Z?'דופק עד '+Z[1]:''}]}}
   function quality(i,d,lt){
+    const tr=trOn(d),where=whereOn(d);
     const g=goalSec(d),gp=refSec(d)?refSec(d)/D:0,warm='חימום 10 דקות ריצה קלה',cool='קירור 5 דקות';
     if(i<2){
       const [tg,tot,off,rec,road]=i?L.md:L.sh;let n=0,len=road;
@@ -1381,7 +1383,7 @@ function drawHero(){
    (inWeek?'<div class="swap"><label for="mv">החלף עם יום אחר</label><select id="mv"><option value="">בחר יום…</option>'+opts+'</select></div>':'')+'</div>';
   const c=$('chk');if(c&&!M.length)c.addEventListener('change',()=>{if(c.checked)S.done[k]=1;else delete S.done[k];save();drawWeek()});
   const mv=$('mv');if(mv)mv.addEventListener('change',()=>{if(mv.value)swap(k,mv.value)});
-  const ah=$('amHr');if(ah){let tm=null;const commit=()=>{clearTimeout(tm);const v=Math.round(+ah.value),m={...(S.morning[k]||{})};const nv=v>=30&&v<=120?v:undefined;if(nv===m.rhr)return;if(nv)m.rhr=nv;else delete m.rhr;setAm(k,m);const ok=$('amOk');if(ok&&nv){ok.textContent='נשמר ✓';setTimeout(()=>{if(ok.isConnected)ok.textContent=''},1800)}};
+  const ah=$('amHr');if(ah){let tm=null;const commit=e=>{clearTimeout(tm);const v=Math.round(+ah.value),m={...(S.morning[k]||{})};const nv=v>=30&&v<=120?v:undefined;if(ah.value&&!nv){if(!e)return;const say=()=>{const o=$('amOk');if(pressed)setTimeout(say,60);else if(o)o.textContent='בין 30 ל־120'};say();return}if(nv===m.rhr)return;if(nv)m.rhr=nv;else delete m.rhr;setAm(k,m);const ok=$('amOk');if(ok&&nv&&!pressed){ok.textContent='נשמר ✓';setTimeout(()=>{if(ok.isConnected)ok.textContent=''},1800)}};
     ah.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(commit,700)});ah.addEventListener('change',commit);ah.addEventListener('blur',commit)}
   const as=$('amSl');if(as)as.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m={...(S.morning[k]||{})};const hv=ah?Math.round(+ah.value):0;if(hv>=30&&hv<=120)m.rhr=hv;m.sleep=m.sleep===b.dataset.v?undefined:b.dataset.v;if(!m.sleep)delete m.sleep;setAm(k,m);as.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===m.sleep)))});
   const rf=$('rf');if(rf)rf.addEventListener('submit',e=>{e.preventDefault();saveRace(k,$('rIn').value)});
@@ -1589,7 +1591,13 @@ $('gym').addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(
   else if(a==='undo'){const x=G.done.pop();if(x){const j=G.plan.findIndex(e=>e.n===x.n);if(j>=0){G.i=j;G.set=G.done.filter(d=>d.n===x.n).length;G.cur={n:x.n,w:x.w,r:x.r}}}if(G.done.length)S.lifts[G.k]=gymPack(G.done);else delete S.lifts[G.k];save();gymSave()}
   gymDraw()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&G)gymClose(false)});
-function setAm(k,m){if(Object.keys(m).length)S.morning[k]=m;else delete S.morning[k];save();drawWarns();const f=document.activeElement;if(!(f&&f.tagName==='INPUT'&&hero.contains(f)))drawHero()}
+function setAm(k,m){if(Object.keys(m).length)S.morning[k]=m;else delete S.morning[k];save();drawWarns();heroLater()}
+/* leaving a field redraws the card. Wait until the press that left it is over, or the tap is lost */
+let pressed=false,heroT=null,allT=null,pressT=null;
+/* a list that opens may swallow the release, so it does not count, and a press never blocks for long */
+addEventListener('mousedown',e=>{pressed=!(e.target.closest&&e.target.closest('select,option'));clearTimeout(pressT);pressT=setTimeout(()=>{pressed=false},1500)},true);for(const t of ['mouseup','dragend','blur'])addEventListener(t,e=>{if(t!=='blur'||e.target===window)pressed=false},true);
+const typing=()=>{const f=document.activeElement;return !!(f&&f.tagName==='INPUT'&&f.type!=='checkbox'&&hero.contains(f))};
+function heroLater(){clearTimeout(heroT);heroT=setTimeout(()=>{if(pressed)heroLater();else if(E&&!typing())drawHero()},120)}
 function rhrBase(k){const d=mk(k),v=[];for(let i=1;i<=14;i++){const m=S.morning[key(add(d,-i))];if(m&&m.rhr)v.push(m.rhr)}return v.length>=4?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null}
 let newGoalFor=null;
 function saveRace(k,v){
@@ -1620,6 +1628,8 @@ async function loadHR(b){
 function swap(k1,k2){
   const a=rawId(mk(k1)),b=rawId(mk(k2)),sk=S.skip||(S.skip={}),s1=sk[k1],s2=sk[k2];
   S.swaps[k1]=b;S.swaps[k2]=a;
+  /* a hand mark belongs to the workout that was there */
+  if(a!==b){delete S.done[k1];delete S.done[k2]}
   for(const [k,v] of [[k1,s2],[k2,s1]]){if(v)sk[k]=1;else delete sk[k];if(S.swaps[k]===E.planId(mk(k)))delete S.swaps[k]}
   save();drawAll();
 }
@@ -2134,7 +2144,7 @@ function navSync(){const j=$('jump');if(!j)return;const cb=$('coachBand'),off=!c
  j.addEventListener('click',e=>{const b=e.target.closest('button[data-nav]');if(b){hold=Date.now()+900;mark(b.dataset.nav)}else if(e.target.closest('[data-ask]')){hold=Date.now()+900;mark('coach')}});
  {const mo=new MutationObserver(navSync);mo.observe($('app'),{attributes:true,attributeFilter:['hidden']});mo.observe($('coachBand'),{attributes:true,attributeFilter:['hidden']})}
 }
-function drawAll(){setTimeout(navSync,0);if(!E)return;const f=document.activeElement;if(f&&f.tagName==='INPUT'&&hero.contains(f)){drawWeek();drawRuns();drawProg();return}drawHero();drawWeek();drawRuns();drawProg()}
+function drawAll(){setTimeout(navSync,0);if(!E)return;clearTimeout(allT);if(pressed){allT=setTimeout(drawAll,60);return}if(typing()){drawWeek();drawRuns();drawProg();return}drawHero();drawWeek();drawRuns();drawProg()}
 
 $('prev').addEventListener('click',()=>{ws=add(ws,-7);sel=ws;drawAll();watchWeek()});
 $('next').addEventListener('click',()=>{ws=add(ws,7);sel=ws;drawAll();watchWeek()});
@@ -2263,6 +2273,7 @@ $('sf').addEventListener('submit',e=>{
   if(ro&&F.track.has&&!(+F.track.lap>=100))err.push('אורך ההקפה חסר.');
   if(F.hr.zones&&!(F.hr.zones.every(x=>x>60)&&F.hr.zones.every((x,i,a)=>!i||x>a[i-1])))err.push('אזורי הדופק צריכים לעלות מאזור לאזור.');
   if(+F.strength.n&&F.strength.split==='AB'&&(!F.strength.a||!F.strength.b))err.push('תן שם לאימוני A ו־B.');
+  for(const s of F.sports){const nm=String(s.name||'').trim(),n=(s.days||[]).length;if(!nm&&n)err.push('לענף שהוספת חסר שם. כותבים שם, או מסירים אותו.');else if(nm&&!n)err.push('לא נבחרו ימים ל'+nm+'.')}
   if(err.length){$('sfErr').textContent=err.join(' ');return}
   const tk=key(today);
   F.sports=F.sports.filter(s=>s.name&&s.days.length).map(s=>{const c=String(s.code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3);const o={...s};if(c)o.code=c;else delete o.code;return o});
