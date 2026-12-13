@@ -6,7 +6,7 @@
 
 Named after the *teep*, the Muay Thai front kick that controls distance and rhythm in a fight. TEEP does the same for your training week.
 
-**Live demo:** https://benrotbach.github.io/TEEP/
+**Live demo:** https://benrotbach.github.io/TEEP/?demo
 
 **Case study:** https://benrotbach.github.io/TEEP/case-study-en.html ([Hebrew](https://benrotbach.github.io/TEEP/case-study.html))
 
@@ -18,7 +18,7 @@ Named after the *teep*, the Muay Thai front kick that controls distance and rhyt
 
 TEEP הוא מתכנן אימונים בעברית, לריצה, לכוח ולענפים נוספים כמו מואי תאי. ממלאים פעם אחת מטרה, ימים פנויים, אימוני כוח, ענפים נוספים, דופק ומגרש. האפליקציה בונה מזה לו״ז שבועי לפי כללי אימון, עוקבת אחרי הביצוע, ונותנת מאמן שמכיר את התוכנית ואת הנתונים.
 
-הגרסה כאן היא **גרסת הדגמה**: היא נפתחת בלי התחברות, עם פרופיל של "רץ לדוגמה" ושמונה שבועות של נתונים בדויים. בגרסה המלאה, שרצה בתוך Claude, היא מחוברת לסטרווה של המשתמש, שומרת בענן לכל משתמש בנפרד, ומפעילה מאמן AI חי.
+אפשר לבנות כאן **תוכנית משלך**: בלי הרשמה, והנתונים נשמרים רק במכשיר, עם גיבוי ושחזור מקובץ. יש גם **הדגמה** (`?demo`), עם פרופיל של "רץ לדוגמה" ושמונה שבועות של נתונים בדויים. בגרסה המלאה, שרצה בתוך Claude, היא מחוברת לסטרווה של המשתמש, שומרת בענן לכל משתמש בנפרד, ומפעילה מאמן AI חי.
 
 ## מה היא עושה
 
