@@ -153,6 +153,31 @@ for (let n = 1; n <= 150; n++) {
   }
   if (!E.profile() || /NaN|undefined/.test(E.profile() + E.rules().join(' '))) fail(C, 'strength-only: coach profile text is broken');
 }
+// ---------- vacations: the plan waits and comes back gradually ----------
+let bChecked = 0;
+for (let n = 1; n <= 300; n++) {
+  const C = profile('חופשה ' + n);
+  if (n % 5 === 0) { C.focus = 'strength'; C.runs = 0; C.goals = []; C.curs = []; C.strength.n = 3; }
+  const W = buildWeek(C); if (C.runs && W.main == null) continue;
+  const at = 7 + Math.floor(rnd() * 35), len = pick([1, 2, 3, 5, 6, 7, 10, 14, 21, 28, 40]);
+  const a = add(mk(C.start), at), z = add(a, len - 1);
+  const E0 = makeEngine(C), E = makeEngine(Object.assign({}, C, { breaks: [{ from: key(a), to: key(z) }] }));
+  const ease = len >= 28 ? 21 : len >= 14 ? 14 : len >= 6 ? 7 : 0, noQ = len >= 28 ? 14 : len >= 6 ? 7 : 0;
+  const tag = `${len} days off from day ${at}`;
+  let prevQ = null, km = null; bChecked++;
+  for (let i = 0; i < 7 * 20; i++) {
+    const d = add(mk(C.start), i), id = E.baseId(d), p = E.workout(id, d), after = i - at - len + 1;
+    if (id && !p) { fail(C, `${tag}: id ${id} has no workout`); continue; }
+    if (i < at && id !== E0.baseId(d)) fail(C, `${tag}: a day before the break changed`);
+    if (i >= at && after <= 0) { if (id !== 'V' || p.c !== 'rest') fail(C, `${tag}: training planned on vacation (${id})`); continue; }
+    if (id === 'V') fail(C, `${tag}: vacation outside its dates`);
+    if (after > 0 && after <= noQ && p && p.q) fail(C, `${tag}: quality ${after} days after the break`);
+    if (after > 0 && after <= ease && p && p.c !== 'rest' && !p.light) fail(C, `${tag}: day ${after} back is not eased`);
+    if (p && p.q && !C.overrides[key(d)]) { const q = +id[1]; if (prevQ != null && q !== prevQ && q !== (prevQ + 1) % 4) fail(C, `${tag}: Q${q} after Q${prevQ}, the plan skipped ahead`); prevQ = q; }
+    if (/^E/.test(id || '') && W.T[d.getDay()] === 'X') { const k = +id.slice(1); if (km != null && k > km + 0.5) fail(C, `${tag}: easy run jumped from ${km} to ${k} km`); km = k; }
+  }
+}
+console.log(`vacation profiles checked: ${bChecked}`);
 console.log(`strength-only profiles checked: ${sChecked}`);
 console.log(`profiles checked: ${checked}, skipped (no free day): ${skipped}, weeks each: ${WEEKS}`);
 errors.forEach(e => console.log('::error::' + e));
