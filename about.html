@@ -53,7 +53,10 @@ h2{font-weight:900;font-size:clamp(30px,4.2vw,46px);line-height:1.12;margin:6px 
 .end li{padding:16px 0;border-top:1px solid var(--line-d)}.end li b{display:block;font-size:20px}.end li span{color:var(--muted-d)}
 .end .sm{color:var(--muted-d);font-size:15px;margin-top:24px;max-width:40em}
 @media (max-width:760px){.hero .wrap,.ft .wrap{grid-template-columns:1fr}.go{width:100%}}
+.only .go,.only .end h2,.only .end ol{display:none}.only .end{padding:32px 0}.only .end .sm{margin-top:0}
 </style>
+<script>/* about.html?only = the page alone, with no way into the app */
+if(new URLSearchParams(location.search).has("only"))document.documentElement.classList.add("only");addEventListener("DOMContentLoaded",()=>{if(document.documentElement.classList.contains("only"))document.querySelectorAll(".go,.end ol,.end h2").forEach(e=>e.remove())})</script>
 </head>
 <body>
 <main>
