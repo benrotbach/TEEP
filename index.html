@@ -193,7 +193,7 @@ input,select,textarea{font-size:16px}
 #welcome .wl-s{font-size:18px;line-height:1.55;color:var(--muted-d);margin-top:16px;max-width:34em}
 #welcome .wl-w{display:grid;grid-template-columns:repeat(7,1fr);border-block:1px solid var(--line-d);margin:32px 0}
 #welcome .wl-w span{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0;font-size:13px;color:var(--muted-d)}#welcome .wl-w b{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,5vw,44px);line-height:1;direction:ltr;color:var(--ink-d)}#welcome .wl-w .q b{color:var(--accent)}#welcome .wl-w .o b{opacity:.4}
-#welcome .wl-b{display:flex;flex-wrap:wrap;gap:12px}#welcome .wl-d{display:flex;align-items:center;justify-content:center;height:64px;padding:0 28px;border:2px solid var(--line-d-strong);color:var(--ink-d);font-weight:700;font-size:18px;text-decoration:none}
+#welcome .wl-b{display:flex;flex-wrap:wrap;gap:12px}#welcome .wl-d{display:flex;align-items:center;justify-content:center;height:64px;padding:0 20px;color:var(--ink-d);font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:5px}
 #welcome .wl-n{font-size:14px;line-height:1.55;color:var(--muted-d);margin-top:20px}#welcome .wl-i button{min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}#welcome .wl-n button+button{margin-inline-start:12px}#welcome .wl-n button{min-height:44px;padding:0 4px;color:var(--ink-d);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var(--bg)}.bar:has(~#welcome:not([hidden])) .status{display:none}
 @media (max-width:760px){#welcome .wl-b>*{width:100%}}
@@ -585,7 +585,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
       <p class="wl-s">מסדרת את האימונים כך שלא ידרכו זה על זה, ומתעדכנת לפי מה שבאמת עשית.</p>
       <div class="wl-w" role="img" aria-label="שבוע לדוגמה: ריצות, כוח, ענף נוסף ומנוחה"><span>א׳<b>A</b></span><span>ב׳<b>R</b></span><span>ג׳<b>MT</b></span><span>ד׳<b>B</b></span><span>ה׳<b>MT</b></span><span class="q">ו׳<b>R</b></span><span class="o">ש׳<b>—</b></span></div>
       <p class="wl-i" id="wlIos" hidden>באייפון: קודם מוסיפים את TEEP למסך הבית, ורק אז בונים תוכנית. <button type="button" id="wlHow">איך עושים את זה?</button></p>
-      <div class="wl-b"><button type="button" class="pri" id="wlNew">לבנות תוכנית שלי</button><a class="wl-d" href="?demo">לראות הדגמה</a></div>
+      <div class="wl-b"><button type="button" class="pri" id="wlNew">לבנות תוכנית שלי</button><a class="wl-d" href="about.html">מה זה TEEP?</a></div>
       <p class="wl-n">בלי הרשמה. הנתונים נשמרים רק במכשיר הזה. האימונים הם הצעה ולא ייעוץ רפואי.<br><button type="button" id="wlRes">יש לי גיבוי, לשחזר אותו</button> <button type="button" id="wlAb">התקנה ופרטיות</button> <button type="button" id="wlFb" hidden>שליחת משוב</button></p>
     </section>
     <div id="appTop" hidden>
@@ -598,7 +598,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
         <nav class="nav" id="weekNav" aria-label="ניווט שבוע"><button type="button" id="prev">&rarr; שבוע קודם</button><button type="button" id="now">היום</button><button type="button" id="next">שבוע הבא &larr;</button></nav>
         <span class="sp"></span>
         <div class="nav" id="brkBox"><button type="button" id="brkBtn">השבוע לא כרגיל</button></div>
-        <nav class="nav" id="setNav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="toCal" hidden>ייצוא ליומן</button><button type="button" id="toBak" hidden>גיבוי</button><button type="button" id="toRes" hidden>שחזור מגיבוי</button><button type="button" id="toAb" hidden>התקנה ופרטיות</button><button type="button" id="toFb" hidden>שליחת משוב</button><button type="button" id="toDemo" hidden>לראות הדגמה</button><button type="button" id="toOwn" hidden>לתוכנית שלי</button><button type="button" id="openSet">הגדרות</button></nav>
+        <nav class="nav" id="setNav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="toCal" hidden>ייצוא ליומן</button><button type="button" id="toBak" hidden>גיבוי</button><button type="button" id="toRes" hidden>שחזור מגיבוי</button><button type="button" id="toAb" hidden>התקנה ופרטיות</button><button type="button" id="toFb" hidden>שליחת משוב</button><button type="button" id="toOwn" hidden>לתוכנית שלי</button><button type="button" id="openSet">הגדרות</button></nav>
       </div>
       <section data-nav-t="today">
         <div class="strip" id="strip" role="group" aria-label="ימי השבוע"></div>
@@ -671,7 +671,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
 <div class="zone-light" id="setupZone" hidden>
   <div class="wrap">
   <section class="setup" id="setup">
-    <div class="set-top" id="setTop" hidden><button type="button" id="setBack">&rarr; חזרה</button><a href="?demo" target="_blank" rel="noopener" id="setDemo">לראות הדגמה</a></div>
+    <div class="set-top" id="setTop" hidden><button type="button" id="setBack">&rarr; חזרה</button></div>
     <h2 id="setTitle">בונים לך תוכנית</h2>
     <p class="sub">ממלאים פעם אחת, וכל שבוע נבנה מזה. אפשר לשנות בכל רגע מכפתור "הגדרות".</p>
     <form id="sf" novalidate>
@@ -2330,7 +2330,7 @@ function openSetup(){
   $('fTrack').checked=!!F.track.has;$('fLap').value=F.track.lap||400;$('fTName').value=F.track.name||'';$('fRoute').value=F.route||'';
   {const r=nextRace();$('fRace').value=r?r.d:'';$('fRace').min=key(today);$('fRace').max=key(add(today,366))}$('fFirst').value=F.firstRun;$('fQs').value=F.qStart;$('sfErr').textContent='';
   screen('setup');
-  $('setTop').hidden=!OWN;$('setDemo').hidden=!!C;
+  $('setTop').hidden=!OWN;
   if(OWN&&!(history.state&&history.state.setup))history.pushState({setup:1},'');
   drawForm();window.scrollTo(0,0);
 }
@@ -2635,7 +2635,7 @@ if(OWN)addEventListener('storage',e=>{if(C&&e.key===KP+'train-settings'&&!e.newV
   else if(e.key===KP+'train-settings'){C=LS.get('train-settings')||C;if(!$('app').hidden)showApp()}});
 $('toOwn').addEventListener('click',()=>{location.href=location.pathname});
 $('wlNew').addEventListener('click',()=>{if(F&&!C){screen('setup');if(!(history.state&&history.state.setup))history.pushState({setup:1},'');window.scrollTo(0,0)}else openSetup()});
-$('setBack').addEventListener('click',backSetup);$('toDemo').addEventListener('click',()=>{location.href=location.pathname+'?demo'});
+$('setBack').addEventListener('click',backSetup);
 {const dg=$('abDlg'),box=$('abDel');
   const ask=()=>{box.hidden=!OWN||!C;box.innerHTML='<button type="button" id="abAsk">למחוק את כל הנתונים שלי</button>';$('abAsk').addEventListener('click',()=>{
     box.innerHTML='<p><b>למחוק הכול?</b> התוכנית, היומן וההגדרות יימחקו מהמכשיר הזה. אי אפשר לבטל.</p><button type="button" id="abBak">להוריד קודם גיבוי</button><button type="button" class="yes" id="abYes">למחוק הכול</button><button type="button" id="abNo">ביטול</button>';
@@ -2674,7 +2674,7 @@ function startLocal(){
 }
 (async()=>{
   const Cl=DEMO?DemoPlatform:OWN?OwnPlatform:window.claude;
-  if(OWN){$('stStrava').hidden=true;$('toRes').hidden=$('toAb').hidden=$('toDemo').hidden=false;setSync('ok','שמירה: במכשיר הזה');document.querySelectorAll('[data-own]').forEach(e=>{e.textContent=e.dataset.own})}
+  if(OWN){$('stStrava').hidden=true;$('toRes').hidden=$('toAb').hidden=false;setSync('ok','שמירה: במכשיר הזה');document.querySelectorAll('[data-own]').forEach(e=>{e.textContent=e.dataset.own})}
   if(DEMO){$('demoTag').hidden=false;$('tagline').hidden=false;try{if(!localStorage.getItem('demo_seen')){document.querySelector('section.hero').classList.add('first');localStorage.setItem('demo_seen','1')}}catch(e){}$('resetDemo').hidden=$('toOwn').hidden=false;try{if(!localStorage.getItem('own_train-settings'))$('toOwn').textContent='לבנות תוכנית שלי'}catch(e){}document.title='TEEP · הדגמה'}
   Cl.use('sample').then(s=>{sample=s;if(!s)$('coachBand').hidden=true});
   if(OUT)$('toCal').hidden=$('toBak').hidden=false;else Cl.use('downloads').then(d=>{dl=d;$('toCal').hidden=$('toBak').hidden=!d}).catch(()=>{});
