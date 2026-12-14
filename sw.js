@@ -1,7 +1,7 @@
 /* TEEP demo: offline support.
    Pages: network first, cached copy when offline.
    Static files (fonts included): cache first. */
-const VERSION = 'teep-v3';
+const VERSION = 'teep-v4';
 const CORE = [
   './',
   './index.html',
@@ -68,6 +68,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (/\.mp4$/.test(url.pathname)) return; // video is streamed in ranges, so it goes straight to the network
 
   if (req.mode === 'navigate' && url.origin === location.origin) {
     e.respondWith(networkFirst(req));
