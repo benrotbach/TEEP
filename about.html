@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEEP: ריצה, כוח ועוד ענף בשבוע אחד</title>
+<meta name="theme-color" content="#0D0C0A">
+<meta name="description" content="אפליקציה שבונה שבוע אימונים למי שמתאמן ביותר מדבר אחד. בחינם ובלי הרשמה.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TEEP">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="TEEP: ריצה, כוח ועוד ענף בשבוע אחד">
+<meta property="og:description" content="אפליקציה שבונה שבוע אימונים למי שמתאמן ביותר מדבר אחד. בחינם ובלי הרשמה.">
+<meta property="og:url" content="https://benrotbach.github.io/TEEP/about.html">
+<meta property="og:image" content="https://benrotbach.github.io/TEEP/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+/* fonts served from this site (SIL Open Font License, see fonts/) */
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:700 900;font-display:swap;src:url(fonts/big-shoulders-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/heebo-hebrew.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/heebo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+:root{--bg:#0D0C0A;--ink-d:#EFEBE0;--muted-d:#A39E90;--line-d:#2B2924;--paper:#F1EFE8;--ink:#0D0C0A;--muted:#5F5B52;--accent:#D7FF2E;--f-display:"Big Shoulders Display","Heebo",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:"Heebo",system-ui,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dark,.hero,.end{background:var(--bg);color:var(--ink-d)}
+.hero{padding:clamp(28px,6vw,72px) 0 clamp(48px,7vw,88px)}
+.hero .wrap,.ft .wrap{display:grid;grid-template-columns:1fr minmax(0,380px);gap:clamp(28px,6vw,88px);align-items:center}
+.logo{font-family:var(--f-display);font-weight:900;font-size:40px;line-height:1;direction:ltr;text-align:right}
+h1{font-weight:900;font-size:clamp(34px,5.4vw,60px);line-height:1.1;margin:24px 0 16px;text-wrap:balance}
+.hero p{color:var(--muted-d);font-size:19px;max-width:30em}
+.hero video{width:min(100%,340px);margin-inline:auto;border:1px solid var(--line-d)}
+.go{display:flex;align-items:center;justify-content:center;min-height:64px;padding:0 32px;background:var(--accent);color:var(--bg);font-weight:800;font-size:20px;text-decoration:none;width:fit-content}
+.hero .go{margin-top:28px}
+.ft{padding:clamp(52px,8vw,96px) 0}
+.no{font-family:"Geist Mono",monospace;font-size:15px;color:var(--muted)}.dark .no{color:var(--accent)}
+h2{font-weight:900;font-size:clamp(30px,4.2vw,46px);line-height:1.12;margin:6px 0 12px;text-wrap:balance}
+.tx p{color:var(--muted);max-width:30em}.dark .tx p{color:var(--muted-d)}
+.phone{width:min(100%,300px);margin-inline:auto;border:8px solid #000;outline:1px solid var(--line-d)}
+.charts{display:grid;gap:16px}.dark .charts img{width:100%}
+.week img{width:100%}
+.end{padding:clamp(56px,8vw,96px) 0;border-top:8px solid var(--accent)}
+.end ol{list-style:none;margin:24px 0 32px;max-width:36em}
+.end li{padding:16px 0;border-top:1px solid var(--line-d)}.end li b{display:block;font-size:20px}.end li span{color:var(--muted-d)}
+.end .sm{color:var(--muted-d);font-size:15px;margin-top:24px;max-width:40em}
+@media (max-width:760px){.hero .wrap,.ft .wrap{grid-template-columns:1fr}.go{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="logo">TEEP</div>
+    <h1>רצים, מרימים ועושים עוד ענף? הכול בשבוע אחד.</h1>
+    <p>TEEP בונה לכם שבוע אימונים שבו שום אימון לא דורך על השני, ומתאימה אותו לפי מה שבאמת עשיתם.</p>
+    <a class="go" href="./">לבנות תוכנית</a>
+  </div>
+  <video controls playsinline preload="none" poster="video/teep-promo.jpg" width="720" height="1280" aria-label="סרטון קצר על TEEP"><source src="video/teep-promo.mp4" type="video/mp4"></video>
+</div></section>
+
+<section class="ft"><div class="wrap">
+  <div class="tx"><span class="no">01</span><h2>השבוע מסתדר לבד</h2><p>ממלאים מטרה, ימים פנויים ומה מתאמנים. TEEP קובעת איזה אימון בכל יום, ושומרת על מרחק בין אימון קשה לאימון קשה.</p></div>
+  <div class="week"><img src="screenshots/ab-week.png" width="748" height="1365" loading="lazy" alt="שבוע אימונים: רגליים, מואי תאי, ריצה קלה, פלג גוף עליון וריצת איכות, עם יום מנוחה"></div>
+</div></section>
+
+<section class="ft dark"><div class="wrap">
+  <div class="tx"><span class="no">02</span><h2>כל יום יודעים מה לעשות</h2><p>כמה לרוץ ובאיזה קצב, או אילו תרגילים, באיזה משקל וכמה חזרות. ההצעה לאימון הבא נבנית ממה שעשיתם בפעם הקודמת.</p></div>
+  <div class="phone"><img src="screenshots/mobile.png" width="780" height="1688" loading="lazy" alt="יום כוח: תרגילים עם משקל, חזרות וסטים"></div>
+</div></section>
+
+<section class="ft"><div class="wrap">
+  <div class="tx"><span class="no">03</span><h2>העומס מתאים את עצמו</h2><p>הבוקר מזינים דופק ושינה, והאפליקציה אומרת אם מוכנים להיום. מחר אימון קשה לרגליים? היום היא תוריד סט.</p></div>
+  <div class="phone"><img src="screenshots/cs-today.png" width="780" height="1688" loading="lazy" alt="מסך היום: ריצה קלה של 8 קילומטר ומצב המוכנות להיום"></div>
+</div></section>
+
+<section class="ft dark"><div class="wrap">
+  <div class="tx"><span class="no">04</span><h2>רואים שמתקדמים</h2><p>כמה התאמנתם בכל ענף, כמה התחזקתם בכל תרגיל, ואיך הריצה משתפרת משבוע לשבוע.</p></div>
+  <div class="charts"><img src="screenshots/ab-load.png" width="700" height="705" loading="lazy" alt="גרף שעות אימון בשבוע, מחולק לריצה, כוח ומואי תאי"><img src="screenshots/ab-strength.png" width="700" height="808" loading="lazy" alt="גרף כוח בלחיצת חזה, עולה לאורך השבועות"></div>
+</div></section>
+
+<section class="ft"><div class="wrap">
+  <div class="tx"><span class="no">05</span><h2>וכשהחיים משתנים</h2><p>שבוע עמוס, חופשה או פציעה? מסמנים, והתוכנית נבנית מחדש סביב זה. מה שירד לא נחשב כפספוס.</p></div>
+  <div class="phone"><img src="screenshots/cs-busy.png" width="780" height="1688" loading="lazy" alt="שבוע עמוס: בחירה של שני אימונים, והאפליקציה משאירה את החשובים"></div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>איך מתחילים</h2>
+  <ol>
+    <li><b>פותחים את האפליקציה</b><span>באייפון: פותחים בספארי, לוחצים על שיתוף ואז על "הוספה למסך הבית", ונכנסים משם.</span></li>
+    <li><b>ממלאים כמה פרטים</b><span>מטרה, ימים פנויים, אימוני כוח וענפים נוספים.</span></li>
+    <li><b>מקבלים שבוע ומתאמנים</b><span>אחרי כל אימון מסמנים מה עשיתם.</span></li>
+  </ol>
+  <a class="go" href="./">לבנות תוכנית</a>
+  <p class="sm">בחינם ובלי הרשמה. הנתונים נשמרים רק במכשיר שלכם. הצילומים בדף הם עם נתונים לדוגמה. האימונים הם הצעה ולא ייעוץ רפואי.</p>
+</div></section>
+</main>
+</body>
+</html>
