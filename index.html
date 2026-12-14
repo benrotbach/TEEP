@@ -1609,21 +1609,26 @@ function mixRunTxt(k,p){
     :'אתמול '+src+'. קצב שיחה באמת, ואם הרגליים כבדות אפשר לקצר בק״מ.';
   return t;
 }
+/* weights a gym really has: 2, 4, 6, 8, 10, then every 2.5 kg (a 9 or an 11 is usually not there) */
+const rung=i=>i<=5?2*i:10+2.5*(i-5);
+const wUp=w=>{let i=1;while(rung(i)-w<(w<10?1:1.25))i++;return rung(i)};
+const wNear=w=>{let i=1;while(rung(i+1)<=w)i++;return w-rung(i)<=rung(i+1)-w?rung(i):rung(i+1)};
+const wLight=w=>{const x=wNear(w*0.9);if(x<w)return x;let i=1;while(rung(i+1)<w)i++;return rung(i)<w?rung(i):0};
 function liftNext(n,beforeK){
   const H=liftHist(n,beforeK);if(!H.length)return null;
-  const g=sgOf(C),last=H[H.length-1],prev=H[H.length-2],inc=last.w<20?1:2.5,rd=w=>Math.round(w/inc)*inc;
+  const g=sgOf(C),last=H[H.length-1],prev=H[H.length-2],lt=wLight(last.w);
   if(!last.w)return {n,w:0,r:last.r+1,s:last.s,why:'עוד חזרה אחת מהפעם הקודמת'};
   if(prev&&last.w<prev.w)return {n,w:prev.w,r:prev.r,s:last.s,why:'אחרי אימון קל חוזרים ל־'+prev.w+' ק״ג'};
-  if(H.length>=4&&H.slice(-3).every(e=>e.w===last.w)){const before=Math.max(...H.slice(0,-3).map(e1rm)),recent=Math.max(...H.slice(-3).map(e1rm));
-    if(recent<=before)return {n,w:rd(last.w*0.9),r:last.r,s:last.s,why:'3 אימונים בלי שיפור: אימון קל ב־90% מהמשקל, ואז חוזרים',light:true}}
-  if(last.r>=g.hi)return {n,w:last.w+inc,r:g.lo,s:last.s,why:'הגעת ל־'+last.r+' חזרות: מעלים משקל וחוזרים ל־'+g.lo};
+  if(lt&&H.length>=4&&H.slice(-3).every(e=>e.w===last.w)){const before=Math.max(...H.slice(0,-3).map(e1rm)),recent=Math.max(...H.slice(-3).map(e1rm));
+    if(recent<=before)return {n,w:lt,r:last.r,s:last.s,why:'3 אימונים בלי שיפור: אימון קל'+(lt/last.w<.85?' במשקל נמוך יותר':' בערך ב־90% מהמשקל')+', ואז חוזרים',light:true}}
+  if(last.r>=g.hi)return {n,w:wUp(last.w),r:g.lo,s:last.s,why:'הגעת ל־'+last.r+' חזרות: מעלים משקל וחוזרים ל־'+g.lo};
   if(last.r<g.lo)return {n,w:last.w,r:g.lo,s:last.s,why:'אותו משקל, לנסות להגיע ל־'+g.lo+' חזרות'};
   return {n,w:last.w,r:last.r+1,s:last.s,why:'עוד חזרה אחת. ב־'+g.hi+' חזרות מעלים משקל'};
 }
 /* the same exercise twice in one session = a weight drop after some sets: keep the same gap from the first weight */
 function nextPlan(k,p){const pr=lastLifts(k,p);if(!pr)return null;const top={},ctx=mixCtx(k,p),lc=lightCtx(k,p);
   return [pr[0],exOnly(k,p,pr[1],e=>e.n).map(e=>{const t=top[e.n];
-    if(t){const d=t.e.w-e.w;return {n:e.n,w:Math.max(0,t.s.w-d),r:t.s.r,s:lcS(e.s,lc),why:d>0?'ירידה של '+d+' ק״ג אחרי '+t.e.s+' סטים, כמו בפעם הקודמת':'כמו בפעם הקודמת, ביחס לשורה הראשונה'}}
+    if(t){const x=!e.w||t.s.w===t.e.w?e.w:wNear(Math.max(0,t.s.w-t.e.w+e.w)),d=t.s.w-x;return {n:e.n,w:x,r:t.s.r,s:lcS(e.s,lc),why:d>0?'ירידה של '+d+' ק״ג אחרי '+t.e.s+' סטים, כמו בפעם הקודמת':'כמו בפעם הקודמת, ביחס לשורה הראשונה'}}
     const x=allAdj(mixAdj(liftNext(e.n,k)||{...e,why:''},e,ctx&&lc?{...ctx,cut:0}:ctx),e,lc);top[e.n]={e,s:x};return x})]}
 function nextHTML(np,ro,ctx,lc){return '<div class="lf-nx"><span class="lab">הצעה לאימון'+(ro?' הזה':' היום')+', לפי האימון של '+esc(short(np[0]))+'</span>'+allHead(lc)+mixHead(ctx,np[1])+'<ol class="lf-l">'+
   np[1].map(e=>'<li><span class="lf-e">'+esc(e.n)+'<span class="lf-v">'+esc(liftTxt(e))+'</span>'+(e.why?'<small class="lf-why'+(e.light?' lt':'')+(e.mix?' mx':'')+'">'+esc(e.why)+'</small>':'')+'</span></li>').join('')+'</ol></div>'}
@@ -1721,7 +1726,7 @@ $('gym').addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(
   if(a==='end'){if(b.dataset.armed){G.i=G.plan.length;G.rest=0;gymSave();gymDraw()}else{b.dataset.armed=1;b.textContent='לחץ שוב לסיום';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='סיים אימון'}},3000)}return}
   if(G.rest){if(a==='plus30'){G.rest=Math.max(G.rest,Date.now())+30000;G.beeped=false}else if(a==='skipRest'){G.rest=0;clearInterval(gTick)}gymDraw();return}
   const c=gymCur();
-  if(a==='w+')c.w=Math.round((c.w+2.5)*4)/4;else if(a==='w-')c.w=Math.max(0,Math.round((c.w-2.5)*4)/4);
+  if(a==='w+')c.w=c.w<10?Math.min(10,c.w+1):Math.round((c.w+2.5)*4)/4;else if(a==='w-')c.w=c.w<=10?Math.max(0,c.w-1):Math.max(10,Math.round((c.w-2.5)*4)/4);
   else if(a==='r+')c.r=Math.min(100,c.r+1);else if(a==='r-')c.r=Math.max(1,c.r-1);
   else if(a==='ok'){G.done.push({n:c.n,w:c.w,r:c.r});const last=G.set+1>=G.plan[G.i].s&&G.i+1>=G.plan.length;gymNext();if(!last){G.rest=Date.now()+G.rs*1000;G.beeped=false;gymRestTick()}gymSave()}
   else if(a==='skipEx'){G.i++;G.set=0;G.cur=null;gymSave()}
