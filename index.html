@@ -305,7 +305,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
 .panel .seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);font-weight:700}
 .panel .btn{height:36px;padding:0 14px;border:1px solid var(--line-d-strong);font-size:14px;color:var(--ink-d)}
 .panel .hr{font-size:13px;color:var(--muted-d);width:100%}
-.lifts{display:block}.lifts .lab{display:block;margin-bottom:6px}.lf-l{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:2px}.lf-l li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line-d)}.lf-e{flex:1;min-height:40px;text-align:start;color:var(--ink-d);font-size:15px;padding:4px 0}.lf-e .lf-v{color:var(--accent);margin-inline-start:10px;font-size:14px}.lf-e[aria-pressed=true]{color:var(--accent)}.lf-x{width:40px;height:40px;color:var(--muted-d);font-size:20px}.lf-f{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}.lf-f label{display:grid;gap:2px;font-size:12px;color:var(--muted-d)}.panel .lf-f input{width:4.2em}.panel .lf-f input.lf-n{width:11em;text-align:start;font-family:var(--f-he);font-size:16px}.lf-cp{margin-top:10px}.lf-mix{font-size:13.5px;color:var(--ink-d);margin:4px 0 6px;padding-inline-start:14px;border-inline-start:3px solid var(--accent)}.lf-why.mx{color:var(--ink-d)}.panel.mix span:last-child{flex:1 1 220px}.lf-hint{font-size:12px;color:var(--muted-d);margin:6px 0 0}button.lf-tp{width:100%;text-align:start;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer}.lf-bb{display:flex;flex-wrap:wrap;gap:8px}.lf-nx{margin-top:12px}.lf-nx .lf-e{display:block;min-height:0;padding:6px 0}.lf-why{display:block;font-size:12px;color:var(--muted-d);margin-top:2px}.lf-why.lt{color:var(--accent)}.lf-err{color:var(--accent);font-size:13px;width:100%}
+.lf-rule{font-size:13.5px;line-height:1.55;color:var(--ink-d);opacity:.8;margin:0 0 8px}.lifts{display:block}.lifts .lab{display:block;margin-bottom:6px}.lf-l{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:2px}.lf-l li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line-d)}.lf-e{flex:1;min-height:40px;text-align:start;color:var(--ink-d);font-size:15px;padding:4px 0}.lf-e .lf-v{color:var(--accent);margin-inline-start:10px;font-size:14px}.lf-e[aria-pressed=true]{color:var(--accent)}.lf-x{width:40px;height:40px;color:var(--muted-d);font-size:20px}.lf-f{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}.lf-f label{display:grid;gap:2px;font-size:12px;color:var(--muted-d)}.panel .lf-f input{width:4.2em}.panel .lf-f input.lf-n{width:11em;text-align:start;font-family:var(--f-he);font-size:16px}.lf-cp{margin-top:10px}.lf-mix{font-size:13.5px;color:var(--ink-d);margin:4px 0 6px;padding-inline-start:14px;border-inline-start:3px solid var(--accent)}.lf-why.mx{color:var(--ink-d)}.panel.mix span:last-child{flex:1 1 220px}.lf-hint{font-size:12px;color:var(--muted-d);margin:6px 0 0}button.lf-tp{width:100%;text-align:start;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer}.lf-bb{display:flex;flex-wrap:wrap;gap:8px}.lf-nx{margin-top:12px}.lf-nx .lf-e{display:block;min-height:0;padding:6px 0}.lf-why{display:block;font-size:12px;color:var(--muted-d);margin-top:2px}.lf-why.lt{color:var(--accent)}.lf-err{color:var(--accent);font-size:13px;width:100%}
 .amOk{font-size:13px;color:var(--accent)}
 .actions{display:flex;flex-direction:column;justify-content:flex-end;gap:28px}
 .done{display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 24px;border:2px solid var(--accent);background:transparent;color:var(--accent);font-weight:800;font-size:22px;cursor:pointer;letter-spacing:-.01em;user-select:none;-webkit-user-select:none;transition:background-color 140ms ease,color 140ms ease,transform 140ms var(--ease-out)}
@@ -1557,13 +1557,13 @@ function mixCtx(k,p){
   if(run&&hardRun(add(d,-1))){const yp=planOf(add(d,-1));return {cut:0,why:'אתמול '+(yp&&yp.q?(yp.race?'מרוץ':yp.id==='Q3'?'מבחן':'אימון איכות'):'ריצה קשה')+': ברגליים לא מעלים היום'}}
   return null;
 }
-function mixAdj(x,e,ctx){if(!ctx||!isLeg(x.n))return x;const y={...x};if(y.w>=e.w){y.w=e.w;y.r=e.r}if(ctx.cut)y.s=Math.max(1,(+y.s||1)-1);y.why='בלי העלאה היום'+(ctx.cut?', סט אחד פחות':'')+' (שילוב)';y.mix=1;return y}
+function mixAdj(x,e,ctx){if(!ctx||!isLeg(x.n))return x;const y={...x};if(y.w>=e.w){y.w=e.w;y.r=e.r}if(ctx.cut)y.s=Math.max(1,(+y.s||1)-1);y.why='היום לא מעלים משקל'+(ctx.cut?', ועושים סט אחד פחות':'')+', בגלל השילוב עם שאר האימונים.';y.mix=1;return y}
 function readiness(k){const m=S.morning&&S.morning[k];if(!m)return '';const b=rhrBase(k),up=b&&m.rhr?m.rhr-b:0;
   return up>=7?'הדופק במנוחה גבוה ב־'+up+' מהממוצע':m.sleep==='bad'?'אחרי לילה גרוע':''}
 function lightCtx(k,p){if(!E||!p)return null;if(p.light){const rp=p.ramp;return {half:1,ramp:!!rp,near:p.near,why:p.near?(p.near===2?'אחרי המרוץ':'לקראת המרוץ')+': אותו משקל, חצי מהסטים':rp?'חזרה הדרגתית: חצי מהסטים, ואם כבד מורידים 10% מהמשקל':'שבוע קל: אותו משקל, חצי מהסטים'}}
   const r=readiness(k);return r?{half:0,why:'הבוקר '+r+': היום בלי העלאות וסט אחד פחות'}:null}
 const lcS=(s,lc)=>lc?(lc.half?Math.max(1,Math.ceil((+s||1)/2)):Math.max(1,(+s||1)-1)):s;
-function allAdj(x,e,lc){if(!lc)return x;const y={...x};if(y.w>=e.w){y.w=e.w;y.r=e.r}y.s=lcS(y.s,lc);y.why=lc.half?(lc.near?(lc.near===2?'אחרי המרוץ':'לקראת המרוץ')+': אותו משקל, פחות סטים':lc.ramp?'חזרה הדרגתית: בלי העלאה, פחות סטים':'שבוע קל: אותו משקל, פחות סטים'):'קל היום: בלי העלאה, סט אחד פחות';delete y.mix;return y}
+function allAdj(x,e,lc){if(!lc)return x;const y={...x};if(y.w>=e.w){y.w=e.w;y.r=e.r}y.s=lcS(y.s,lc);y.why=lc.half?(lc.near?(lc.near===2?'אחרי המרוץ':'לקראת המרוץ')+': אותו משקל, פחות סטים':lc.ramp?'חזרה הדרגתית: בלי העלאה, פחות סטים':'שבוע קל: אותו משקל, פחות סטים'):'יום קל: לא מעלים משקל, ועושים סט אחד פחות.';delete y.mix;return y}
 const allHead=lc=>lc?'<p class="lf-mix">'+fmt(lc.why+'.')+'</p>':'';
 const mixHead=(ctx,L)=>ctx&&L.some(e=>isLeg(e.n))?'<p class="lf-mix">'+fmt('שילוב: '+ctx.why+'.')+'</p>':'';
 /* "ready today?": one verdict from the morning check, yesterday's load and today's plan */
@@ -1617,21 +1617,24 @@ const wLight=w=>{const x=wNear(w*0.9);if(x<w)return x;let i=1;while(rung(i+1)<w)
 function liftNext(n,beforeK){
   const H=liftHist(n,beforeK);if(!H.length)return null;
   const g=sgOf(C),last=H[H.length-1],prev=H[H.length-2],lt=wLight(last.w);
-  if(!last.w)return {n,w:0,r:last.r+1,s:last.s,why:'עוד חזרה אחת מהפעם הקודמת'};
-  if(prev&&last.w<prev.w)return {n,w:prev.w,r:prev.r,s:last.s,why:'אחרי אימון קל חוזרים ל־'+prev.w+' ק״ג'};
+  if(!last.w)return {n,w:0,r:last.r+1,s:last.s,why:'בפעם הקודמת עשית '+last.r+' חזרות. היום מנסים '+(last.r+1)+'.'};
+  if(prev&&last.w<prev.w)return {n,w:prev.w,r:prev.r,s:last.s,why:'האימון הקודם היה קל. היום חוזרים ל־'+prev.w+' ק״ג.'};
   if(lt&&H.length>=4&&H.slice(-3).every(e=>e.w===last.w)){const before=Math.max(...H.slice(0,-3).map(e1rm)),recent=Math.max(...H.slice(-3).map(e1rm));
-    if(recent<=before)return {n,w:lt,r:last.r,s:last.s,why:'3 אימונים בלי שיפור: אימון קל'+(lt/last.w<.85?' במשקל נמוך יותר':' בערך ב־90% מהמשקל')+', ואז חוזרים',light:true}}
-  if(last.r>=g.hi)return {n,w:wUp(last.w),r:g.lo,s:last.s,why:'הגעת ל־'+last.r+' חזרות: מעלים משקל וחוזרים ל־'+g.lo};
-  if(last.r<g.lo)return {n,w:last.w,r:g.lo,s:last.s,why:'אותו משקל, לנסות להגיע ל־'+g.lo+' חזרות'};
-  return {n,w:last.w,r:last.r+1,s:last.s,why:'עוד חזרה אחת. ב־'+g.hi+' חזרות מעלים משקל'};
+    if(recent<=before)return {n,w:lt,r:last.r,s:last.s,why:'3 אימונים בלי שיפור, אז היום מורידים משקל כדי להתאושש. בפעם הבאה חוזרים ל־'+last.w+' ק״ג.',light:true}}
+  if(last.r>=g.hi)return {n,w:wUp(last.w),r:g.lo,s:last.s,why:'בפעם הקודמת הגעת ל־'+last.r+' חזרות עם '+last.w+' ק״ג. היום המשקל עולה, ולכן עושים פחות חזרות.'};
+  if(last.r<g.lo)return {n,w:last.w,r:g.lo,s:last.s,why:'בפעם הקודמת עשית '+last.r+' חזרות. נשארים באותו משקל ומנסים להגיע ל־'+g.lo+'.'};
+  return {n,w:last.w,r:last.r+1,s:last.s,why:'בפעם הקודמת עשית '+last.r+' חזרות. היום מנסים '+(last.r+1)+', באותו משקל.'};
 }
 /* the same exercise twice in one session = a weight drop after some sets: keep the same gap from the first weight */
 function nextPlan(k,p){const pr=lastLifts(k,p);if(!pr)return null;const top={},ctx=mixCtx(k,p),lc=lightCtx(k,p);
   return [pr[0],exOnly(k,p,pr[1],e=>e.n).map(e=>{const t=top[e.n];
-    if(t){const x=!e.w||t.s.w===t.e.w?e.w:wNear(Math.max(0,t.s.w-t.e.w+e.w)),d=t.s.w-x;return {n:e.n,w:x,r:t.s.r,s:lcS(e.s,lc),why:d>0?'ירידה של '+d+' ק״ג אחרי '+t.e.s+' סטים, כמו בפעם הקודמת':'כמו בפעם הקודמת, ביחס לשורה הראשונה'}}
+    if(t){const x=!e.w||t.s.w===t.e.w?e.w:wNear(Math.max(0,t.s.w-t.e.w+e.w)),d=t.s.w-x;return {n:e.n,w:x,r:t.s.r,s:lcS(e.s,lc),why:d>0?'אחרי '+(t.e.s>1?t.e.s+' הסטים הקודמים':'הסט הקודם')+' מורידים '+(x?'ל־'+x+' ק״ג':'למשקל גוף')+' וממשיכים.':'ממשיכים באותו תרגיל, כמו בפעם הקודמת.'}}
     const x=allAdj(mixAdj(liftNext(e.n,k)||{...e,why:''},e,ctx&&lc?{...ctx,cut:0}:ctx),e,lc);top[e.n]={e,s:x};return x})]}
-function nextHTML(np,ro,ctx,lc){return '<div class="lf-nx"><span class="lab">הצעה לאימון'+(ro?' הזה':' היום')+', לפי האימון של '+esc(short(np[0]))+'</span>'+allHead(lc)+mixHead(ctx,np[1])+'<ol class="lf-l">'+
-  np[1].map(e=>'<li><span class="lf-e">'+esc(e.n)+'<span class="lf-v">'+esc(liftTxt(e))+'</span>'+(e.why?'<small class="lf-why'+(e.light?' lt':'')+(e.mix?' mx':'')+'">'+esc(e.why)+'</small>':'')+'</span></li>').join('')+'</ol></div>'}
+const planTxt=e=>(e.w?e.w+' ק״ג':'משקל גוף')+' · '+(e.s>1?e.s+' סטים של ':'סט אחד של ')+(e.r>1?e.r+' חזרות':'חזרה אחת');
+/* the rule, said once above the list. Not shown on a light day, when nothing goes up */
+const upRule=(g,lc)=>lc?'':'<p class="lf-rule">'+fmt('איך מתקדמים: נשארים באותו משקל ומוסיפים חזרה בכל אימון. כשמגיעים ל־'+g.hi+' חזרות, באימון הבא מעלים משקל ומתחילים שוב מ־'+g.lo+'.')+'</p>';
+function nextHTML(np,ro,ctx,lc){return '<div class="lf-nx"><span class="lab">הצעה לאימון'+(ro?' הזה':' היום')+', לפי האימון של '+esc(short(np[0]))+'</span>'+upRule(sgOf(C),lc)+allHead(lc)+mixHead(ctx,np[1])+'<ol class="lf-l">'+
+  np[1].map(e=>'<li><span class="lf-e">'+esc(e.n)+'<span class="lf-v">'+esc(planTxt(e))+'</span>'+(e.why?'<small class="lf-why'+(e.light?' lt':'')+(e.mix?' mx':'')+'">'+esc(e.why)+'</small>':'')+'</span></li>').join('')+'</ol></div>'}
 /* starter plan for someone who has not logged this kind of session yet */
 const TPL={A:[['לחיצת חזה'],['חתירה בכבל'],['לחיצת כתפיים'],['משיכה בפולי עליון'],['כפיפת מרפקים'],['פשיטת מרפקים בפולי']],
   B:[['סקוואט'],['דדליפט רומני'],['לחיצת רגליים'],['מכרעים'],['כפיפת ברכיים במכונה'],['כפיפות בטן',1]],
