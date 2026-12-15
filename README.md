@@ -6,11 +6,11 @@
 
 Named after the *teep*, the Muay Thai front kick that controls distance and rhythm in a fight. TEEP does the same for your training week.
 
-**Live demo:** https://benrotbach.github.io/TEEP/?demo
+**Live demo:** https://teepapp.com/?demo
 
-**Case study:** https://benrotbach.github.io/TEEP/case-study-en.html ([Hebrew](https://benrotbach.github.io/TEEP/case-study.html))
+**Case study:** https://teepapp.com/case-study-en.html ([Hebrew](https://teepapp.com/case-study.html))
 
-**Promo film (25 s, Hebrew):** https://benrotbach.github.io/TEEP/video/teep-promo.mp4
+**Promo film (25 s, Hebrew):** https://teepapp.com/video/teep-promo.mp4
 
 ![TEEP demo: picking a day, the watch steps, the strength suggestion, the weekly summary, the coach, the progress charts and calendar export](screenshots/demo.gif)
 
