@@ -90,6 +90,9 @@ for (let n = 1; n <= PROFILES; n++) {
       if (isQ(d) && d !== W.main) fail(C, `${tag}: quality on non-main day ${d}`);
     }
 
+    // 5a. full body is never on two days in a row (Saturday to Sunday included)
+    for (let d = 0; d < 7; d++) if (/^F/.test(W.T[d] || '') && /^F/.test(W.T[(d + 1) % 7] || '')) fail(C, `${tag}: full body on day ${d} and the day after`);
+
     // 5. day before quality: no B / full-body; a strength session there is A
     for (const q of qDays) {
       const prev = q === 0 ? null : ids[q - 1];          // Saturday of last week is checked in that week's frame
@@ -138,7 +141,9 @@ for (let n = 1; n <= 150; n++) {
   const W = buildWeek(C), E = makeEngine(C);
   const restImpossible = W.msgs.some(m => m.includes('מנוחה'));
   const free = [0, 1, 2, 3, 4, 5, 6].filter(d => C.days[d] && !C.sports.some(s => (s.days || []).includes(d)));
-  const want = Math.min(C.strength.n, Math.max(0, free.length - (C.days.some((x, d) => !x && !C.sports.some(s => (s.days || []).includes(d))) ? 0 : 1)));
+  let want = Math.min(C.strength.n, Math.max(0, free.length - (C.days.some((x, d) => !x && !C.sports.some(s => (s.days || []).includes(d))) ? 0 : 1)));
+  /* full body never two days in a row: at most as many as fit with a day between them */
+  if (C.strength.split === 'F') { let m = 0; for (let x = 0; x < 128; x++) { const S = [0, 1, 2, 3, 4, 5, 6].filter(d => x >> d & 1); if (S.every(d => free.includes(d) && !S.includes((d + 1) % 7))) m = Math.max(m, S.length) } want = Math.min(want, m) }
   sChecked++;
   const tag = C.name;
   if (W.T.some(t => t === 'M' || t === 'X')) fail(C, 'strength-only plan has a run day');

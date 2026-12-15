@@ -802,41 +802,60 @@ const bi=s=>'ב'+(/^ה/.test(s)?s.slice(1):s);
 const SG={size:{t:'מסה ונפח',lo:8,hi:12,s:3,rest:'60–90 שניות'},strength:{t:'כוח מרבי',lo:4,hi:6,s:4,rest:'2–3 דקות'},endur:{t:'סיבולת וחיטוב',lo:12,hi:20,s:3,rest:'30–60 שניות'}};
 const sgOf=C=>SG[(C.strength||{}).goal]||SG.size;
 const sgLine=g=>g.s+' סטים × '+g.lo+'–'+g.hi+' חזרות · מנוחה '+g.rest;
+/* full body is never on two days in a row: when the first choice gives that, every run day is tried and the week with the most full-body sessions
+   wins, without giving up a track day or a day away from a leg-heavy sport */
 function buildWeek(C){
+  const r=buildWeek1(C,null),st=C.strength||{};
+  if(r.adj&&st.split==='F'&&r.main==null){const b=buildWeek1(C,null,1);return {T:b.T,main:b.main,msgs:b.msgs}}
+  if(r.adj&&st.split==='F'&&r.main!=null){let b=r,bk=null;const nx=Math.max(0,(+C.runs||1)-1),subs=(a,k)=>k?a.flatMap((v,i)=>subs(a.slice(i+1),k-1).map(t=>[v,...t])):[[]];
+    for(const d of r.cand)for(const fx of subs(r.cand.filter(v=>v!==d),Math.min(nx,r.cand.length-1))){const x=buildWeek1(C,d,1,fx),k=[x.ok,x.nF,x.sc,x.xs];if(!bk||k.findIndex((v,i)=>v!==bk[i])>=0&&k[k.findIndex((v,i)=>v!==bk[i])]>bk[k.findIndex((v,i)=>v!==bk[i])]){bk=k;b=x}}return {T:b.T,main:b.main,msgs:b.msgs}}
+  return {T:r.T,main:r.main,msgs:r.msgs};
+}
+function buildWeek1(C,fm,sep,fx){
   const T=Array(7).fill(null),sp=C.sports||[],msgs=[],noRun=C.focus==='strength'&&!(+C.runs);
   sp.forEach((s,i)=>(s.days||[]).forEach(d=>{if(!T[d])T[d]='S'+i}));
   for(let d=0;d<7;d++)if(!T[d]&&!C.days[d])T[d]='R';
   const free=()=>[0,1,2,3,4,5,6].filter(d=>!T[d]);
   const legs=d=>{const t=T[cyc(d,0)];return !!(t&&t[0]==='S'&&sp[+t.slice(1)]&&sp[+t.slice(1)].legs)};
   const tr=C.track&&C.track.has;
-  let best=null,bs=-1e9;
+  let best=null,bs=-1e9,cand=[];
+  const runSc=d=>(tr&&C.track.open[d]?10:0)-(legs(d-1)?5:0)-(legs(d+1)?3:0)+(d>=5?1:0)+d/100;
   if(!noRun){
-  for(const d of free()){const s=(tr&&C.track.open[d]?10:0)-(legs(d-1)?5:0)-(legs(d+1)?3:0)+(d>=5?1:0)+d/100;if(s>bs){bs=s;best=d}}
+  cand=free();
+  if(fm!=null){best=fm;bs=runSc(fm)}else for(const d of cand){const s=runSc(d);if(s>bs){bs=s;best=d}}
   if(best==null){msgs.push('אין יום פנוי לריצה. סמן לפחות יום אחד כפנוי.');return {T,main:null,msgs}}
   T[best]='M';
   const dist=(a,b)=>{const x=Math.abs(a-b);return Math.min(x,7-x)};
   for(let i=1;i<(C.runs||1);i++){
+    if(fx){if(fx[i-1]!=null&&!T[fx[i-1]]){T[fx[i-1]]='X';continue}}
     let bd=null,b2=-1e9;
     for(const d of free()){const runsAt=T.map((t,j)=>t==='M'||t==='X'?j:-1).filter(j=>j>=0);const s=Math.min(...runsAt.map(j=>dist(d,j)))*2-(legs(d-1)?1:0)-d/100;if(s>b2){b2=s;bd=d}}
     if(bd==null){msgs.push('אין מספיק ימים פנויים ל־'+C.runs+' ריצות.');break}
     T[bd]='X';
   }
   }
-  if(!T.includes('R')){const c=best==null?null:[cyc(best,1),cyc(best,-1)].find(d=>!T[d]);const f=free();const r=c!=null?c:f[f.length-1];if(r!=null)T[r]='R';else msgs.push('אין יום מנוחה בשבוע. כדאי לפנות יום.')}
+  if(!T.includes('R')&&!(sep&&best==null)){const c=best==null?null:(sep?[cyc(best,-1),cyc(best,1)]:[cyc(best,1),cyc(best,-1)]).find(d=>!T[d]);const f=free();const r=c!=null?c:f[f.length-1];if(r!=null)T[r]='R';else msgs.push('אין יום מנוחה בשבוע. כדאי לפנות יום.')}
   const st=C.strength||{n:0};let n=+st.n||0;
   let F=free();
   if(n&&st.split==='F'&&best!=null&&F.includes(cyc(best,-1))){T[cyc(best,-1)]='R';F=free()}
   if(n>F.length){if(n)msgs.push('יש מקום רק ל־'+F.length+' אימוני כוח מתוך '+n+'.');n=F.length}
   const busy=d=>{const t=T[cyc(d,0)];return !!t&&t!=='R'};
+  if(sep){let bS=[],bk=null;for(let x=0;x<128;x++){const S=F.filter(d=>x>>d&1);if(S.length>n||S.some(d=>S.includes(cyc(d,1))))continue;const k=S.length*100-S.reduce((a,d)=>a+(busy(d-1)?1:0)+(busy(d+1)?1:0)+d/100,0);if(bk==null||k>bk){bk=k;bS=S}}F.filter(d=>!bS.includes(d)).forEach(d=>{T[d]='R'});F=free()}
   while(F.length>n){
     let w=null,ws=-1;
-    for(const d of F){const s=(busy(d-1)?1:0)+(busy(d+1)?1:0)+(cyc(d,1)===best?.5:0)+d/100;if(s>ws){ws=s;w=d}}
+    for(const d of F){const s=(busy(d-1)?1:0)+(busy(d+1)?1:0)+(sep?(F.includes(cyc(d-1,0))?2:0)+(F.includes(cyc(d+1,0))?2:0):0)+(cyc(d,1)===best?.5:0)+d/100;if(s>ws){ws=s;w=d}}
     T[w]='R';F=free();
   }
   const ord=(best==null?[0,1,2,3,4,5,6]:[1,2,3,4,5,6].map(i=>cyc(best,i))).filter(d=>F.includes(d));
   ord.reverse().forEach((d,i)=>{T[d]=st.split==='F'?'F':(i%2?'B':'A')});
+  const isF=d=>T[cyc(d,0)]==='F',adj=T.some((t,d)=>t==='F'&&isF(d+1));let nF=0;
+  if(adj||sep){for(;;){const two=[0,1,2,3,4,5,6].filter(d=>isF(d)&&isF(d-1)&&isF(d+1));const one=[0,1,2,3,4,5,6].filter(d=>isF(d)&&isF(d+1));if(!one.length)break;T[two.length?two[0]:one[0]+1>6?0:one[0]+1]='R'}
+    nF=T.filter(t=>t==='F').length;const was=msgs.findIndex(m=>/^יש מקום רק ל־/.test(m));if(was>=0)msgs.splice(was,1);
+    if(nF<+st.n)msgs.push('יש מקום רק ל־'+(nF===1?'אימון כוח אחד':nF+' אימוני כוח')+' מתוך '+(+st.n)+', כי אימון גוף מלא לא בא יומיים ברצף.')}
+  else nF=T.filter(t=>t==='F').length;
   for(let d=0;d<7;d++)if((T[d]==='B'||T[d]==='F')&&legs(d+1))T[d]+='W:'+cyc(d,1);
-  return {T,main:best,msgs};
+  const rd=T.map((t,j)=>t==='M'||t==='X'?j:-1).filter(j=>j>=0),dd=(a,b)=>Math.min(Math.abs(a-b),7-Math.abs(a-b));
+  return {T,main:best,msgs,adj,cand,nF,sc:bs,xs:rd.reduce((a,j)=>a+Math.min(9,...rd.filter(q=>q!==j).map(q=>dd(j,q))),0),ok:best==null?0:(tr&&C.track.open[best]?2:0)+(legs(best-1)||legs(best+1)?0:1)};
 }
 
 function makeEngine(C){
