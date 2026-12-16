@@ -1,0 +1,10 @@
+{
+  "_comment": "The one allowed entropy hash is the public feedback form address. Allowlists for .github/scripts/security.js. Growing any list is a reviewed change: it is the flag that says a new capability, tool, host or secret-looking string is intended.",
+  "capabilities": ["db", "user", "sample", "downloads", "mcp"],
+  "mcp": { "Strava": ["list_activities", "get_activity_performance"] },
+  "dbPathPattern": "^'data/users/'\\+id\\+'/[a-z]+'$",
+  "hosts": ["teepapp.com", "www.teepapp.com", "docs.google.com", "www.w3.org", "github.com"],
+  "forbiddenHosts": ["fonts.googleapis.com", "fonts.gstatic.com"],
+  "entropyAllowSha256": ["5bffb7c1e7ab10ff"],
+  "limits": { "uploadBytes": 40000000, "backupBytes": 8000000, "zipEntries": 30, "zipInflatedBytes": 50000000, "coachActivityName": 60 }
+}
