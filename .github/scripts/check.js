@@ -87,7 +87,8 @@ ok(`generic secret scan: ${files.length} text files`);
 const raw = process.env.PRIVACY_PATTERNS || '';
 const patterns = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
 if (!patterns.length) {
-  if (process.env.CI) fail('PRIVACY_PATTERNS secret is missing or empty');
+  if (process.env.CI && process.env.GITHUB_ACTOR === 'dependabot[bot]') console.log('SKIP personal scan (Dependabot run: no secrets, and it only changes action versions)');
+  else if (process.env.CI) fail('PRIVACY_PATTERNS secret is missing or empty');
   else console.log('SKIP personal scan (PRIVACY_PATTERNS not set)');
 } else {
   const authorOf = h => (h.match(/<meta name="author" content="([^"]*)"/) || [, ''])[1];
