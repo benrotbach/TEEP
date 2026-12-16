@@ -71,7 +71,10 @@ function scanText(label, text) {
 }
 let keyHits = 0;
 for (const f of files) keyHits += scanText(f, read(f));
-if (process.env.BASE_SHA && !/^0+$/.test(process.env.BASE_SHA)) {
+const baseKnown = (b) => { try { execFileSync('git', ['cat-file', '-e', b + '^{commit}'], { cwd: root, stdio: 'ignore' }); return true; } catch (e) { return false; } };
+if (process.env.BASE_SHA && !/^0+$/.test(process.env.BASE_SHA) && !baseKnown(process.env.BASE_SHA)) {
+  console.log('SKIP  KEY diff scan: base commit is not in this history (a rebased or force-pushed branch); every file was scanned above');
+} else if (process.env.BASE_SHA && !/^0+$/.test(process.env.BASE_SHA)) {
   try {
     const diff = execFileSync('git', ['diff', '--unified=0', process.env.BASE_SHA + '...HEAD'], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 });
     keyHits += scanText('diff since base', diff.split('\n').filter((l) => l.startsWith('+') && !l.startsWith('+++')).join('\n'));
