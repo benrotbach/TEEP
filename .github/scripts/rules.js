@@ -296,6 +296,39 @@ for (let n = 1; n <= 100; n++) {
   const C = profile('מגרש ' + n); C.track = { has: true, lap: 400, name: '', open: [0, 1, 2, 3, 4, 5, 6].map(() => rnd() < .4) }; if (!C.track.open.some(Boolean)) C.track.open[6] = true;
   const E = makeEngine(C); for (let i = 0; i < 7; i++) for (const q of ['Q0', 'Q1', 'Q2']) { const d = add(mk(C.start), i), t = JSON.stringify(E.workout(q, d)), on = C.track.open[d.getDay()]; if (/במגרש|הקפ/.test(t) !== on) fail(C, `track open=${on} but the workout says ${t.slice(0, 120)}`) }
 }
+// ---------- two sessions on one day (setting dbl): strength joins a sport day only when it did not fit ----------
+let twoChecked = 0, twoUsed = 0;
+for (let n = 1; n <= 300; n++) {
+  const C = profile('כפול ' + n);
+  const ds = [0, 1, 2, 3, 4, 5, 6].filter(() => rnd() < 0.5);
+  C.sports = [{ name: 'ענף א', days: ds.length ? ds : [Math.floor(rnd() * 7)], legs: rnd() < 0.6, note: '' }];
+  if (rnd() < 0.3) { const d = Math.floor(rnd() * 7); if (!C.sports[0].days.includes(d)) C.sports.push({ name: 'ענף ב', days: [d], legs: rnd() < 0.5, note: '' }); }
+  if (rnd() < 0.4) { C.focus = 'strength'; C.runs = 0; C.goals = []; C.curs = []; }
+  C.strength.n = pick([2, 3, 4, 5]); C.dbl = true;
+  const W = buildWeek(C), W0 = buildWeek({ ...C, dbl: false });
+  if (C.runs && W.main == null) continue;
+  const E = makeEngine(C), tag = C.name, sOf = t => { const m = String(t || '').match(/(?:^|\|)S(\d+)/); return m ? C.sports[+m[1]] : null };
+  const two = W.T.map((t, d) => String(t || '').includes('|') ? d : -1).filter(d => d >= 0), one0 = W0.T.filter(t => /^[ABF]/.test(t || '')).length;
+  twoChecked++; if (two.length) twoUsed++;
+  if (two.length > 3) fail(C, `double: ${two.length} days with two sessions`);
+  if (two.length > Math.max(0, C.strength.n - one0)) fail(C, `double: ${two.length} double days although ${one0} of ${C.strength.n} fit alone`);
+  if (W.T.filter(t => /^[ABF]/.test(t || '')).length > C.strength.n) fail(C, 'double: more strength sessions than asked');
+  if (W0.T.includes('R') && !W.T.includes('R')) fail(C, 'double: the rest day is gone');
+  for (const d of two) { const [a, b] = W.T[d].split('|'), s = sOf(b);
+    if (!/^[ABF]/.test(a) || !s || !(s.days || []).includes(d)) fail(C, `double: day ${d} is ${W.T[d]}`);
+    if (s && s.legs && /^[BF]/.test(a)) fail(C, `double: ${a} on a day of a sport that loads the legs`);
+    if (W.main != null && (d + 1) % 7 === W.main && /^[BF]/.test(a)) fail(C, `double: ${a} the day before the main run`); }
+  for (let d = 0; d < 7; d++) if (/^F/.test(W.T[d] || '') && /^F/.test(W.T[(d + 1) % 7] || '')) fail(C, `double: full body on day ${d} and the day after`);
+  for (let w = 0; w < 8; w++) for (let d = 0; d < 7; d++) {
+    const day = add(mk(C.start), 7 * w + d), id = E.baseId(day), p = E.workout(id, day), here = C.sports.findIndex(s => (s.days || []).includes(d));
+    if (id && !p) { fail(C, `double: id ${id} has no workout`); continue; }
+    if (String(id).includes('|') && !(p && p.also && p.also.c === 'mt')) fail(C, `double: ${id} has no second session`);
+    if (here >= 0 && !String(id).split('|').some(x => x[0] === 'S')) fail(C, `double: sport moved off day ${d} (${id})`);
+    if (p && p.q) { const prev = d ? E.baseId(add(day, -1)) : null; if (prev && /^(B|F)/.test(prev)) fail(C, `double: ${prev} the day before quality`); }
+  }
+  if (/NaN|undefined/.test(E.profile() + E.rules().join(' '))) fail(C, 'double: coach profile text is broken');
+}
+console.log(`double-day profiles checked: ${twoChecked} (two sessions used in ${twoUsed})`);
 console.log(`strength-only profiles checked: ${sChecked}`);
 console.log(`profiles checked: ${checked}, skipped (no free day): ${skipped}, weeks each: ${WEEKS}`);
 errors.forEach(e => console.log('::error::' + e));
