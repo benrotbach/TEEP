@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://teepapp.com/sitemap.xml
