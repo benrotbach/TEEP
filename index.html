@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0D0C0A">
 <title>TEEP</title>
@@ -184,6 +185,7 @@ input,select,textarea{font-size:16px}
 #brkDlg .pvw.bad{border-color:var(--bad)}
 #resDlg{width:min(460px,calc(100vw - 32px))}#resDlg .bd{font-size:16px;line-height:1.55}#resDlg .warn{border-inline-start:4px solid var(--bad);padding-inline-start:12px}#resDlg .alt{min-height:48px;border:1.5px solid var(--ink);font-size:15px;font-weight:700;color:var(--ink)}
 #runF{align-items:flex-end}#runF .lab{width:100%}#runF label{display:grid;gap:4px;font-size:13px;color:var(--muted-d)}#runF input{width:5.6em}#runF .btn{min-height:40px}#runF .rf-e{width:100%;font-size:14px;color:var(--bad)}#runF .rf-e:empty{display:none}.rf-add{min-height:44px;font-size:15px;color:var(--muted-d);text-decoration:underline;text-underline-offset:4px;text-align:start}
+.lf-nx .lf-l li{flex-wrap:wrap}.ex-q{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--ink-d)}.ex-q span{width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--muted-d);font-size:14px;font-weight:700;line-height:1}.ex-q[aria-expanded=true] span{background:var(--accent);border-color:var(--accent);color:var(--bg)}.ex-h{flex:0 0 100%;display:grid;gap:4px;margin:2px 0 12px;padding-inline-start:12px;border-inline-start:3px solid var(--accent);font-size:14px;line-height:1.55;color:var(--ink-d);text-align:start}.ex-h[hidden]{display:none}.ex-h .ex-s{font-size:13px;color:var(--muted-d)}#gym .g-nm{display:flex;align-items:center;justify-content:space-between;gap:10px}#gym .ex-h{margin:12px 0 0;font-size:15px}.ex-eq{flex:none;height:36px;padding:0 10px;border:1px solid var(--muted-d);background:none;color:var(--ink-d);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.ex-eq[aria-expanded=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}.ex-eqs{flex:0 0 100%;order:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 12px}.ex-eqs[hidden]{display:none}.ex-eqs .ex-eql{font-size:13px;color:var(--muted-d);margin-inline-end:4px}.ex-eqs button{height:40px;padding:0 12px;border:1px solid var(--muted-d);background:none;color:var(--ink-d);font:inherit;font-size:14px;cursor:pointer}.ex-eqs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}.lf-l .ex-h{order:6}#edDlg .lead{padding:14px 20px 4px;margin:0;font-size:14px;line-height:1.55;color:var(--muted)}.ed-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:14px 20px 0}.ed-tabs:empty{display:none}.ed-tabs button{min-height:40px;padding:4px 14px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}.ed-tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}.ed-l{list-style:none;margin:8px 0 0;padding:0 20px}.ed-l li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);min-height:52px}.ed-l .nm{flex:1;font-size:16px;line-height:1.35;padding:6px 0}.ed-l button{flex:none;width:44px;height:44px;border:1px solid var(--line-strong);background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}.ed-l button:disabled{opacity:.25;cursor:default}.ed-add{padding:16px 20px 0;display:grid;gap:8px}.ed-add label{font-weight:700;font-size:15px}.ed-row{display:flex;gap:8px}.ed-row input{flex:1;min-width:0;height:44px;border:1.5px solid var(--ink);padding:0 10px;font:inherit;font-size:16px;background:#fff;color:var(--ink);border-radius:0}.ed-err{color:var(--bad);font-size:13px;margin:0;min-height:1em}.ed-b{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}.ed-b.go{background:var(--accent);color:var(--on-accent)}.ed-b[hidden]{display:none}.ed-ft{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:16px 20px 20px;border-top:1px solid var(--line);margin-top:16px}.ed-ft .go{margin-inline-start:auto}.sc-x{display:inline-block;padding:0 6px;border:1.5px solid var(--ink);font-family:var(--f-mono);font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--ink)}
 #bakNote{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border-inline-start:4px solid var(--accent);padding:6px 14px;margin:14px 0;font-size:15px;color:var(--ink-d)}#bakNote[hidden]{display:none}#bakNote span{flex:1 1 220px}#bakNote button{min-height:44px;padding:0 14px;border:1px solid var(--line-d-strong);color:var(--ink-d);font-size:14px;font-weight:600}
 #abDlg .del{padding:14px 20px 20px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:15px;line-height:1.55}#abDlg .del button{min-height:48px;border:1.5px solid var(--ink);font-size:15px;font-weight:700;color:var(--ink)}#abDlg .del .yes{background:var(--ink);color:var(--paper)}#abDlg .tx{padding:12px 20px 16px;font-size:15px;line-height:1.6}#abDlg .tx p+p{margin-top:8px}
 #welcome .wl-i{border-inline-start:4px solid var(--accent);padding-inline-start:12px;font-size:15px;line-height:1.55;color:var(--ink-d);margin-bottom:20px}#welcome .wl-i[hidden]{display:none}
@@ -207,12 +209,12 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
 #brkDlg .ist .two button{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);font-size:14px;font-weight:700;color:var(--ink)}
 #brkDlg .ist .two .bk{background:var(--ink);color:var(--accent)}
 #brkDlg .med{border:1.5px solid var(--bad);padding:12px;font-size:14px;line-height:1.55}
-#howDlg,#abDlg,#fbDlg{margin:auto;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:0;width:min(560px,calc(100vw - 32px));max-height:min(86vh,760px);overflow:auto;font-family:var(--f-he);letter-spacing:0;color-scheme:light}
-#howDlg::backdrop,#abDlg::backdrop,#fbDlg::backdrop{background:rgba(13,12,10,.62)}
-#howDlg .hd,#abDlg .hd,#fbDlg .hd{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:1}
-#howDlg h2,#abDlg h2,#fbDlg h2{font-size:22px;font-weight:800;line-height:1.2;margin:0}
+#howDlg,#abDlg,#fbDlg,#edDlg{margin:auto;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:0;width:min(560px,calc(100vw - 32px));max-height:min(86vh,760px);overflow:auto;font-family:var(--f-he);letter-spacing:0;color-scheme:light}
+#howDlg::backdrop,#abDlg::backdrop,#fbDlg::backdrop,#edDlg::backdrop{background:rgba(13,12,10,.62)}
+#howDlg .hd,#abDlg .hd,#fbDlg .hd,#edDlg .hd{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:1}
+#howDlg h2,#abDlg h2,#fbDlg h2,#edDlg h2{font-size:22px;font-weight:800;line-height:1.2;margin:0}
 #fbDlg .tx{padding:16px 20px 20px;font-size:16px;line-height:1.6;display:grid;gap:12px}#fbDlg ul{list-style:square;padding-inline-start:22px}#fbDlg .fb-t{border:1px solid var(--line-strong);padding:10px 12px;font-size:14px}#fbDlg .fb-t b{display:block}#fbDlg .fb-go{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 12px;text-align:center;line-height:1.3;background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:800;text-decoration:none}#fbDlg .fb-n{font-size:14px}
-#howDlg .x,#abDlg .x,#fbDlg .x{flex:none;width:40px;height:40px;border:1px solid var(--line-strong);font-size:16px;color:var(--ink);background:none;cursor:pointer}
+#howDlg .x,#abDlg .x,#fbDlg .x,#edDlg .x{flex:none;width:40px;height:40px;border:1px solid var(--line-strong);font-size:16px;color:var(--ink);background:none;cursor:pointer}
 #howDlg .lead{padding:14px 20px;margin:0;font-size:15px;line-height:1.6}
 #howDlg .note{padding:14px 20px 18px;margin:0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 #howDlg details,#abDlg details{border-top:1px solid var(--line)}
@@ -570,6 +572,14 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
     <p class="fb-n" id="fbMsg" role="status">בטופס מדביקים את פרטי המכשיר בסוף המשוב. זה עוזר למצוא תקלות, אבל לא חובה.</p>
     <p class="fb-n">הטופס נפתח ב־Google Forms. האפליקציה לא שולחת את התוכנית, היומן או הדופק. נשלח רק מה שכותבים בטופס.</p></div>
 </dialog>
+<dialog id="edDlg" aria-labelledby="edT">
+  <div class="hd"><h2 id="edT">עריכת התוכנית</h2><button type="button" class="x" id="edX" aria-label="סגור">✕</button></div>
+  <div class="ed-tabs" id="edTabs" role="tablist"></div>
+  <p class="lead" id="edLead"></p>
+  <ol class="ed-l" id="edL"></ol>
+  <div class="ed-add"><label for="edN">הוספת תרגיל</label><div class="ed-row"><input id="edN" list="edNames" autocomplete="off" placeholder="שם התרגיל"><button type="button" class="ed-b" id="edAdd">הוספה</button></div><datalist id="edNames"></datalist><p class="ed-err" id="edErr" role="status"></p></div>
+  <div class="ed-ft"><button type="button" class="ed-b" id="edReset">חזרה לתוכנית המוצעת</button><button type="button" class="ed-b go" id="edOk">סיום</button></div>
+</dialog>
 <dialog id="howDlg" aria-labelledby="howT">
   <div class="hd"><h2 id="howT">איך מוציאים קובץ מהשעון</h2><button type="button" class="x" id="howX" aria-label="סגור">✕</button></div>
   <p class="lead">מעלים קובץ FIT, GPX או TCX, או את קובץ ה־ZIP כמו שהוא. הקובץ נקרא במכשיר שלך ולא נשלח לשום מקום. בטלפון, שומרים את הקובץ באפליקציית הקבצים ואז בוחרים אותו כאן.</p>
@@ -715,8 +725,8 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
           <label>כמה בשבוע<select id="fStrN"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
           <label>איפה (לא חובה)<input id="fGym" placeholder="שם חדר הכושר"></label>
         </div>
-        <div id="sgBox"><p class="lab">המטרה בכוח</p><div class="seg2" id="fSGoal"><button type="button" data-v="size">מסה ונפח</button><button type="button" data-v="strength">כוח מרבי</button><button type="button" data-v="endur">סיבולת וחיטוב</button></div><p class="hint" id="sgHint"></p><p class="lab">איפה רושמים אימוני כוח</p><div class="seg2" id="fLog"><button type="button" data-v="teep">ב־TEEP, עם טיימר מנוחה</button><button type="button" data-v="other">באפליקציה אחרת</button></div><p class="hint" id="logHint"></p></div>
-        <div id="splitBox"><p class="lab">חלוקה</p><div class="seg2" id="fSplit"><button type="button" data-v="AB">A/B: עליון ורגליים בנפרד</button><button type="button" data-v="F">גוף מלא</button></div></div>
+        <div id="sgBox"><p class="lab">המטרה בכוח</p><div class="seg2" id="fSGoal"><button type="button" data-v="size">מסה ונפח</button><button type="button" data-v="strength">כוח מרבי</button><button type="button" data-v="endur">סיבולת וחיטוב</button></div><p class="hint" id="sgHint"></p><p class="lab">עם מה אתה מתאמן</p><div class="seg2" id="fEq"><button type="button" data-v="m">מכונות</button><button type="button" data-v="f">מוט ומשקולות חופשיות</button><button type="button" data-v="x">שילוב</button></div><p class="hint" id="eqHint"></p><p class="lab">איפה רושמים אימוני כוח</p><div class="seg2" id="fLog"><button type="button" data-v="teep">ב־TEEP, עם טיימר מנוחה</button><button type="button" data-v="other">באפליקציה אחרת</button></div><p class="hint" id="logHint"></p></div>
+        <div id="splitBox"><p class="lab">איך לחלק את אימוני הכוח</p><div class="seg2" id="fSplit"><button type="button" data-v="UL">עליון / רגליים</button><button type="button" data-v="PPL">דחיפה / משיכה ורגליים</button><button type="button" data-v="own">לבחור בעצמי</button><button type="button" data-v="F">גוף מלא</button><button type="button" data-v="old" id="fSplitOld" hidden></button></div><div class="seg2" id="fGrp" hidden></div><p class="hint" id="splitHint"></p></div>
         <div class="two" id="abNames">
           <label>A (בלי רגליים)<input id="fA"></label>
           <label>B (עם רגליים)<input id="fB"></label>
@@ -1439,10 +1449,14 @@ function wireRun(k){
     runDraft=null;trimFiles();save();fileHooks.forEach(h=>h());rd();drawAll()});
 }
 function fileMsg(t,bad){const el=$('fileMsg');if(!el)return;el.textContent=t;el.classList.toggle('bad',!!bad);clearTimeout(fileMsg.tm);fileMsg.tm=setTimeout(()=>{el.textContent=''},9000)}
-async function inflate(buf,fmt){return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream(fmt))).arrayBuffer()}
+/* a small file can unpack into a huge one: stop at 50 MB per file and for the whole zip */
+const INFL=50*1048576;
+async function inflate(buf,fmt,max=INFL){const r=new Blob([buf]).stream().pipeThrough(new DecompressionStream(fmt)).getReader(),P=[];let n=0;
+  for(;;){const {done,value}=await r.read();if(done)break;n+=value.byteLength;if(n>max){r.cancel().catch(()=>{});throw new Error('too big')}P.push(value)}
+  const o=new Uint8Array(n);let i=0;for(const x of P){o.set(x,i);i+=x.byteLength}return o.buffer}
 /* ZIP (Garmin's "Export Original", Polar's package): the workout files inside are read, nothing else */
 async function unzip(buf){
-  const v=new DataView(buf),u=new Uint8Array(buf),out=[];let e=-1;
+  const v=new DataView(buf),u=new Uint8Array(buf),out=[];let e=-1,tot=0;
   for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}
   if(e<0)return out;
   const n=v.getUint16(e+10,true);let o=v.getUint32(e+16,true);
@@ -1452,7 +1466,7 @@ async function unzip(buf){
     const name=new TextDecoder().decode(u.subarray(o+46,o+46+nl));o+=46+nl+xl+cl;
     if(!/\.(fit|gpx|tcx)$/i.test(name)||out.length>=30||lo+30>buf.byteLength)continue;
     const st=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true),data=buf.slice(st,st+cs);
-    try{const b=m===0?data:m===8?await inflate(data,'deflate-raw'):null;if(b)out.push({name,buf:b})}catch(err){}
+    try{const b=m===0?data:m===8?await inflate(data,'deflate-raw',INFL-tot):null;if(b){tot+=b.byteLength;if(tot>INFL)break;out.push({name,buf:b})}}catch(err){}
   }
   return out;
 }
@@ -1638,7 +1652,7 @@ let lfSee='',lfAsk='',lfNew='',lfSure='';
 const lfFolded=k=>{const v=(LS.get('lf-fold')||{})[k];return v!=null?!!v:k<key(today)};
 function lfSetFold(k,v){const o=LS.get('lf-fold')||{};o[k]=v?1:0;const ks=Object.keys(o).sort();for(const x of ks.slice(0,Math.max(0,ks.length-40)))delete o[x];LS.set('lf-fold',o)}
 const effShort=e=>{const x=EFF.find(v=>v[0]===e.l);return x?' · <span class="lf-ef">'+(x[0]===0?'עד הסוף':'נשארו <span dir="ltr">'+x[1]+'</span>')+'</span>':''};
-const liftTxt=e=>(e.w?e.w+' ק״ג':'משקל גוף')+' · '+e.r+' חזרות'+(e.s>1?' · '+e.s+' סטים':'');
+const liftTxt=e=>(e.w==null?'בוחרים משקל':e.w?e.w+' ק״ג':'משקל גוף')+' · '+e.r+' חזרות'+(e.s>1?' · '+e.s+' סטים':'');
 const e1rm=e=>e.w>0?(e.r>1?e.w*(1+e.r/30):e.w):0;
 function liftNames(){const c={};for(const L of Object.values(S.lifts||{}))for(const e of L)c[e.n]=(c[e.n]||0)+1;return Object.keys(c).sort((a,b)=>c[b]-c[a])}
 /* the last sessions of this kind, newest first */
@@ -1772,25 +1786,156 @@ function liftNext(n,beforeK){
   return {n,w:last.w,r,s:last.s,why:'בפעם הקודמת עשית '+last.r+' חזרות'+(r-last.r>1?' ונשאר לך כוח':'')+'. היום מנסים '+r+', באותו משקל.'+(last.r>=g.hi?' העלייה הבאה במשקל גדולה, אז קודם מגיעים ל־'+top+' חזרות.':'')};
 }
 /* the same exercise twice in one session = a weight drop after some sets: keep the same gap from the first weight */
-function nextPlan(k,p){const pr=baseLifts(k,p);if(!pr)return null;const top={},ctx=mixCtx(k,p),lc=lightCtx(k,p);
-  return [pr[0],exOnly(k,p,pr[1],e=>e.n).map(e=>{const t=top[e.n];
+function nextPlan(k,p){const pr=baseLifts(k,p);if(!pr)return null;const top={},ctx=mixCtx(k,p),lc=lightCtx(k,p),g=sgOf(C);
+  return [pr[0],exOnly(k,p,planBase(k,p,pr[1]),e=>e.n).map(e=>{const t=top[e.n];
     if(t){const x=!e.w||t.s.w===t.e.w?e.w:wNear(Math.max(0,t.s.w-t.e.w+e.w)),d=t.s.w-x;return {n:e.n,w:x,r:t.s.r,s:lcS(e.s,lc),why:d>0?'אחרי '+(t.e.s>1?t.e.s+' הסטים הקודמים':'הסט הקודם')+' מורידים '+(x?'ל־'+x+' ק״ג':'למשקל גוף')+' וממשיכים.':'ממשיכים באותו תרגיל, כמו בפעם הקודמת.'}}
-    const x0=liftNext(e.n,k)||{...e,why:''};x0.s=(+x0.s||1)+setsBack(e.n,k,pr[1].filter(y=>y.n===e.n));if(e.miss){delete x0.miss;x0.why='לא עשית את התרגיל הזה באימון הקודם. '+x0.why}
+    const x0=liftNext(e.n,k)||(e.nw?newEx(e,k,g):{...e,why:''});x0.s=(+x0.s||1)+setsBack(e.n,k,pr[1].filter(y=>y.n===e.n));if(e.miss){delete x0.miss;x0.why='לא עשית את התרגיל הזה באימון הקודם. '+x0.why}
     const x=allAdj(mixAdj(x0,e,ctx&&lc?{...ctx,cut:0}:ctx),e,lc);top[e.n]={e,s:x};return x})]}
-const planTxt=e=>(e.w?e.w+' ק״ג':'משקל גוף')+' · '+(e.s>1?e.s+' סטים של ':'סט אחד של ')+(e.r>1?e.r+' חזרות':'חזרה אחת');
+const planTxt=e=>(e.w==null?'בוחרים משקל':e.w?e.w+' ק״ג':'משקל גוף')+' · '+(e.s>1?e.s+' סטים של ':'סט אחד של ')+(e.r>1?e.r+' חזרות':'חזרה אחת');
 /* the rule, said once above the list. Not shown on a light day, when nothing goes up */
 const upRule=(g,lc)=>lc?'':'<p class="lf-rule">'+fmt('איך מתקדמים: נשארים באותו משקל ומוסיפים חזרה בכל אימון. כשמגיעים ל־'+g.hi+' חזרות, באימון הבא מעלים משקל ומתחילים שוב מ־'+g.lo+'. כשהקפיצה למשקל הבא גדולה, מגיעים קודם ל־'+(g.hi+3)+'. לא נשאר כוח לעוד חזרה? נשארים.')+'</p>';
 function nextHTML(np,ro,ctx,lc){return '<div class="lf-nx"><span class="lab">הצעה לאימון'+(ro?' הזה':' היום')+', לפי האימון של '+esc(short(np[0]))+'</span>'+upRule(sgOf(C),lc)+allHead(lc)+mixHead(ctx,np[1])+'<ol class="lf-l">'+
-  np[1].map(e=>'<li><span class="lf-e">'+esc(e.n)+'<span class="lf-v">'+esc(planTxt(e))+'</span>'+(e.why?'<small class="lf-why'+(e.light?' lt':'')+(e.mix?' mx':'')+'">'+esc(e.why)+'</small>':'')+'</span></li>').join('')+'</ol></div>'}
+  np[1].map(e=>'<li><span class="lf-e">'+esc(e.n)+'<span class="lf-v">'+esc(planTxt(e))+'</span>'+(e.why?'<small class="lf-why'+(e.light?' lt':'')+(e.mix?' mx':'')+'">'+esc(e.why)+'</small>':'')+'</span>'+exEq(e.n)+exHelp(e.n)+'</li>').join('')+'</ol></div>'}
+/* short how-to for the exercises the app itself suggests. Opened with "?", never shown on its own */
+/* the exercises the app suggests, each in the versions people do in a gym. m machine, c cable, b bar, d dumbbells, w bodyweight.
+   p = the version for each answer to "עם מה אתה מתאמן" (m machines, f bar and free weights, x a mix). v = [name, how, common mistake, bodyweight, note] */
+const EQN={m:'מכונה',c:'כבל',b:'מוט',d:'משקולות יד',w:'משקל גוף'};
+const EXS={
+chest:{g:'chest',w:'חזה, כתף קדמית ויד אחורית.',p:{m:'m',f:'b',x:'d'},v:{
+  m:['לחיצת חזה במכונה','מכוונים את המושב כך שהידיות בגובה אמצע החזה. הגב צמוד למשענת. דוחפים קדימה עד שהידיים כמעט ישרות, וחוזרים לאט.','להרים את הכתפיים לכיוון האוזניים, או לנעול את המרפקים בסוף.'],
+  b:['לחיצת חזה עם מוט','שוכבים על ספסל ישר, העיניים מתחת למוט, אחיזה קצת יותר רחבה מהכתפיים. מורידים לאט עד אמצע החזה ודוחפים למעלה. במשקל כבד, רק עם מישהו שמשגיח.','מרפקים פתוחים לגמרי לצדדים, או מוט שקופץ מהחזה.'],
+  d:['לחיצת חזה עם משקולות יד','שוכבים על ספסל ישר, משקולת בכל יד בגובה החזה. דוחפים למעלה עד שהידיים ישרות, ומורידים לאט.','להוריד מהר מדי ולאבד שליטה באחת הידיים.']}},
+fly:{g:'chest',w:'חזה.',p:{m:'m',f:'d',x:'m'},v:{
+  m:['פרפר במכונה','מכוונים את המושב כך שהידיות בגובה החזה. המרפקים כפופים מעט ולא זזים. מקרבים את הידיים מלפנים, וחוזרים לאט עד מתיחה נוחה.','לפתוח אחורה רחוק מדי ולמתוח את הכתף.'],
+  d:['פרפר עם משקולות יד','שוכבים על ספסל, הידיים מעל החזה והמרפקים כפופים מעט. פותחים לצדדים בקשת עד מתיחה בחזה, וסוגרים באותה קשת.','לכופף וליישר את המרפקים, ואז זו כבר לחיצה.']}},
+row:{g:'back',w:'רחב הגב, גב אמצעי ויד קדמית.',p:{m:'c',f:'d',x:'c'},v:{
+  c:['חתירה בכבל בישיבה','יושבים זקוף, מושכים את הידית לבטן ומקרבים את השכמות. מחזירים לאט.','להתנדנד עם הגב כדי למשוך.'],
+  b:['חתירה עם מוט בהטיה','ברכיים כפופות מעט, הגוף נוטה קדימה עם גב ישר. מושכים את המוט לבטן ומורידים לאט.','גב מתעגל, או קפיצה עם הגוף כדי להרים.'],
+  d:['חתירה עם משקולת יד','יד וברך אחת על ספסל, גב ישר. מושכים את המשקולת לכיוון המותן ומורידים לאט. החזרות הן לכל צד.','לסובב את הגוף כדי להרים.']}},
+pulldown:{g:'back',w:'רחב הגב ויד קדמית.',p:{m:'c',f:'c',x:'c'},v:{
+  c:['משיכה בפולי עליון','אוחזים קצת יותר רחב מהכתפיים, ומושכים את המוט לחלק העליון של החזה. המרפקים יורדים למטה.','למשוך מאחורי הצוואר או להישען הרבה אחורה.'],
+  w:['מתח','נתלים בידיים ישרות, אחיזה קצת יותר רחבה מהכתפיים. מושכים עד שהסנטר מעל המוט, ויורדים לאט עד הסוף. קשה מדי? מתחילים במכונת מתח עם עזרה.','לבעוט ברגליים כדי לעלות, או לרדת רק חצי.',1]}},
+shoulder:{g:'sh',w:'כתפיים ויד אחורית.',p:{m:'m',f:'b',x:'d'},v:{
+  m:['לחיצת כתפיים במכונה','מכוונים את המושב כך שהידיות בגובה הכתפיים. הגב צמוד למשענת. דוחפים למעלה וחוזרים לאט.','לקשת את הגב התחתון ולהתרחק מהמשענת.'],
+  b:['לחיצת כתפיים עם מוט בעמידה','עומדים, המוט על החלק העליון של החזה, אחיזה ברוחב הכתפיים. מכווצים בטן וישבן ודוחפים ישר למעלה.','לקשת את הגב התחתון. אם זה קורה, מורידים משקל.'],
+  d:['לחיצת כתפיים עם משקולות יד','יושבים על ספסל עם משענת זקופה, המשקולות בגובה הכתפיים. דוחפים למעלה עד שהידיים כמעט ישרות, ומורידים לאט.','לקשת את הגב, או להוריד רק חצי מהדרך.']}},
+lateral:{g:'sh',w:'כתף אמצעית.',p:{m:'m',f:'d',x:'d'},v:{
+  m:['הרחקת כתפיים במכונה','מכוונים את המושב כך שהכתף מול ציר המכונה, והכריות על צד הזרוע. מרימים עד גובה הכתפיים ומורידים לאט.','למשוך את הכתפיים לכיוון האוזניים.'],
+  c:['הרחקת כתפיים בכבל','עומדים בצד המכונה, הידית ביד הרחוקה. מרימים לצד עד גובה הכתף ומורידים לאט. החזרות הן לכל צד.','להטות את הגוף כדי להרים.'],
+  d:['הרחקת כתפיים עם משקולות יד','עומדים, המשקולות לצד הגוף והמרפקים כפופים מעט. מרימים לצדדים עד גובה הכתפיים ומורידים לאט.','להניף עם הגוף, או להרים מעל גובה הכתפיים.']}},
+curl:{g:'bi',w:'יד קדמית.',p:{m:'c',f:'d',x:'d'},v:{
+  c:['כפיפת מרפקים בכבל','עומדים מול הכבל, הידית למטה. המרפקים צמודים לגוף ולא זזים. מכופפים עד למעלה ומורידים לאט.','להטות את הגוף אחורה כדי להרים.'],
+  b:['כפיפת מרפקים עם מוט','עומדים, אחיזה מלמטה ברוחב הכתפיים. המרפקים צמודים לגוף. מרימים, ומורידים לאט עד הסוף.','להניף את המשקל עם הגב.'],
+  d:['כפיפת מרפקים עם משקולות יד','משקולת בכל יד, כפות הידיים קדימה. המרפקים צמודים לגוף ולא זזים. מרימים, ומורידים לאט עד הסוף.','להניף את המשקל עם הגב.']}},
+triceps:{g:'tri',w:'יד אחורית.',p:{m:'c',f:'d',x:'c'},v:{
+  c:['פשיטת מרפקים בפולי','המרפקים צמודים לגוף. דוחפים למטה עד שהידיים ישרות וחוזרים לאט.','המרפקים זזים מהמקום, והכתפיים עושות את העבודה.'],
+  d:['פשיטת מרפקים עם משקולת מעל הראש','יושבים זקוף ומחזיקים משקולת אחת בשתי הידיים מעל הראש. מורידים אותה מאחורי הראש בכיפוף המרפקים, ומיישרים חזרה.','מרפקים שנפתחים לצדדים, או גב שמתקשת.']}},
+squat:{g:'legs',w:'ירך קדמית וישבן.',p:{m:'m',f:'b',x:'d'},v:{
+  m:['סקוואט במכונת סמית','המוט על הגב העליון, כפות הרגליים מעט לפני הגוף, ברוחב הכתפיים. משחררים את הנעילה, יורדים כמו לכיסא ועולים. בסוף נועלים חזרה.','ברכיים שקורסות פנימה. שומרים אותן בכיוון האצבעות.'],
+  b:['סקוואט עם מוט','המוט על הגב העליון, רגליים ברוחב הכתפיים. יורדים כמו לכיסא, עם גב ישר וכל כף הרגל על הרצפה, ועולים. עושים אותו בתוך כלוב עם מוטות ביטחון.','ברכיים שקורסות פנימה. שומרים אותן בכיוון האצבעות.'],
+  d:['סקוואט עם משקולת מול החזה','מחזיקים משקולת אחת בשתי הידיים, צמוד לחזה. רגליים ברוחב הכתפיים. יורדים כמו לכיסא עם גב ישר, ועולים.','ברכיים שקורסות פנימה. שומרים אותן בכיוון האצבעות.']}},
+rdl:{g:'legs',w:'ירך אחורית וישבן.',p:{m:'d',f:'b',x:'d'},v:{
+  b:['דדליפט רומני עם מוט','אוחזים במוט ברוחב הכתפיים, ברכיים כפופות מעט. האגן הולך אחורה, והמוט יורד צמוד לרגליים עד שמרגישים מתיחה. עולים בדחיפת האגן קדימה.','גב מתעגל. עוצרים לפני שזה קורה.'],
+  d:['דדליפט רומני עם משקולות יד','משקולת בכל יד, ברכיים כפופות מעט. האגן הולך אחורה, והמשקולות יורדות צמוד לרגליים עד שמרגישים מתיחה. עולים בדחיפת האגן קדימה.','גב מתעגל. עוצרים לפני שזה קורה.']}},
+legpress:{g:'legs',w:'ירך קדמית וישבן.',p:{m:'m',f:'m',x:'m'},v:{
+  m:['לחיצת רגליים במכונה','כפות הרגליים ברוחב האגן. מורידים לאט ודוחפים דרך כל כף הרגל.','לרדת עמוק מדי, עד שהאגן מתרומם מהמושב. גם לא נועלים ברכיים למעלה.']}},
+lunge:{g:'legs',w:'ירך קדמית וישבן, וגם שיווי משקל.',p:{m:'d',f:'d',x:'d'},v:{
+  d:['מכרעים עם משקולות יד','משקולת בכל יד. צעד קדימה שמאפשר לשתי הברכיים להתכופף לכ־90 מעלות. יורדים ישר למטה עד שהברך האחורית כמעט נוגעת ברצפה. החזרות הן לכל רגל.','צעד קצר מדי, או עקב קדמי שמתרומם מהרצפה.'],
+  w:['מכרעים במשקל גוף','צעד קדימה שמאפשר לשתי הברכיים להתכופף לכ־90 מעלות. יורדים ישר למטה עד שהברך האחורית כמעט נוגעת ברצפה. החזרות הן לכל רגל.','צעד קצר מדי, או עקב קדמי שמתרומם מהרצפה.',1]}},
+legcurl:{g:'legs',w:'ירך אחורית.',p:{m:'m',f:'m',x:'m'},v:{
+  m:['כפיפת ברכיים במכונה','מכוונים את המכונה כך שהציר שלה מול הברך. מכופפים עד הסוף ומחזירים לאט.','להזיז או להרים את האגן, או לתת למשקל ליפול בחזרה.']}},
+crunch:{g:'abs',w:'שרירי הבטן.',p:{m:'w',f:'w',x:'w'},v:{
+  w:['כפיפות בטן','שוכבים עם ברכיים כפופות. מרימים רק את השכמות מהרצפה, נושפים ויורדים לאט.','למשוך את הראש עם הידיים.',1,'בעיות גב או צוואר, או היריון? מדלגים ושואלים איש מקצוע.']}}};
+/* names from the first version, before the equipment was named. They keep their history, and "איזה ציוד?" turns them into a version */
+const EXOLD={'לחיצת חזה':'chest','חתירה בכבל':'row','לחיצת כתפיים':'shoulder','כפיפת מרפקים':'curl','סקוואט':'squat','דדליפט רומני':'rdl','לחיצת רגליים':'legpress','מכרעים':'lunge'};
+const EXI=new Map();for(const [k,s] of Object.entries(EXS))for(const [e,a] of Object.entries(s.v))EXI.set(a[0],{k,e,bw:!!a[3]});for(const [n,k] of Object.entries(EXOLD))EXI.set(n,{k,e:null,bw:false});
+const eqOf=c=>{const q=((c||{}).strength||{}).eq;return ['m','f','x'].includes(q)?q:'m'};
+const exPick=k=>{const s=EXS[k],u=((C.strength||{}).v||{})[k];return s.v[u]?u:s.p[eqOf(C)]};
+/* a name from the first version (no equipment) counts as the same exercise when looking for a starting weight */
+const exSame=(a,b)=>{const x=EXI.get(a),y=EXI.get(b);return !!(x&&y&&!x.e&&x.k===y.k)};
+const exAll=()=>[...EXI.keys()].filter(n=>EXI.get(n).e);
+const isBw=n=>{const i=EXI.get(n);return !!(i&&i.bw)};
+/* the name the plan uses for a logged exercise: the version picked with the equipment button, if one was. What the person chose or logged is never changed by the settings */
+const exTo=n=>{const i=EXI.get(n);if(!i)return n;const u=((C.strength||{}).v||{})[i.k];return EXS[i.k].v[u]&&u!==i.e?EXS[i.k].v[u][0]:n};
+/* muscle groups for A and B. Legs always go to B, so no leg day sits right before a hard run */
+const GRP=[['chest','חזה'],['back','גב'],['sh','כתפיים'],['bi','יד קדמית'],['tri','יד אחורית'],['abs','בטן']];
+const PRI=['chest','row','shoulder','pulldown','squat','rdl','legpress','fly','lateral','lunge','curl','triceps','legcurl','crunch'];
+const FIX={A:['chest','row','shoulder','pulldown','curl','triceps'],B:['squat','rdl','legpress','lunge','legcurl','crunch'],F:['squat','chest','row','rdl','shoulder','crunch']};
+const andJ=a=>a.length>1?a.slice(0,-1).join(', ')+' ו'+a[a.length-1]:a[0]||'';
+function grpOf(st,t){const a=st.grp==='PPL'?['chest','sh','tri']:st.grp==='own'?(st.ga||[]).filter(g=>GRP.some(x=>x[0]===g)):null;if(!a)return null;return t==='A'?a:GRP.map(x=>x[0]).filter(g=>!a.includes(g)).concat('legs')}
+function abNm(st){if(st.grp==='UL')return ['פלג גוף עליון','רגליים'];if(st.grp==='PPL')return ['דחיפה','משיכה ורגליים'];
+  if(st.grp==='own'){const nm=t=>andJ(grpOf(st,t).map(g=>g==='legs'?'רגליים':GRP.find(x=>x[0]===g)[1]).sort((x,y)=>(x==='בטן')-(y==='בטן')));return [nm('A')||'A',nm('B')]}return [st.a||'A',st.b||'B']}
+/* which exercises a session of this kind holds: the first of each group, then the rest by order, up to c */
+function sessSlots(t,c){const st=C.strength||{},G=t==='F'||st.split==='F'?null:grpOf(st,t);if(!G)return (FIX[t]||FIX.F).slice(0,c);
+  const sl=PRI.filter(k=>G.includes(EXS[k].g)),first=G.map(g=>sl.find(k=>EXS[k].g===g)).filter(Boolean).sort((a,b)=>(a==='crunch')-(b==='crunch')||PRI.indexOf(a)-PRI.indexOf(b)),o=new Set(first.slice(0,c));
+  for(const k of sl){if(o.size>=c)break;o.add(k)}return sl.filter(k=>o.has(k)&&k!=='crunch').concat(o.has('crunch')?['crunch']:[])}
+const kindOf=p=>{const t=String((p||{}).id||'').split('W')[0];return t==='A'||t==='B'?t:'F'};
+const myOf=t=>{const m=((C.strength||{}).my||{})[t];return Array.isArray(m)&&m.length?m:null};
+function tplNames(p,g){const my=myOf(kindOf(p));if(my)return [...new Set(my)].map(n=>[n,isBw(n)]);return sessSlots(kindOf(p),g===SG.strength?4:6).map(k=>{const a=EXS[k].v[exPick(k)];return [a[0],!!a[3]]})}
+/* the plan the person edited, or the versions they picked, over what the last session held */
+function planBase(k,p,L){const my=myOf(kindOf(p)),g=sgOf(C),R=[];
+  if(my){for(const n of new Set(my)){const A=L.filter(e=>e.n===n);if(A.length)R.push(...A);else R.push({n,w:null,r:g.lo,s:g.s,nw:1})}return R}
+  const seen=new Set();for(const e of L){const to=exTo(e.n);if(to===e.n){R.push(e);continue}if(seen.has(to)||L.some(x=>x.n===to))continue;seen.add(to);R.push({n:to,w:null,r:g.lo,s:e.s,nw:1,was:e.n})}return R}
+const newEx=(e,k,g)=>{const bw=isBw(e.n),ab=bw&&CORERX.test(e.n);return {n:e.n,w:bw?0:null,r:ab?15:g.lo,s:e.s,why:(e.was?'במקום '+e.was+'.':'תרגיל חדש בתוכנית.')+(bw?'':' בוחרים משקל שאפשר לעשות איתו '+g.lo+' חזרות, עם עוד 1–2 בכוח.')}};
+/* the equipment button next to an exercise */
+let eqOpen='';
+function exEq(n){const i=EXI.get(n);if(!i)return '';const V=Object.keys(EXS[i.k].v);if(V.length<2&&i.e)return '';const on=eqOpen===key(sel)+'|'+n;
+  return '<button type="button" class="ex-eq" data-exe="'+esc(n)+'" aria-expanded="'+on+'" aria-label="ציוד: '+esc(i.e?EQN[i.e]:'לא נבחר')+'. להחלפה">'+(i.e?EQN[i.e]:'איזה ציוד?')+' <span aria-hidden="true">⇄</span></button><div class="ex-eqs"'+(on?'':' hidden')+'><span class="ex-eql">באיזה ציוד</span>'+V.map(e=>'<button type="button" data-exk="'+i.k+'" data-exv="'+e+'" data-exn="'+esc(n)+'" aria-pressed="'+(e===i.e)+'">'+EQN[e]+'</button>').join('')+'</div>'}
+const edBtn=p=>'<button type="button" class="btn lf-cp lf-ed" data-ed="'+kindOf(p)+'">עריכת התוכנית</button>';
+const EXH=new Map([
+['לחיצת חזה',['חזה, כתף קדמית ויד אחורית.','שוכבים עם שכמות צמודות לספסל. מורידים את המשקל לאט עד החזה ודוחפים למעלה.','מרפקים פתוחים לגמרי לצדדים. עדיף קצת קרוב יותר לגוף.']],
+['חתירה בכבל',['רחב הגב, גב אמצעי ויד קדמית.','יושבים זקוף, מושכים את הידית לבטן ומקרבים שכמות. מחזירים לאט.','להתנדנד עם הגב כדי למשוך.']],
+['לחיצת כתפיים',['כתפיים ויד אחורית.','המשקל מתחיל בגובה הכתפיים. מכווצים בטן ודוחפים ישר למעלה.','לקשת את הגב התחתון. אם זה קורה, מורידים משקל.']],
+['משיכה בפולי עליון',['רחב הגב ויד קדמית.','אוחזים קצת יותר רחב מהכתפיים, ומושכים את המוט לחלק העליון של החזה. המרפקים יורדים למטה.','למשוך מאחורי הצוואר או להישען הרבה אחורה.']],
+['כפיפת מרפקים',['יד קדמית.','המרפקים צמודים לגוף ולא זזים. מרימים, ומורידים לאט עד הסוף.','להניף את המשקל עם הגב.']],
+['פשיטת מרפקים בפולי',['יד אחורית.','המרפקים צמודים לגוף. דוחפים למטה עד שהידיים ישרות וחוזרים לאט.','המרפקים זזים מהמקום, והכתפיים עושות את העבודה.']],
+['סקוואט',['ירך קדמית וישבן.','רגליים ברוחב הכתפיים. יורדים כמו לכיסא, עם גב ישר וכל כף הרגל על הרצפה.','ברכיים שקורסות פנימה. שומרים אותן בכיוון האצבעות.']],
+['דדליפט רומני',['ירך אחורית וישבן.','ברכיים כפופות מעט. האגן הולך אחורה, והמשקל יורד צמוד לרגליים עד שמרגישים מתיחה.','גב מתעגל. עוצרים לפני שזה קורה.']],
+['לחיצת רגליים',['ירך קדמית וישבן.','כפות הרגליים ברוחב האגן. מורידים לאט ודוחפים דרך כל כף הרגל.','לרדת עמוק מדי, עד שהאגן מתרומם מהמושב. גם לא נועלים ברכיים למעלה.']],
+['מכרעים',['ירך קדמית וישבן, וגם שיווי משקל.','צעד קדימה שמאפשר לשתי הברכיים להתכופף לכ־90 מעלות. יורדים ישר למטה עד שהברך האחורית כמעט נוגעת ברצפה. החזרות הן לכל רגל.','צעד קצר מדי, או עקב קדמי שמתרומם מהרצפה.']],
+['כפיפת ברכיים במכונה',['ירך אחורית.','מכוונים את המכונה כך שהציר שלה מול הברך. מכופפים עד הסוף ומחזירים לאט.','להזיז או להרים את האגן, או לתת למשקל ליפול בחזרה.']],
+['כפיפות בטן',['שרירי הבטן.','שוכבים עם ברכיים כפופות. מרימים רק את השכמות מהרצפה, נושפים ויורדים לאט.','למשוך את הראש עם הידיים.','בעיות גב או צוואר, או היריון? מדלגים ושואלים איש מקצוע.']]]);
+for(const s of Object.values(EXS))for(const a of Object.values(s.v))EXH.set(a[0],[s.w,a[1],a[2]].concat(a[4]?[a[4]]:[]));
+const exBox=n=>{const h=EXH.get(n);return '<p><b>עובד:</b> '+h[0]+'</p><p><b>איך:</b> '+h[1]+'</p><p><b>טעות נפוצה:</b> '+h[2]+'</p>'+(h[3]?'<p>'+h[3]+'</p>':'')+'<p class="ex-s">כאב חד? עוצרים. זה הסבר כללי, ולא תחליף למדריך.</p>'};
+const exBtn=(n,on,at)=>'<button type="button" class="ex-q" '+at+' aria-expanded="'+!!on+'" aria-label="איך עושים: '+esc(n)+'"><span>?</span></button>';
+/* one open at a time, and it stays open when the card is drawn again */
+let exOpen='';
+function exHelp(n){if(!EXH.has(n))return '';const on=exOpen===key(sel)+'|'+n;return exBtn(n,on,'data-exq="'+esc(n)+'"')+'<div class="ex-h"'+(on?'':' hidden')+'>'+exBox(n)+'</div>'}
+hero.addEventListener('click',ev=>{const b=ev.target.closest('[data-exq]');if(!b)return;const id=key(sel)+'|'+b.dataset.exq;exOpen=exOpen===id?'':id;
+  hero.querySelectorAll('[data-exq]').forEach(x=>{const on=exOpen===key(sel)+'|'+x.dataset.exq;x.setAttribute('aria-expanded',on);x.nextElementSibling.hidden=!on})});
+hero.addEventListener('click',ev=>{const b=ev.target.closest('[data-exe],[data-exv]');if(!b)return;
+  if(b.dataset.exe!=null){const id=key(sel)+'|'+b.dataset.exe;eqOpen=eqOpen===id?'':id;drawHero();return}
+  const k=b.dataset.exk,e=b.dataset.exv,st=C.strength=C.strength||{};if(!EXS[k]||!EXS[k].v[e])return;st.v={...(st.v||{}),[k]:e};const to=EXS[k].v[e][0],n=b.dataset.exn;if(st.my)for(const t of Object.keys(st.my))st.my[t]=[...new Set(st.my[t].map(x=>x===n?to:x))];eqOpen='';saveSettings();drawHero()});
+/* "עריכת התוכנית": the person's own list for each kind of strength session. Saved at once, and the next session follows it */
+let edT='A',edK='',edP=null;
+const edKinds=()=>{const st=C.strength||{};return st.split==='F'?[['F','גוף מלא']]:(n=>[['A','A · '+n[0]],['B','B · '+n[1]]])(abNm(st))};
+function edNow(t){const my=myOf(t);if(my)return [...new Set(my)];
+  let k=edK,p=edP&&kindOf(edP)===t?edP:null;if(!p)for(let i=0;i<21&&!p;i++){const d=add(today,i),q=planOf(d);if(q&&(q.c==='a'||q.c==='b')&&kindOf(q)===t){p=q;k=key(d)}}
+  const np=p&&nextPlan(k,p);if(np)return [...new Set(np[1].map(e=>e.n))];return tplNames(p||{id:t},sgOf(C)).map(x=>x[0])}
+function edDraw(){const K=edKinds();if(!K.some(x=>x[0]===edT))edT=K[0][0];const L=edNow(edT),my=!!myOf(edT);
+  $('edTabs').innerHTML=K.length>1?K.map(([t,n])=>'<button type="button" role="tab" data-t="'+t+'" aria-selected="'+(t===edT)+'">'+esc(n)+'</button>').join(''):'';
+  $('edLead').textContent='מוחקים, מוסיפים ומזיזים תרגילים. השינוי נכנס מיד לאימון הבא'+(K.length>1?' מסוג '+edT:'')+'. המשקל והחזרות בכל תרגיל ממשיכים לפי מה שרשמת.';
+  $('edL').innerHTML=L.map((n,i)=>'<li><span class="nm">'+esc(n)+'</span><button type="button" data-m="-1" data-i="'+i+'" aria-label="להזיז למעלה: '+esc(n)+'"'+(i?'':' disabled')+'>↑</button><button type="button" data-m="1" data-i="'+i+'" aria-label="להזיז למטה: '+esc(n)+'"'+(i<L.length-1?'':' disabled')+'>↓</button><button type="button" data-x="'+i+'" aria-label="למחוק: '+esc(n)+'">✕</button></li>').join('');
+  $('edReset').hidden=!my;
+  $('edNames').innerHTML=[...new Set(liftNames().concat(exAll()))].filter(n=>!L.includes(n)).slice(0,80).map(n=>'<option value="'+esc(n)+'">').join('')}
+function edSet(L){const st=C.strength=C.strength||{};st.my={...(st.my||{}),[edT]:L.slice(0,15)};saveSettings();edDraw();drawHero()}
+{const dl=$('edDlg'),er=t=>{$('edErr').textContent=t};
+  document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ed]');if(!b||!C)return;edT=b.dataset.ed;edK=key(sel);edP=planOf(sel);er('');$('edN').value='';edDraw();dl.showModal()});
+  $('edX').addEventListener('click',()=>dl.close());$('edOk').addEventListener('click',()=>dl.close());
+  $('edTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){edT=b.dataset.t;er('');edDraw()}});
+  $('edL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const L=edNow(edT);
+    if(b.dataset.x!=null){if(L.length<2){er('צריך לפחות תרגיל אחד.');return}L.splice(+b.dataset.x,1)}
+    else{const i=+b.dataset.i,j=i+(+b.dataset.m);if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]]}
+    er('');edSet(L);if(b.dataset.x==null){const f=$('edL').querySelectorAll('li')[+b.dataset.i+(+b.dataset.m)];const x=f&&f.querySelector('[data-m="'+b.dataset.m+'"]:not(:disabled)')||f&&f.querySelector('button');if(x)x.focus()}});
+  const addIt=()=>{const n=$('edN').value.trim().replace(/\s+/g,' ').slice(0,60),L=edNow(edT);if(!n){er('כותבים שם של תרגיל, או בוחרים מהרשימה.');return}if(L.includes(n)){er('התרגיל כבר ברשימה.');return}if(L.length>=15){er('עד 15 תרגילים באימון.');return}$('edN').value='';er('');edSet(L.concat(n))};
+  $('edAdd').addEventListener('click',addIt);$('edN').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addIt()}});
+  $('edReset').addEventListener('click',()=>{const st=C.strength||{};if(st.my){delete st.my[edT];if(!Object.keys(st.my).length)delete st.my}er('');saveSettings();edDraw();drawHero()})}
 /* starter plan for someone who has not logged this kind of session yet */
-const TPL={A:[['לחיצת חזה'],['חתירה בכבל'],['לחיצת כתפיים'],['משיכה בפולי עליון'],['כפיפת מרפקים'],['פשיטת מרפקים בפולי']],
-  B:[['סקוואט'],['דדליפט רומני'],['לחיצת רגליים'],['מכרעים'],['כפיפת ברכיים במכונה'],['כפיפות בטן',1]],
-  F:[['סקוואט'],['לחיצת חזה'],['חתירה בכבל'],['דדליפט רומני'],['לחיצת כתפיים'],['כפיפות בטן',1]]};
-function tplFor(p,ctx,lc){const g=sgOf(C),L=TPL[String(p.id||'').split('W')[0]]||TPL.F;return exOnly(key(sel),p,g===SG.strength?L.slice(0,4):L,e=>e[0]).map(([n,bw])=>{const s=lc?lcS(g.s,lc):ctx&&ctx.cut&&isLeg(n)?g.s-1:g.s;return {n,bw:!!bw,r:bw?15:g.lo,s,txt:bw?'משקל גוף · '+s+' × 15–20':s+' סטים × '+g.lo+'–'+g.hi+' חזרות'}})}
-function tplHTML(p,ro){const g=sgOf(C),ctx=mixCtx(key(sel),p),lc=lightCtx(key(sel),p),T=tplFor(p,ctx,lc);return '<div class="lf-nx"><span class="lab">תוכנית מוצעת · '+esc(g.t)+(ro?'':' · לוחצים על תרגיל כדי להזין אותו')+'</span>'+allHead(lc)+mixHead(ctx,T)+'<ol class="lf-l">'+
-  T.map(t=>'<li>'+(ro?'<span class="lf-e">':'<button type="button" class="lf-e lf-tp" data-n="'+esc(t.n)+'" data-r="'+t.r+'" data-s="'+t.s+'" data-bw="'+(t.bw?1:'')+'">')+esc(t.n)+'<span class="lf-v">'+fmt(t.txt)+'</span>'+(ro?'</span>':'</button>')+'</li>').join('')+'</ol>'+
+function tplFor(p,ctx,lc){const g=sgOf(C),L=tplNames(p,g);return exOnly(key(sel),p,L,e=>e[0]).map(([n,bw])=>{const s=lc?lcS(g.s,lc):ctx&&ctx.cut&&isLeg(n)?g.s-1:g.s;const ab=bw&&CORERX.test(n);return {n,bw:!!bw,r:ab?15:g.lo,s,txt:ab?'משקל גוף · '+s+' × 15–20':(bw?'משקל גוף · ':'')+s+' סטים × '+g.lo+'–'+g.hi+' חזרות'}})}
+function tplHTML(p,ro){const g=sgOf(C),ctx=mixCtx(key(sel),p),lc=lightCtx(key(sel),p),T=tplFor(p,ctx,lc);return '<div class="lf-nx"><span class="lab">תוכנית מוצעת · '+esc(g.t)+(ro?'':' · לוחצים על תרגיל כדי להזין אותו')+'</span>'+(lc?'':'<p class="lf-rule">'+fmt('מה זה '+g.s+' סטים × '+g.lo+'–'+g.hi+' חזרות: עושים את התרגיל '+g.lo+' עד '+g.hi+' פעמים ברצף, וזה סט אחד. נחים '+g.rest+' ועושים עוד סט, עד '+g.s+' סטים.')+'</p>')+allHead(lc)+mixHead(ctx,T)+'<ol class="lf-l">'+
+  T.map(t=>'<li>'+(ro?'<span class="lf-e">':'<button type="button" class="lf-e lf-tp" data-n="'+esc(t.n)+'" data-r="'+t.r+'" data-s="'+t.s+'" data-bw="'+(t.bw?1:'')+'">')+esc(t.n)+'<span class="lf-v">'+fmt(t.txt)+'</span>'+(ro?'</span>':'</button>')+exEq(t.n)+exHelp(t.n)+'</li>').join('')+'</ol>'+
   '<small class="lf-why">'+fmt('בוחרים משקל שאפשר לעשות איתו את כל החזרות עם עוד 1–2 בכוח. מנוחה '+g.rest+' בין סטים.')+'</small></div>'}
-function futureLiftPanel(k,p){const np=nextPlan(k,p);return '<div class="panel lifts">'+(np?nextHTML(np,true,mixCtx(k,p),lightCtx(k,p)):tplHTML(p,true))+'</div>'}
+function futureLiftPanel(k,p){const np=nextPlan(k,p);return '<div class="panel lifts">'+(np?nextHTML(np,true,mixCtx(k,p),lightCtx(k,p)):tplHTML(p,true))+'<div class="lf-bb">'+edBtn(p)+'</div></div>'}
 function liftPanel(k,p){
   const L=(S.lifts||{})[k]||[],e=lfEdit>=0?L[lfEdit]:null,prev=L.length?null:lastLifts(k,p),fo=L.length&&lfEdit<0&&lfAsk!==k&&lfFolded(k);
   const inp=(id,lab,v,cls,mode,ph)=>'<label for="'+id+'">'+lab+'<input id="'+id+'"'+(cls?' class="'+cls+'"':'')+' inputmode="'+mode+'" autocomplete="off" placeholder="'+ph+'" value="'+(v!=null&&v!==''?esc(v):'')+'"'+(id==='lfN'?' list="lfNames" enterkeyhint="next"':'')+'></label>';
@@ -1798,14 +1943,14 @@ function liftPanel(k,p){
   return '<div class="panel lifts" id="lf">'+(gp&&(gs||back||!L.length)?'<button type="button" class="gm-go'+(alt?' alt':'')+'" id="gmGo">'+(gs||back?'להמשיך באימון ▶':alt?'להתחיל אימון כאן, עם טיימר ▶':'מתחילים אימון ▶')+'</button>':'')+
     (gone&&!gone.f?goneHTML(k):'')+(L.length&&lfAsk===k?'<div class="lf-msg" id="lfAskBox" role="alert"><span>'+fmt('לבטל את הרישום? '+(L.length===1?'תרגיל אחד יימחק':L.length+' תרגילים יימחקו')+' מהיום הזה.'+(M.length?' היום יישאר מסומן כבוצע, כי יש אימון כוח בסטרווה או מקובץ.':''))+'</span><button type="button" class="btn" id="lfDel">כן, לבטל</button><button type="button" class="btn" id="lfKeep">לא</button></div>':
      L.length&&lfNew===k?'<div class="lf-msg" role="status"><span>האימון נרשם ביומן וסומן כבוצע.</span><button type="button" class="btn" id="lfUndo">ביטול</button></div>':'')+
-    (L.length?'':prev?nextHTML(nextPlan(k,p),false,mixCtx(k,p),lightCtx(k,p))+'<div class="lf-bb"><button type="button" class="btn lf-cp" id="lfNx">עשיתי לפי ההצעה, לרשום</button><button type="button" class="btn lf-cp" id="lfCp" aria-expanded="'+(lfSee===k)+'">'+(lfSee===k?'להסתיר את':'לראות את')+' האימון של '+esc(short(prev[0]))+'</button></div>'+
-      (lfSee===k?'<div class="lf-pv" id="lfPv"><span class="lab">מה עשית ב־'+esc(short(prev[0]))+'</span><ol class="lf-l">'+prev[1].map(x=>'<li><span class="lf-e">'+esc(x.n)+'<span class="lf-v">'+esc(liftTxt(x)+effTxt(x))+'</span></span></li>').join('')+'</ol><button type="button" class="btn" id="lfSame">עשיתי אותו דבר היום, לרשום</button></div>':''):tplHTML(p,false))+
+    (L.length?'':prev?nextHTML(nextPlan(k,p),false,mixCtx(k,p),lightCtx(k,p))+'<div class="lf-bb"><button type="button" class="btn lf-cp" id="lfNx">עשיתי לפי ההצעה, לרשום</button>'+edBtn(p)+'<button type="button" class="btn lf-cp" id="lfCp" aria-expanded="'+(lfSee===k)+'">'+(lfSee===k?'להסתיר את':'לראות את')+' האימון של '+esc(short(prev[0]))+'</button></div>'+
+      (lfSee===k?'<div class="lf-pv" id="lfPv"><span class="lab">מה עשית ב־'+esc(short(prev[0]))+'</span><ol class="lf-l">'+prev[1].map(x=>'<li><span class="lf-e">'+esc(x.n)+'<span class="lf-v">'+esc(liftTxt(x)+effTxt(x))+'</span></span></li>').join('')+'</ol><button type="button" class="btn" id="lfSame">עשיתי אותו דבר היום, לרשום</button></div>':''):tplHTML(p,false)+'<div class="lf-bb">'+edBtn(p)+'</div>')+
     (L.length?'<div class="lf-hd"><span class="lab">תרגילים</span><button type="button" class="lf-fold" id="lfFold" aria-expanded="'+!fo+'" aria-controls="lfList">'+(fo?'להציג הכול ▾':'לקצר ▴')+'</button></div>':'<span class="lab lf-new">לרשום תרגיל בעצמך</span>')+
     (fo?(()=>{const n=new Set(L.map(x=>x.n)).size,s=L.reduce((a,x)=>a+(+x.s||1),0);return '<p class="lf-sum">נרשמו '+(n===1?'תרגיל אחד':'<span class="n">'+n+'</span> תרגילים')+' · '+(s===1?'סט אחד':'<span class="n">'+s+'</span> סטים')+'</p>'})()+'<ol class="lf-l lf-sh" id="lfList">'+L.map((x,i)=>'<li><button type="button" class="lf-e" data-i="'+i+'" aria-pressed="false">'+esc(x.n)+'<span class="lf-v">'+esc(liftTxt(x))+(L.findIndex(y=>y.n===x.n)===i?effShort(x):'')+'</span></button></li>').join('')+'</ol>':'')+
     (L.length&&!fo?'<p class="ef-h" id="efH">'+fmt('אחרי הסט האחרון, כמה חזרות עוד יכולת לעשות? לא חובה. זה קובע אם לעלות בפעם הבאה.')+'</p><ol class="lf-l" id="lfList">'+L.map((x,i)=>'<li class="has-ef"><button type="button" class="lf-e" data-i="'+i+'" aria-pressed="'+(i===lfEdit)+'">'+esc(x.n)+'<span class="lf-v">'+esc(liftTxt(x))+'</span></button><button type="button" class="lf-x" data-i="'+i+'" aria-label="מחק '+esc(x.n)+'">×</button>'+(L.findIndex(y=>y.n===x.n)===i?'<div class="ef" role="group" aria-label="'+esc(x.n)+': כמה חזרות נשארו">'+effBtns(x.n,x.l,'data-ef="'+i+'"')+'</div>':'')+'</li>').join('')+'</ol>':'')+
-    '<form class="lf-f" id="lfF"'+(fo?' hidden':'')+'>'+inp('lfN','תרגיל',e&&e.n,'lf-n','text','לחיצת חזה')+inp('lfW','ק״ג',e&&e.w,'','decimal','60')+inp('lfR','חזרות',e&&e.r,'','numeric','8')+inp('lfS','סטים',e&&e.s,'','numeric','3')+
+    '<form class="lf-f" id="lfF"'+(fo?' hidden':'')+'>'+inp('lfN','תרגיל',e&&e.n,'lf-n','text','לחיצת חזה במכונה')+inp('lfW','ק״ג',e&&e.w,'','decimal','60')+inp('lfR','חזרות',e&&e.r,'','numeric','8')+inp('lfS','סטים',e&&e.s,'','numeric','3')+
     '<button type="submit" class="btn">'+(e?'עדכן':'הוסף')+'</button>'+(e?'<button type="button" class="btn" id="lfC">ביטול</button>':'')+'<span class="lf-err" id="lfErr" aria-live="polite"></span></form>'+
-    '<p class="lf-hint"'+(fo?' hidden':'')+'>משקל גוף: משאירים ק״ג ריק.</p><datalist id="lfNames">'+[...new Set(liftNames().concat(TPL.A,TPL.B).map(x=>Array.isArray(x)?x[0]:x))].slice(0,50).map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>'+
+    '<p class="lf-hint"'+(fo?' hidden':'')+'>משקל גוף: משאירים ק״ג ריק.</p><datalist id="lfNames">'+[...new Set(liftNames().concat(exAll()).map(x=>Array.isArray(x)?x[0]:x))].slice(0,50).map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>'+
     (L.length&&lfAsk!==k&&!fo?'<button type="button" class="lf-off" id="lfOff">לבטל את הרישום של האימון</button>':'')+'</div>';
 }
 function askLifts(k){lfAsk=k;lfNew='';lfEdit=-1;drawHero();const b=$('lfKeep');if(b){b.focus({preventScroll:true});$('lfAskBox').scrollIntoView({block:'center'})}}
@@ -1827,7 +1972,7 @@ function wireLifts(k,p){
     else if(b.id==='lfDel')dropLifts(k);
     else if(b.id==='lfUndo')setLifts(k,[])
     else if(b.classList.contains('lf-tp')){lfEdit=-1;$('lfN').value=b.dataset.n;$('lfR').value=b.dataset.r;$('lfS').value=b.dataset.s;$('lfW').value='';$('lfErr').textContent='';(b.dataset.bw?$('lfR'):$('lfW')).focus()}
-    else if(b.id==='lfNx'){const np=nextPlan(k,p);if(np)setLifts(k,np[1].map(e=>({n:e.n,w:e.w,r:e.r,s:e.s})),false,true)}
+    else if(b.id==='lfNx'){const np=nextPlan(k,p);if(np){const ok=np[1].filter(e=>e.w!=null),m=np[1].find(e=>e.w==null);if(ok.length)setLifts(k,ok.map(e=>({n:e.n,w:e.w,r:e.r,s:e.s})),false,true);if(m&&$('lfN')){$('lfN').value=m.n;$('lfR').value=m.r;$('lfS').value=m.s;$('lfW').value='';$('lfW').focus()}}}
     else if(b.id==='gmGo')gymOpen(k,p)});
   $('lfF').addEventListener('submit',ev=>{ev.preventDefault();
     const n=$('lfN').value.replace(/\s+/g,' ').trim().slice(0,40),w=+String($('lfW').value).replace(',','.')||0,r=Math.round(+$('lfR').value),st=Math.round(+$('lfS').value)||1;
@@ -1841,8 +1986,8 @@ function wireLifts(k,p){
 const REST={size:90,strength:150,endur:45};
 const gymOn=()=>!!C&&(C.strength||{}).log!=='other';
 function gymPlan(k,p){
-  const np=nextPlan(k,p);if(np&&np[1].length)return np[1].map(e=>({n:e.n,w:+e.w||0,r:e.r,s:e.s||1,why:e.why||''}));
-  const T=tplFor(p,mixCtx(k,p),lightCtx(k,p));return T&&T.length?T.map(t=>{const h=t.bw?null:Object.entries(S.lifts||{}).filter(([d])=>d<k).sort().reverse().map(([,L])=>L.find(x=>x.n===t.n)).find(Boolean);return {n:t.n,w:t.bw?0:h?h.w:null,r:+t.r||10,s:+t.s||3,why:t.bw?'משקל גוף':h?'המשקל מהפעם האחרונה שעשית את התרגיל':'בוחרים משקל ב־+ וב־−. כזה שאפשר לעשות איתו את כל החזרות, עם עוד 1–2 בכוח.'}}):null;
+  const np=nextPlan(k,p);if(np&&np[1].length)return np[1].map(e=>({n:e.n,w:e.w==null?null:+e.w||0,r:e.r,s:e.s||1,why:e.why||''}));
+  const T=tplFor(p,mixCtx(k,p),lightCtx(k,p));return T&&T.length?T.map(t=>{const h=t.bw?null:Object.entries(S.lifts||{}).filter(([d])=>d<k).sort().reverse().map(([,L])=>L.find(x=>x.n===t.n)||L.find(x=>exSame(x.n,t.n))).find(Boolean);return {n:t.n,w:t.bw?0:h?h.w:null,r:+t.r||10,s:+t.s||3,why:t.bw?'משקל גוף':h?'המשקל מהפעם האחרונה שעשית את התרגיל':'בוחרים משקל ב־+ וב־−. כזה שאפשר לעשות איתו את כל החזרות, עם עוד 1–2 בכוח.'}}):null;
 }
 const gymKey=k=>'gym-'+k;
 function gymLoad(k){const g=LS.get(gymKey(k));return g&&g.plan&&g.plan.length?g:null}
@@ -1891,7 +2036,7 @@ function gymFill(){const t={};for(const x of gymLog())t[x.n]=(t[x.n]||0)+(+x.s||
 function gymSeek(j){const f=gymFill(),n=G.plan.length;G.cur=null;for(let d=0;d<n;d++){const x=(j+d)%n;if(f[x]<G.plan[x].s&&!(G.skip||{})[G.plan[x].n]){G.i=x;G.set=f[x];return}}G.i=n;G.set=0}
 const exDone=n=>{const f=gymFill();return G.plan.every((e,j)=>e.n!==n||f[j]>=e.s)};
 const lastW=(n,k)=>{const x=Object.entries(S.lifts||{}).filter(([d])=>d<k).sort().reverse().map(([,L])=>L.find(y=>y.n===n)).find(Boolean);return x?+x.w||0:null};
-const gymNames=()=>[...new Set([...Object.values(S.lifts||{}).flat().map(x=>x.n),...Object.values(TPL).flat().map(x=>x[0])])].sort();
+const gymNames=()=>[...new Set([...Object.values(S.lifts||{}).flat().map(x=>x.n),...exAll()])].sort();
 /* at the end: every exercise of this workout that was not answered yet */
 const gymEffAll=()=>{if(!G.askL)G.askL=[...new Set(G.done.map(x=>x.n))].filter(n=>G.eff[n]==null);return G.askL.map(n=>'<div class="ef" role="group"><p>'+fmt(esc(n)+': כמה חזרות עוד יכולת לעשות?')+'</p>'+effBtns(n,G.eff[n],'data-g="eff" data-n="'+esc(n)+'"')+'</div>').join('')};
 function gymDraw(){
@@ -1914,7 +2059,7 @@ function gymDraw(){
       '<p class="g-next">הבא: '+esc(e.n)+' · סט '+(G.set+1)+' מתוך '+e.s+' · '+(c.w==null?c.r+' חזרות · בוחרים משקל':esc(liftTxt({w:c.w,r:c.r,s:1})))+'</p>'+'</div>'+(G.set===0&&G.done.length&&exDone(G.done[G.done.length-1].n)?gymEff():'')+'<div class="g-sub"><button type="button" data-g="plus30">עוד 30 שניות</button><button type="button" data-g="skipRest">'+(left?'דלג על המנוחה':'לסט הבא')+'</button></div><div class="g-sub"><button type="button" data-g="pick">דילוג / תרגיל אחר</button></div></div>';
     return}
   const pv=G.done[G.done.length-1],ask=G.set===0&&pv&&pv.n!==e.n&&G.eff[pv.n]==null&&exDone(pv.n)?gymEff():'';
-  el.innerHTML=top+'<div class="g-mid">'+ask+'<div><p class="g-set">סט '+(G.set+1)+' מתוך '+e.s+' · תרגיל '+(G.i+1)+' מתוך '+G.plan.length+'</p><h2 class="g-ex">'+esc(e.n)+'</h2>'+(e.why?'<p class="g-why">'+fmt(e.why)+'</p>':'')+'</div>'+
+  el.innerHTML=top+'<div class="g-mid">'+ask+'<div><p class="g-set">סט '+(G.set+1)+' מתוך '+e.s+' · תרגיל '+(G.i+1)+' מתוך '+G.plan.length+'</p><div class="g-nm"><h2 class="g-ex">'+esc(e.n)+'</h2>'+(EXH.has(e.n)?exBtn(e.n,G.help===e.n,'data-g="help"'):'')+'</div>'+(e.why?'<p class="g-why">'+fmt(e.why)+'</p>':'')+(G.help===e.n&&EXH.has(e.n)?'<div class="ex-h">'+exBox(e.n)+'</div>':'')+'</div>'+
     '<div class="g-row"><button type="button" data-g="w+" aria-label="יותר משקל">+</button><div class="g-val"><b class="mono">'+(c.w?c.w:'—')+'</b><span>'+(c.w==null?'בוחרים משקל':c.w?'ק״ג':'משקל גוף')+'</span></div><button type="button" data-g="w-" aria-label="פחות משקל">−</button></div>'+
     '<div class="g-row"><button type="button" data-g="r+" aria-label="עוד חזרה">+</button><div class="g-val"><b class="mono">'+c.r+'</b><span>חזרות</span></div><button type="button" data-g="r-" aria-label="חזרה פחות">−</button></div>'+
     '<button type="button" class="g-ok" data-g="ok"'+(c.w==null?' disabled':'')+'>✓ סיימתי סט</button>'+
@@ -1941,6 +2086,7 @@ $('gym').addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(
     G.set=0;G.cur=null;G.pick=false;G.askL=null;gymSave();gymDraw();return}
   if(a==='end'){if(b.dataset.armed){G.i=G.plan.length;G.rest=0;gymSave();gymDraw()}else{b.dataset.armed=1;b.textContent='לחץ שוב לסיום';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='סיים אימון'}},3000)}return}
   if(G.rest){if(a==='plus30'){G.rest=Math.max(G.rest,Date.now())+30000;G.beeped=false}else if(a==='skipRest'){G.rest=0;clearInterval(gTick)}gymDraw();return}
+  if(a==='help'){const n=G.plan[G.i].n;G.help=G.help===n?'':n;gymDraw();$('gym').querySelector('.ex-q').focus();return}
   const c=gymCur();
   if(c.w==null&&(a==='w+'||a==='w-')){c.w=a==='w+'?10:0;gymDraw();return}
   if(a==='ok'&&c.w==null)return;
@@ -2585,8 +2731,15 @@ function keepPast(F){
 }
 /* setup */
 const DEF=()=>({v:1,focus:'run',name:'',goal:{dist:5},goals:[],curs:[],days:[1,1,1,1,1,1,1].map(Boolean),runs:1,easyStart:5,firstRun:'E',qStart:0,
-  strength:{n:2,split:'AB',goal:'size',a:'פלג גוף עליון',b:'רגליים',gym:''},sports:[],hr:{max:null,zones:null},track:{has:false,lap:400,name:'',open:Array(7).fill(true)},route:'',start:null,overrides:{}});
-let F=null,easyTouched=false;
+  strength:{n:2,split:'AB',grp:'UL',eq:'m',goal:'size',a:'פלג גוף עליון',b:'רגליים',gym:''},sports:[],hr:{max:null,zones:null},track:{has:false,lap:400,name:'',open:Array(7).fill(true)},route:'',start:null,overrides:{}});
+let F=null,easyTouched=false,oldAB=null;
+function drawSplit(){const st=F.strength,v=st.split==='F'?'F':st.grp||'old',o=$('fSplitOld');
+  o.hidden=!oldAB;if(oldAB)o.textContent='כמו עכשיו: '+oldAB.a+' / '+oldAB.b;
+  $('fSplit').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  const ga=st.ga||[];$('fGrp').hidden=v!=='own';$('fGrp').innerHTML=GRP.map(([g,n])=>'<button type="button" data-g="'+g+'" aria-pressed="'+ga.includes(g)+'">'+n+'</button>').join('');
+  const legs=runOnF()?' הרגליים תמיד ב־B, כדי שלא יהיה יום רגליים צמוד לריצה קשה.':' הרגליים תמיד ב־B.',nm=abNm({...st,grp:v});
+  $('splitHint').textContent={UL:'A: חזה, גב, כתפיים וידיים. B: רגליים ובטן.'+legs,PPL:'A (דחיפה): חזה, כתפיים ויד אחורית. B (משיכה ורגליים): גב, יד קדמית, רגליים ובטן.'+legs,
+    own:'מסמנים מה הולך ל־A. כל השאר הולך ל־B, יחד עם הרגליים.'+(ga.length?' A: '+nm[0]+'. B: '+nm[1]+'.':'')+legs,F:'כל הגוף בכל אימון.',old:'החלוקה שכתבת קודם. התוכנית המוצעת שמה עליון ב־A ורגליים ב־B. אפשר לבחור כאן חלוקה אחרת.'}[v]}
 function chipsHTML(arr){return DAYS.map((n,i)=>'<button type="button" data-d="'+i+'" aria-pressed="'+!!arr[i]+'">'+n+'</button>').join('')}
 function openSetup(){
   F=JSON.parse(JSON.stringify(C||DEF()));easyTouched=!!C;distMem={};
@@ -2597,6 +2750,7 @@ function openSetup(){
   $('fCur').value=F.curs.length?mmss(F.curs[F.curs.length-1].sec):'';
   $('fEasy').value=F.easyStart;$('fRuns').value=F.runs;$('fDeload').value=String(F.deload==null?4:F.deload);$('fStrN').value=F.strength.n;$('fGym').value=F.strength.gym||'';
   $('fA').value=F.strength.a||'';$('fB').value=F.strength.b||'';
+  oldAB=F.strength.split==='AB'&&!F.strength.grp&&(F.strength.a!=='פלג גוף עליון'||F.strength.b!=='רגליים')?{a:F.strength.a,b:F.strength.b}:null;if(!F.strength.grp&&!oldAB)F.strength.grp='UL';
   $('fMax').value=F.hr.max||'';$('fZman').checked=!!F.hr.zones;
   ['z0','z1','z2','z3'].forEach((z,i)=>$(z).value=F.hr.zones?F.hr.zones[i]:'');
   $('fTrack').checked=!!F.track.has;$('fLap').value=F.track.lap||400;$('fTName').value=F.track.name||'';$('fRoute').value=F.route||'';
@@ -2630,15 +2784,16 @@ function drawForm(){
   if([...rs.options].map(o=>o.value).join()!==ov.map(o=>o[0]).join())rs.innerHTML=ov.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('');rs.value=String(F.runs);
   $('fsGoal').hidden=$('fsTrack').hidden=$('fsAdv').hidden=$('easyBox').hidden=$('capHint').hidden=!ro;
   $('fDist').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===+F.goal.dist)));
-  $('fSplit').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===F.strength.split)));
+  drawSplit();
   $('fDays').innerHTML=chipsHTML(F.days);$('fOpen').innerHTML=chipsHTML(F.track.open);
   $('capTxt').textContent=Math.max(LEN[F.goal.dist].cap,+F.easyStart||0);
   {const g=sgOf(F),gv=SG[F.strength.goal]?F.strength.goal:'size';$('sgBox').hidden=!+F.strength.n;
    $('fSGoal').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===gv)));
    $('sgHint').innerHTML=fmt(g.s+' סטים של '+g.lo+'–'+g.hi+' חזרות, מנוחה '+g.rest+'. כשמגיעים ל־'+g.hi+' חזרות, מעלים משקל.');
+   {const q=eqOf(F);$('fEq').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===q)));$('eqHint').textContent={m:'הכי פשוט להתחלה: המכונה מכוונת את התנועה.',f:'מוט ומשקולות יד. תרגילים שאין להם גרסה חופשית, כמו לחיצת רגליים, נשארים במכונה.',x:'משקולות יד בתרגילים הגדולים, מכונות וכבלים בשאר.'}[q]+' בתוכנית עצמה אפשר להחליף ציוד לכל תרגיל בנפרד.'}
    const lv=F.strength.log==='other'?'other':'teep';$('fLog').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===lv)));
    $('logHint').textContent=lv==='other'?'ההצעה למשקל הבא נשארת. את היומן ממלאים כאן כשרוצים, ואפשר גם להתחיל אימון עם טיימר.':'ביום כוח יופיע כפתור "מתחילים אימון": סט אחרי סט, טיימר מנוחה, והיומן מתמלא לבד.'}
-  $('splitBox').hidden=$('abNames').hidden=!+F.strength.n;if(+F.strength.n&&F.strength.split==='F')$('abNames').hidden=true;
+  $('splitBox').hidden=!+F.strength.n;$('abNames').hidden=true;
   $('zones').hidden=!F.hr.zones;$('trackBox').hidden=!F.track.has;$('noTrackHint').hidden=!!F.track.has;
   {const D=+F.goal.dist,hf=D===HALF,[g,c]={3:['14:00','15:00'],5:['24:00','25:30'],10:['50:00','53:00'],21.1:['1:50:00','53:00']}[D];$('fGoal').placeholder=g;$('fCur').placeholder=c;
    $('curLab').textContent='הזמן הנוכחי שלך'+(hf?' ב־10 ק״מ':'')+' (לא חובה)';$('distHint').hidden=!hf;$('distHint').textContent='לפחות 2 ריצות בשבוע, ואחת מהן ארוכה ומתארכת עד '+LONG+' ק״מ. המבחן הוא על 10 ק״מ, וממנו מעריכים את הזמן לחצי.'}
@@ -2646,7 +2801,7 @@ function drawForm(){
    $('raceHint').textContent=e||(!v?'יש מרוץ? התוכנית תוריד עומס לקראתו גם בריצה וגם בכוח, ותחזור בהדרגה אחריו.':(n===0?'המרוץ היום.':n===1?'המרוץ מחר.':'עוד '+n+' ימים.')+' ב־'+tp+' הימים שלפניו יורדים בק״מ ובכוח, בלי רגליים כבדות בסוף, ויום לפני נחים.'+(n<=tp?' נשאר מעט זמן, אז מורידים עומס כבר עכשיו.':''))}
   const zz=F.hr.zones||(+F.hr.max?[.64,.79,.87,.945].map(f=>Math.floor(f*F.hr.max)):null);
   $('zHint').textContent=zz?'אזור 2 לריצה קלה: '+(zz[0]+1)+'–'+zz[1]+'. בהתאוששות בחזרות מחכים שהדופק ירד ל־'+(zz[2]+1)+'.':'בלי דופק, ההנחיות יהיו לפי קצב ומאמץ.';
-  $('fSports').innerHTML=F.sports.map((s,i)=>'<div class="sport" data-i="'+i+'"><div class="two"><label>שם הענף<input data-k="name" value="'+esc(s.name)+'" placeholder="איגרוף תאילנדי"></label><label>הערה (לא חובה)<input data-k="note" value="'+esc(s.note||'')+'" placeholder="אימון ערב"></label></div><label>קוד ביומן (עד 3 אותיות באנגלית)<input data-k="code" dir="ltr" maxlength="3" value="'+esc(s.code||'')+'" placeholder="'+esc(sportCode({name:s.name}))+'"></label><p class="lab">באילו ימים</p><div class="chips">'+chipsHTML(DAYS.map((_,d)=>(s.days||[]).includes(d)))+'</div><label class="check"><input type="checkbox" data-k="legs"'+(s.legs?' checked':'')+'> מעמיס על הרגליים</label><button type="button" class="rm">הסר ענף</button></div>').join('');
+  $('fSports').innerHTML=F.sports.map((s,i)=>'<div class="sport" data-i="'+i+'"><div class="two"><label>שם הענף<input data-k="name" value="'+esc(s.name)+'" placeholder="איגרוף תאילנדי"></label><label>הערה (לא חובה)<input data-k="note" value="'+esc(s.note||'')+'" placeholder="אימון ערב"></label></div><label>קיצור על לוח השבוע (לא חובה)<input data-k="code" dir="ltr" maxlength="3" value="'+esc(s.code||'')+'" placeholder="'+esc(sportCode({name:s.name}))+'"></label><p class="hint">כך הענף יופיע בלוח השבוע: <b class="sc-x" dir="ltr">'+esc(sportCode(s))+'</b>. עד 3 אותיות באנגלית. משאירים ריק, והאפליקציה תבחר לבד.</p><p class="lab">באילו ימים</p><div class="chips">'+chipsHTML(DAYS.map((_,d)=>(s.days||[]).includes(d)))+'</div><label class="check"><input type="checkbox" data-k="legs"'+(s.legs?' checked':'')+'> מעמיס על הרגליים</label><p class="hint">מסמנים אם הענף עובד הרבה על הרגליים, כמו כדורגל, אופניים או איגרוף תאילנדי. ככה התוכנית תשתדל לא לשים ריצה קשה צמוד אליו, ובאימון כוח שיום לפניו יהיה סט אחד פחות ברגליים.</p><button type="button" class="rm">הסר ענף</button></div>').join('');
   drawPreview();
 }
 function drawPreview(){
@@ -2655,7 +2810,7 @@ function drawPreview(){
   const ld=longDay(Object.assign({},F,{sports:SP}),W);
   const lab=(t,d)=>{if(t==null||t==='R')return ['rest','—','מנוחה'];if(t==='M')return ['r','R',+F.goal.dist===HALF&&ld==null?'ארוכה / איכות לסירוגין':+F.runs===1?'קלה / איכות לסירוגין':'אימון איכות'];if(t==='X')return ['r','R',d===ld?'ריצה ארוכה':'ריצה קלה'];
     if(t[0]==='S'){const s=SP[+t.slice(1)];return ['mt',s?sportCode(s):'X',s?s.name:'']}
-    if(t[0]==='F')return ['a','F','גוף מלא'];return t[0]==='A'?['a','A',F.strength.a||'A']:['b','B',F.strength.b||'B']};
+    if(t[0]==='F')return ['a','F','גוף מלא'];const ab=abNm(F.strength);return t[0]==='A'?['a','A',ab[0]]:['b','B',ab[1]]};
   $('pvWeek').innerHTML=W.T.map((t,d)=>{const [c,x,n]=lab(t,d);return '<div class="day"><div class="d-top"><span class="d-name">'+DAYS[d]+'</span></div><div class="code '+c+'" aria-hidden="true">'+esc(x)+'</div><div class="d-bot"><div class="d-title">'+esc(n)+'</div></div></div>'}).join('');
   $('pvMsg').innerHTML=(ok?W.msgs:['סמן לפחות יום פנוי אחד.']).map(m=>'<p>'+esc(m)+'</p>').join('');
 }
@@ -2663,7 +2818,9 @@ $('sf').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='raceX'){$('fRace').value='';drawForm()}
   else if(b.closest('#fDist'))setDist(+b.dataset.v);
-  else if(b.closest('#fSplit')){F.strength.split=b.dataset.v;drawForm()}
+  else if(b.closest('#fSplit')){const v=b.dataset.v,st=F.strength;st.split=v==='F'?'F':'AB';if(v==='old'){delete st.grp;if(oldAB){st.a=oldAB.a;st.b=oldAB.b}}else if(v!=='F')st.grp=v;if(v==='own'&&!(st.ga||[]).length)st.ga=['chest','back','sh'];drawForm()}
+  else if(b.closest('#fGrp')){const g=b.dataset.g,a=F.strength.ga||[];F.strength.ga=a.includes(g)?a.filter(x=>x!==g):a.concat(g);drawForm()}
+  else if(b.closest('#fEq')){F.strength.eq=b.dataset.v;delete F.strength.v;drawForm()}
   else if(b.closest('#fSGoal')){F.strength.goal=b.dataset.v;drawForm()}
   else if(b.closest('#fLog')){F.strength.log=b.dataset.v;drawForm()}
   else if(b.closest('#fFocus')){F.focus=b.dataset.v;if(F.focus==='strength'){if(!+F.strength.n){F.strength.n=3;$('fStrN').value=3}if(!(C&&C.goals&&C.goals.length))F.runs=0}else if(!+F.runs)F.runs=+F.goal.dist===HALF?2:1;drawForm()}
@@ -2676,7 +2833,7 @@ $('sf').addEventListener('click',e=>{
 $('sf').addEventListener('input',e=>{
   const t=e.target,v=t.value;
   $('sfErr').textContent='';
-  if(t.closest('.sport')){const s=F.sports[+t.closest('.sport').dataset.i];if(t.dataset.k==='legs')s.legs=t.checked;else s[t.dataset.k]=v;drawPreview();return}
+  if(t.closest('.sport')){const s=F.sports[+t.closest('.sport').dataset.i];if(t.dataset.k==='legs')s.legs=t.checked;else s[t.dataset.k]=v;{const x=t.closest('.sport').querySelector('.sc-x');if(x)x.textContent=sportCode(s)}drawPreview();return}
   switch(t.id){
     case 'fName':F.name=v.trim();break;
     case 'fDeload':F.deload=+v;break;
@@ -2711,9 +2868,10 @@ $('sf').addEventListener('submit',e=>{
   if(ro&&!(+F.easyStart>=2))err.push('מרחק הריצה הקלה הראשונה חסר.');
   if(ro&&F.track.has&&!(+F.track.lap>=100))err.push('אורך ההקפה חסר.');
   if(F.hr.zones&&!(F.hr.zones.every(x=>x>60)&&F.hr.zones.every((x,i,a)=>!i||x>a[i-1])))err.push('אזורי הדופק צריכים לעלות מאזור לאזור.');
-  if(+F.strength.n&&F.strength.split==='AB'&&(!F.strength.a||!F.strength.b))err.push('תן שם לאימוני A ו־B.');
+  if(+F.strength.n&&F.strength.split==='AB'&&F.strength.grp==='own'&&!(F.strength.ga||[]).length)err.push('בחר לפחות קבוצת שרירים אחת לאימון A.');
   for(const s of F.sports){const nm=String(s.name||'').trim(),n=(s.days||[]).length;if(!nm&&n)err.push('לענף שהוספת חסר שם. כותבים שם, או מסירים אותו.');else if(nm&&!n)err.push('לא נבחרו ימים ל'+nm+'.')}
   if(err.length){$('sfErr').textContent=err.join(' ');return}
+  if(F.strength.split==='AB'&&F.strength.grp)[F.strength.a,F.strength.b]=abNm(F.strength);if(F.strength.grp!=='own')delete F.strength.ga;
   const tk=key(today);
   F.sports=F.sports.filter(s=>s.name&&s.days.length).map(s=>{const c=String(s.code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3);const o={...s};if(c)o.code=c;else delete o.code;return o});
   if(!F.start)F.start=tk;
@@ -2851,6 +3009,10 @@ function readBackup(txt){
   if(c.hist)C2.hist=map(c.hist,day,v=>typeof v==='string'&&/^[A-Z][A-Za-z0-9.]{0,7}$/.test(v)?v:null);
   if(C2.focus==='run'&&!C2.runs)C2.runs=1;if(C2.focus==='strength'&&!C2.strength.n)C2.strength.n=3;
   if(st.log==='other'||st.log==='teep')C2.strength.log=st.log;
+  if(['m','f','x'].includes(st.eq))C2.strength.eq=st.eq;if(['UL','PPL','own'].includes(st.grp))C2.strength.grp=st.grp;
+  {const ga=arr(st.ga).filter(g=>GRP.some(x=>x[0]===g));if(ga.length)C2.strength.ga=[...new Set(ga)]}
+  {const v={};for(const [k,e] of Object.entries(obj(st.v)))if(EXS[k]&&EXS[k].v[e])v[k]=e;if(Object.keys(v).length)C2.strength.v=v}
+  {const my={};for(const t of ['A','B','F']){const L=arr(obj(st.my)[t]).filter(x=>typeof x==='string').map(x=>x.trim().replace(/\s+/g,' ').slice(0,60)).filter(Boolean);if(L.length)my[t]=[...new Set(L)].slice(0,15)}if(Object.keys(my).length)C2.strength.my=my}
   {const d=int(c.deload,0,4);if(d===0||d>2)C2.deload=d}
   if(day(c.distFrom))C2.distFrom=c.distFrom;
   if(c.past)C2.past=map(c.past,k=>dists.includes(+k),e=>({g:int(obj(e).g,300,36000),c:int(obj(e).c,300,36000)}));
