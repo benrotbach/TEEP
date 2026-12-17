@@ -1555,8 +1555,14 @@ function matched(d,p){
   return [];
 }
 /* 2 = all of the day done, 1 = one of two sessions, 0 = nothing */
-const dayDone=d=>{const p=planOf(d),a=isDone(d);if(!p||!p.also)return a?2:0;const b=alsoDone(d,p);return a&&b?2:a||b?1:0};
-const isDone=d=>{if(S.done[key(d)])return true;const p=planOf(d);return matched(d,p).length>0||!!(p&&(p.c==='a'||p.c==='b')&&((S.lifts||{})[key(d)]||[]).length)};
+const dayDone=d=>{const p=planOf(d),a=isDone(d),h=!a&&!!liftPart(d);if(!p||!p.also)return a?2:h?1:0;const b=alsoDone(d,p);return a&&b?2:a||b||h?1:0};
+/* a strength day with less than half of the planned sets logged is partial, not done (until ticked by hand) */
+let partBusy=false;
+const liftPart=d=>{const k=key(d),p=planOf(d);if(partBusy||!p||!(p.c==='a'||p.c==='b')||S.done[k])return null;const L=(S.lifts||{})[k]||[];if(!L.length||matched(d,p).length)return null;if(S.swaps[k]&&/^[RDY]/.test(String(E.planId(d)||'R')))return null;/* strength added on a rest day: whatever was logged is the session */
+  const got=L.reduce((t,e)=>t+(+e.s||1),0);let pl=null;partBusy=true;try{pl=gymPlan(k,p)}catch(e){}finally{partBusy=false}
+  const want=pl?pl.reduce((t,e)=>t+(+e.s||1),0):0;return want&&got*2<want?{got,want}:null};
+const partTxt=x=>'חלקי · '+x.got+' מתוך '+x.want+' סטים';
+const isDone=d=>{if(S.done[key(d)])return true;const p=planOf(d);return matched(d,p).length>0||!!(p&&(p.c==='a'||p.c==='b')&&((S.lifts||{})[key(d)]||[]).length&&!liftPart(d))};
 function watchWeek(){
   if(!mcp||!E)return;
   if(unwatch){unwatch();unwatch=null}
@@ -1655,9 +1661,9 @@ function drawHero(){
   const det=(p.d.length>1?'<ul>'+p.d.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>':'<p class="sub">'+fmt(p.d[0])+'</p>')+(p.note?'<p class="note">'+fmt(p.note)+'</p>':'')+(isT&&p.c==='rest'?(n=>n&&n.c!=='rest'?'<p class="note">'+fmt('מחר: '+nameOf(n))+'</p>':'')(planOf(add(sel,1))):'')+watch;
   hero.innerHTML=bibOf(cls,txt,top)+
    '<div class="t-main"><div><div class="eyebrow">'+(isT?'היום · ':'')+'יום '+DAYS[sel.getDay()]+' <span class="n">'+short(sel)+'</span></div><h2>'+fmt(nameOf(p))+(p.also?'<span class="h-also"> + '+esc(p.also.t)+'</span>':'')+'</h2></div><div class="t-det">'+(isT?gapHTML():'')+(isT?am:'')+(isT&&!/^[VDP]$/.test(p.id)?readyCard(k,p):'')+det+alsoHTML(k,p)+mixRun(k,p)+(isT?'':readyRun(k,p))+(gone&&gone.f?goneHTML(k):'')+act+tres+lf+restLf+(isT?'':am)+'</div></div>'+
-   '<div class="actions">'+(p.c==='rest'||sel>today?'':'<label class="done"><span>'+doneTxt(M)+'</span><input type="checkbox" id="chk" aria-label="בוצע"'+(isDone(sel)?' checked':'')+(M.length?' disabled':'')+'></label>')+
+   '<div class="actions">'+(p.c==='rest'||sel>today?'':'<label class="done"><span>'+(liftPart(sel)?partTxt(liftPart(sel)):doneTxt(M))+'</span><input type="checkbox" id="chk" aria-label="בוצע"'+(isDone(sel)?' checked':'')+(M.length?' disabled':'')+'></label>')+
    (!inWeek&&((S.lifts||{})[k]||[]).length&&days.some(d=>key(d)===k)?'<p class="swap-no">'+fmt('ביום הזה כבר רשום אימון כוח, ולכן אי אפשר להחליף אותו עם יום אחר.')+'</p>':'')+(inWeek?'<div class="swap"><label for="mv">'+(p.also?'החלף את שני האימונים עם יום אחר':'החלף עם יום אחר')+'</label><select id="mv"><option value="">בחר יום…</option>'+opts+'</select></div>':'')+'</div>';
-  const c=$('chk');if(c&&!M.length)c.addEventListener('change',()=>{if(!c.checked&&(p.c==='a'||p.c==='b')&&((S.lifts||{})[k]||[]).length){askLifts(k);return}if(c.checked)S.done[k]=1;else delete S.done[k];save();drawWeek()});
+  const c=$('chk');if(c&&!M.length)c.addEventListener('change',()=>{if(!c.checked&&S.done[k]&&(p.c==='a'||p.c==='b')&&((S.lifts||{})[k]||[]).length){delete S.done[k];if(liftPart(sel)){save();drawWeek();drawHero();return}S.done[k]=1}if(!c.checked&&(p.c==='a'||p.c==='b')&&((S.lifts||{})[k]||[]).length){askLifts(k);return}if(c.checked)S.done[k]=1;else delete S.done[k];save();drawWeek()});
   const c2=$('chk2');if(c2&&!c2.disabled)c2.addEventListener('change',()=>{if(c2.checked)S.also[k]=1;else delete S.also[k];save();drawWeek();drawSum()});
   const mv=$('mv');if(mv)mv.addEventListener('change',()=>{if(mv.value)swap(k,mv.value)});
   const ah=$('amHr');if(ah){let tm=null;const commit=e=>{clearTimeout(tm);const v=Math.round(+ah.value),m={...(S.morning[k]||{})};const nv=v>=30&&v<=120?v:undefined;if(ah.value&&!nv){if(!e)return;const say=()=>{const o=$('amOk');if(pressed)setTimeout(say,60);else if(o)o.textContent='בין 30 ל־120'};say();return}if(nv===m.rhr)return;if(nv)m.rhr=nv;else delete m.rhr;setAm(k,m);const ok=$('amOk');if(ok&&nv&&!pressed){ok.textContent='נשמר ✓';setTimeout(()=>{if(ok.isConnected)ok.textContent=''},1800)}};
@@ -2240,7 +2246,7 @@ function drawWeek(){
     return '<div role="button" tabindex="0" class="day'+(isT?' today':'')+(k===key(sel)?' sel':'')+'" data-i="'+i+'" aria-pressed="'+(k===key(sel))+'"><div class="d-top"><span class="d-name">'+DAYS[d.getDay()]+'</span><span class="d-date mono">'+short(d)+'</span></div>'+
       '<div class="code '+cls+'" aria-hidden="true">'+esc(txt)+'</div>'+(p&&p.also?'<div class="code2" aria-hidden="true">+'+esc(codeOf(p.also)[1])+'</div>':'')+
       '<div class="d-bot">'+(tags?'<div class="tags">'+tags+'</div>':'')+'<div class="d-title">'+(p?fmt(nameOf(p))+(p.also?'<span class="d-also">+ '+esc(p.also.t)+'</span>':''):'—')+'</div><div class="d-place">'+(p?esc(p.s):'')+'</div>'+
-      ((v=>v===2?'<div class="d-ok">✓ '+(p&&p.also?'שניהם בוצעו':doneTxt(M))+'</div>':v===1?'<div class="d-ok half">◐ '+esc((isDone(d)?nameOf(p):p.also.t)+' בוצע, '+(isDone(d)?p.also.t:nameOf(p))+' עוד לא')+'</div>':'')(dayDone(d)))+(S.swaps[k]?'<div class="d-mv">הוזז</div>':'')+'</div></div>';
+      ((v=>v===2?'<div class="d-ok">✓ '+(p&&p.also?'שניהם בוצעו':doneTxt(M))+'</div>':v===1&&!(p&&p.also)?'<div class="d-ok half">◐ '+esc(partTxt(liftPart(d)))+'</div>':v===1?'<div class="d-ok half">◐ '+esc((isDone(d)?nameOf(p):p.also.t)+' בוצע, '+(isDone(d)?p.also.t:nameOf(p))+' עוד לא')+'</div>':'')(dayDone(d)))+(S.swaps[k]?'<div class="d-mv">הוזז</div>':'')+'</div></div>';
   }).join('');
   week.querySelectorAll('.day').forEach(b=>{const go=()=>{sel=add(ws,+b.dataset.i);drawHero();drawWeek();showDay();const n=week.querySelector('.day[data-i="'+b.dataset.i+'"]');if(n&&document.activeElement===document.body)n.focus({preventScroll:true})};b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
   drawStrip();drawWarns();drawSum();
@@ -2259,7 +2265,7 @@ function liftBests(w0){
 function sumFacts(w0){
   const days=[...Array(7)].map((_,i)=>add(w0,i)),past=d=>d<today||(key(d)===key(today)&&isDone(d));
   const f={from:short(days[0]),to:short(days[6]),plan:0,done:0,miss:[],q:null,km:null,dk:null,bests:liftBests(w0),rhr:null,rb:null,good:0,nights:0,light:!!(E.isLight&&E.isLight(add(w0,3))),next:null};
-  for(const d of days){const p=planOf(d);if(!p||p.c==='rest'||!past(d))continue;f.plan++;const ok=isDone(d);if(ok)f.done++;else f.miss.push(nameOf(p)+' ('+DAYS[d.getDay()]+')');if(p.q)f.q={t:nameOf(p),ok};if(p.also){f.plan++;if(alsoDone(d,p))f.done++;else f.miss.push(p.also.t+' ('+DAYS[d.getDay()]+')')}}
+  for(const d of days){const p=planOf(d);if(!p||p.c==='rest'||!past(d))continue;f.plan++;const ok=isDone(d);if(ok)f.done++;else f.miss.push(nameOf(p)+' ('+(liftPart(d)?'חלקי, ':'')+DAYS[d.getDay()]+')');if(p.q)f.q={t:nameOf(p),ok};if(p.also){f.plan++;if(alsoDone(d,p))f.done++;else f.miss.push(p.also.t+' ('+DAYS[d.getDay()]+')')}}
   const cur=key(w0)===key(wk0(today)),src=cur?Object.values(acts).flat().concat(progActs||[]):progActs;
   if(src&&src.length){const seen={},L=src.filter(a=>!seen[a.id]&&(seen[a.id]=1));f.km=weekKm(w0,L);const pk=weekKm(add(w0,-7),progActs);if(pk!=null)f.dk=f.km-pk}
   const mo=days.map(d=>S.morning[key(d)]).filter(Boolean),rh=mo.filter(m=>m.rhr).map(m=>m.rhr);f.nights=mo.filter(m=>m.sleep).length;f.good=mo.filter(m=>m.sleep==='good').length;
@@ -2284,7 +2290,7 @@ function drawSum(){
   const past=d=>d<today||(key(d)===key(today)&&isDone(d));
   let plan=0,done=0,sp=0,sd=0;const miss=[];let q=null;
   for(const d of days){const p=planOf(d);if(!p||p.c==='rest'||!past(d))continue;
-    plan++;const ok=isDone(d);if(ok)done++;else miss.push((p.c==='run'?(p.race?'המרוץ':p.q?'אימון האיכות':p.chip):p.c==='mt'?nameOf(p):p.c==='a'||p.c==='b'?'כוח '+codeOf(p)[1]:nameOf(p))+' ('+DAYS[d.getDay()]+')');
+    plan++;const ok=isDone(d);if(ok)done++;else miss.push((p.c==='run'?(p.race?'המרוץ':p.q?'אימון האיכות':p.chip):p.c==='mt'?nameOf(p):p.c==='a'||p.c==='b'?'כוח '+codeOf(p)[1]:nameOf(p))+' ('+(liftPart(d)?'חלקי, ':'')+DAYS[d.getDay()]+')');
     if(p.c==='a'||p.c==='b'){sp++;if(ok)sd++}
     if(p.q)q={p,ok,d};if(p.also){plan++;if(alsoDone(d,p))done++;else miss.push(p.also.t+' ('+DAYS[d.getDay()]+')')}}
   const T=[],G=[],M=[];
