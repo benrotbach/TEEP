@@ -38,7 +38,7 @@ main a.go{color:var(--ink-d)}
 @media (max-width:760px){.go{width:100%}}
 </style>
 <script>/* accessibility.html?only = no way into the app, like about.html?only */
-if(new URLSearchParams(location.search).has("only"))addEventListener("DOMContentLoaded",()=>{document.querySelector(".logo").href="about.html?only"})</script>
+if(new URLSearchParams(location.search).has("only"))addEventListener("DOMContentLoaded",()=>{document.querySelector(".logo").href="about.html?only";document.querySelectorAll("[data-doc]").forEach(a=>{a.href+="?only"})})</script>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="./" aria-label="TEEP, חזרה לאפליקציה">TEEP</a><h1>הצהרת נגישות</h1><p>עודכנה ב־<span class="n">20.12.2026</span></p></div></header>
@@ -63,8 +63,9 @@ if(new URLSearchParams(location.search).has("only"))addEventListener("DOMContent
 </ul></section>
 <section><h2>מה רואים בסרטון</h2><p>סרטון של <span class="n">25</span> שניות עם מוזיקה ובלי דיבור. האותיות של האפליקציה הן הדמויות: R רצה, B גדולה וכבדה, ו־MT היא הענף הנוסף. B ו־MT נוחתות על R ומועכות אותה, ואז R בועטת בהן וכל אות עוברת ליום שלה בשבוע. אחר כך רואים שבוע אימונים ומסך של תרגיל סקוואט מתוך האפליקציה.</p>
 <p>הטקסט שמופיע: "רצים. מרימים. ועוד ענף. הכול בבת אחת? הכול משתלב. כל אימון ביום הנכון. TEEP משלבת את כל הענפים שלך. בעומס מבוקר. מחר לחימה? היום סט אחד פחות. דוחפת אותך קדימה." ובסוף הלוגו TEEP והסיסמה <span class="n" lang="en">PUSH FORWARD</span>.</p></section>
-<section><h2>מצאתם בעיה?</h2><p>כתבו בטופס באיזה מסך זה קרה, מה ניסיתם לעשות, ובאיזה מכשיר, דפדפן או קורא מסך השתמשתם. אם תרצו תשובה, השאירו גם דרך לחזור אליכם. אם משהו באתר לא נגיש לכם, אפשר לבקש באותו טופס את המידע בדרך אחרת.</p>
+<section><h2>מצאתם בעיה?</h2><p>כתבו אל <a class="n" href="mailto:accessibility@teepapp.com">accessibility@teepapp.com</a> או בטופס: באיזה מסך זה קרה, מה ניסיתם לעשות, ובאיזה מכשיר, דפדפן או קורא מסך השתמשתם. בטופס, השאירו גם דרך לחזור אליכם אם תרצו תשובה. אם משהו באתר לא נגיש לכם, אפשר לבקש באותה דרך את המידע בצורה אחרת.</p>
 <a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSf2tFCiIrXTODJjBP2o27vb8rFIO976f8t9OnB0MIumNJAQyQ/viewform" target="_blank" rel="noopener noreferrer">דיווח על בעיית נגישות (נפתח בחלון חדש)</a></section>
+<section><p><a data-doc href="privacy.html">פרטיות ותנאי שימוש</a></p></section>
 </div></main>
 </body>
 </html>

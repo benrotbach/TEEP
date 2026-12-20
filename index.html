@@ -198,7 +198,7 @@ dialog summary:focus-visible,.ab-acc a:focus-visible{outline-offset:-4px}@media 
 #welcome .wl-w{display:grid;grid-template-columns:repeat(7,1fr);border-block:1px solid var(--line-d);margin:32px 0}
 #welcome .wl-w span{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0;font-size:13px;color:var(--muted-d)}#welcome .wl-w b{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,5vw,44px);line-height:1;direction:ltr;color:var(--ink-d)}#welcome .wl-w .q b{color:var(--accent)}#welcome .wl-w .o b{opacity:.4}
 #welcome .wl-b{display:flex;flex-wrap:wrap;gap:12px}#welcome .wl-d{display:flex;align-items:center;justify-content:center;height:64px;padding:0 20px;color:var(--ink-d);font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:5px}
-#welcome .wl-n{font-size:14px;line-height:1.55;color:var(--muted-d);margin-top:20px}#welcome .wl-i button{min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}#welcome .wl-n button+button{margin-inline-start:12px}#welcome .wl-n a{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:12px;color:var(--ink-d);font-weight:600;text-decoration:underline;text-underline-offset:4px}.end a{font-family:var(--f-he);font-size:14px;letter-spacing:0;color:var(--ink);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}.ab-acc{border-top:1px solid var(--line)}.ab-acc a{display:flex;align-items:center;min-height:52px;padding:0 20px;font-weight:700;font-size:17px;color:var(--ink);text-underline-offset:4px}#welcome .wl-n button{min-height:44px;padding:0 4px;color:var(--ink-d);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#welcome .wl-n{font-size:14px;line-height:1.55;color:var(--muted-d);margin-top:20px}#welcome .wl-i button{min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}#welcome .wl-n button+button{margin-inline-start:12px}#welcome .wl-n a{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:12px;color:var(--ink-d);font-weight:600;text-decoration:underline;text-underline-offset:4px}.end .end-l{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;padding:0 12px}.end a{font-family:var(--f-he);font-size:14px;letter-spacing:0;color:var(--ink);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}#fbDlg .fb-n a{color:var(--ink);font-weight:700;text-underline-offset:4px;padding:4px 0}.ab-acc{border-top:1px solid var(--line)}.ab-acc a{display:flex;align-items:center;min-height:52px;padding:0 20px;font-weight:700;font-size:17px;color:var(--ink);text-underline-offset:4px}#welcome .wl-n button{min-height:44px;padding:0 4px;color:var(--ink-d);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var(--bg)}.bar:has(~#welcome:not([hidden])) .status{display:none}
 @media (max-width:760px){#welcome .wl-b>*{width:100%}}
 #brkDlg .go,#resDlg .go{height:50px;background:var(--ink);color:var(--accent);font-size:16px;font-weight:800;border:0}
@@ -568,6 +568,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
   <details id="abAnd"><summary>התקנה באנדרואיד</summary><ol><li>פותחים את האתר ב־Chrome.</li><li>לוחצים על שלוש הנקודות ובוחרים "הוספה למסך הבית" או "התקנת האפליקציה".</li></ol></details>
   <details><summary>פרטיות</summary><div class="tx"><p>התוכנית, היומן, הדופק והפציעות נשמרים רק במכשיר שלך. אין הרשמה, אין מעקב, ואף אחד אחר לא רואה אותם, גם לא מי שבנה את TEEP.</p><p>האתר מתארח ב־GitHub. כמו בכל אתר, GitHub רואה את כתובת ה־IP של מי שנכנס.</p><p>הצד השני: אם המכשיר אבד או שהנתונים בדפדפן נמחקו, אי אפשר לשחזר בלי גיבוי. קובץ הגיבוי מכיל גם דופק ופציעות, אז שומרים אותו במקום פרטי.</p></div></details>
   <details><summary>לא ייעוץ רפואי</summary><div class="tx"><p>TEEP מציעה אימונים לפי כללים כלליים. היא לא מכירה את המצב הרפואי שלך ולא מחליפה רופא או מאמן.</p><p>כאב בחזה, סחרחורת, קוצר נשימה לא רגיל או כאב שמחמיר: עוצרים ופונים לרופא. עם מחלה, פציעה, היריון או אחרי תקופה ארוכה בלי אימונים, מתייעצים עם רופא לפני שמתחילים.</p></div></details>
+  <p class="ab-acc" data-acc hidden><a href="privacy.html">פרטיות ותנאי שימוש</a></p>
   <p class="ab-acc" data-acc hidden><a href="accessibility.html">הצהרת נגישות</a></p>
   <div class="del" id="abDel"></div>
 </dialog>
@@ -577,7 +578,8 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
     <p class="fb-t"><b>פרטים על המכשיר</b><span id="fbTech"></span></p>
     <a class="fb-go" id="fbGo" target="_blank" rel="noopener noreferrer">להעתיק את הפרטים ולפתוח את הטופס</a>
     <p class="fb-n" id="fbMsg" role="status">בטופס מדביקים את פרטי המכשיר בסוף המשוב. זה עוזר למצוא תקלות, אבל לא חובה.</p>
-    <p class="fb-n">הטופס נפתח ב־Google Forms. האפליקציה לא שולחת את התוכנית, היומן או הדופק. נשלח רק מה שכותבים בטופס.</p></div>
+    <p class="fb-n">הטופס נפתח ב־Google Forms. האפליקציה לא שולחת את התוכנית, היומן או הדופק. נשלח רק מה שכותבים בטופס, ועדיף בלי מידע רפואי או פרטים אישיים.</p>
+    <p class="fb-n">מעדיפים מייל? <a class="n" href="mailto:support@teepapp.com">support@teepapp.com</a></p></div>
 </dialog>
 <dialog id="edDlg" aria-labelledby="edT">
   <div class="hd"><h2 id="edT">עריכת התוכנית</h2><button type="button" class="x" id="edX" aria-label="סגור">✕</button></div>
@@ -607,7 +609,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
       <div class="wl-w" role="img" aria-label="שבוע לדוגמה: ריצות, כוח, ענף נוסף ומנוחה"><span>א׳<b>A</b></span><span>ב׳<b>R</b></span><span>ג׳<b>MT</b></span><span>ד׳<b>B</b></span><span>ה׳<b>MT</b></span><span class="q">ו׳<b>R</b></span><span class="o">ש׳<b>—</b></span></div>
       <p class="wl-i" id="wlIos" hidden>באייפון: קודם מוסיפים את TEEP למסך הבית, ורק אז בונים תוכנית. <button type="button" id="wlHow">איך עושים את זה?</button></p>
       <div class="wl-b"><button type="button" class="pri" id="wlNew">לבנות תוכנית שלי</button><a class="wl-d" href="about.html">מה זה TEEP?</a></div>
-      <p class="wl-n">בלי הרשמה. הנתונים נשמרים רק במכשיר הזה. האימונים הם הצעה ולא ייעוץ רפואי.<br><button type="button" id="wlRes">יש לי גיבוי, לשחזר אותו</button> <button type="button" id="wlAb">התקנה ופרטיות</button> <button type="button" id="wlFb" hidden>שליחת משוב</button> <a data-acc href="accessibility.html" hidden>הצהרת נגישות</a></p>
+      <p class="wl-n">בלי הרשמה. הנתונים נשמרים רק במכשיר הזה. האימונים הם הצעה ולא ייעוץ רפואי.<br><button type="button" id="wlRes">יש לי גיבוי, לשחזר אותו</button> <button type="button" id="wlAb">התקנה ופרטיות</button> <button type="button" id="wlFb" hidden>שליחת משוב</button> <a data-acc href="accessibility.html" hidden>הצהרת נגישות</a> <a data-acc href="privacy.html" hidden>פרטיות ותנאי שימוש</a></p>
     </section>
     <div id="appTop" hidden>
       <div id="bakNote" role="status" hidden></div>
@@ -685,7 +687,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
           <p class="foot" id="foot"></p>
         </div>
       </section>
-      <footer class="end"><span>TEEP</span><a data-acc href="accessibility.html" hidden>הצהרת נגישות</a><span id="endRange"></span></footer>
+      <footer class="end"><span>TEEP</span><span class="end-l"><a data-acc href="accessibility.html" hidden>הצהרת נגישות</a><a data-acc href="privacy.html" hidden>פרטיות ותנאי שימוש</a></span><span id="endRange"></span></footer>
     </div>
   </div>
 </div>
@@ -3225,7 +3227,7 @@ $('wlNew').addEventListener('click',()=>{if(F&&!C){screen('setup');if(!(history.
 $('setBack').addEventListener('click',backSetup);
 {const dg=$('abDlg'),box=$('abDel');
   const ask=()=>{box.hidden=!OWN||!C;box.innerHTML='<button type="button" id="abAsk">למחוק את כל הנתונים שלי</button>';$('abAsk').addEventListener('click',()=>{
-    box.innerHTML='<p><b>למחוק הכול?</b> התוכנית, היומן וההגדרות יימחקו מהמכשיר הזה. אי אפשר לבטל.</p><button type="button" id="abBak">להוריד קודם גיבוי</button><button type="button" class="yes" id="abYes">למחוק הכול</button><button type="button" id="abNo">ביטול</button>';
+    box.innerHTML='<p><b>למחוק הכול?</b> התוכנית, היומן וההגדרות יימחקו מהמכשיר הזה. אי אפשר לבטל. קובצי גיבוי שהורדת לא נמחקים.</p><button type="button" id="abBak">להוריד קודם גיבוי</button><button type="button" class="yes" id="abYes">למחוק הכול</button><button type="button" id="abNo">ביטול</button>';
     box.scrollIntoView({block:'nearest'});$('abNo').focus();
     $('abBak').addEventListener('click',e=>{const b=e.target;saveBackup().then(()=>{b.textContent='הגיבוי נשמר ✓'}).catch(()=>{b.textContent='הגיבוי לא נשמר. לנסות שוב'})});
     $('abNo').addEventListener('click',ask);

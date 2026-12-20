@@ -77,8 +77,9 @@ const GENERIC = [
 for (const f of files.filter(f => !f.startsWith('.github/'))) {
   const t = read(f);
   for (const [name, re] of GENERIC) {
-    const hits = t.match(re);
-    if (hits) fail(`${f}: looks like a ${name} (${hits.length} match${hits.length > 1 ? 'es' : ''})`);
+    // the three public contact addresses of the site are meant to be seen
+    const hits = (t.match(re) || []).filter(h => !/^(support|accessibility|privacy)@teepapp\.com$/.test(h));
+    if (hits.length) fail(`${f}: looks like a ${name} (${hits.length} match${hits.length > 1 ? 'es' : ''})`);
   }
 }
 ok(`generic secret scan: ${files.length} text files`);
@@ -99,9 +100,9 @@ if (!patterns.length) {
     const word = new RegExp(`^[${LETTER}\\s]+$`).test(p);
     const re = new RegExp(word ? `(?<![${LETTER}])${esc(p)}(?![${LETTER}])` : esc(p), 'g');
     for (const f of files) {
-      // The portfolio pages (Hebrew and English) may show the author's name: a pattern that sits inside its
-      // <meta name="author"> is allowed in those two files only. Everything else still fails.
-      if (['case-study.html', 'case-study-en.html'].includes(f) && authorOf(read(f)).includes(p)) continue;
+      // The portfolio pages (Hebrew and English) and the privacy page may show the owner's name: a pattern that sits inside its
+      // <meta name="author"> is allowed in those three files only. Everything else still fails.
+      if (['case-study.html', 'case-study-en.html', 'privacy.html'].includes(f) && authorOf(read(f)).includes(p)) continue;
       const n = (read(f).match(re) || []).length;
       if (n) fail(`${f}: contains personal pattern #${i + 1} (${n}x)`);
     }

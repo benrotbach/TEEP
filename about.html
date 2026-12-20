@@ -57,7 +57,7 @@ h2{font-weight:900;font-size:clamp(30px,4.2vw,46px);line-height:1.12;margin:6px 
 .only .go,.only .end h2,.only .end ol{display:none}.only .end{padding:32px 0}.only .end .sm{margin-top:0}
 </style>
 <script>/* about.html?only = the page alone, with no way into the app */
-if(new URLSearchParams(location.search).has("only"))document.documentElement.classList.add("only");addEventListener("DOMContentLoaded",()=>{if(document.documentElement.classList.contains("only")){document.querySelectorAll(".go,.end ol,.end h2").forEach(e=>e.remove());document.getElementById("acc").href="accessibility.html?only"}})</script>
+if(new URLSearchParams(location.search).has("only"))document.documentElement.classList.add("only");addEventListener("DOMContentLoaded",()=>{if(document.documentElement.classList.contains("only")){document.querySelectorAll(".go,.end ol,.end h2").forEach(e=>e.remove());document.querySelectorAll("[data-doc]").forEach(a=>{a.href+="?only"})}})</script>
 </head>
 <body>
 <main>
@@ -104,7 +104,7 @@ if(new URLSearchParams(location.search).has("only"))document.documentElement.cla
     <li><b>מקבלים שבוע ומתאמנים</b><span>אחרי כל אימון מסמנים מה עשיתם.</span></li>
   </ol>
   <a class="go" href="./">לבנות תוכנית</a>
-  <p class="sm">בחינם ובלי הרשמה. הנתונים נשמרים רק במכשיר שלכם. הצילומים בדף הם עם נתונים לדוגמה. האימונים הם הצעה ולא ייעוץ רפואי.<br><a id="acc" href="accessibility.html">הצהרת נגישות</a></p>
+  <p class="sm">בחינם ובלי הרשמה. הנתונים נשמרים רק במכשיר שלכם. הצילומים בדף הם עם נתונים לדוגמה. האימונים הם הצעה ולא ייעוץ רפואי.<br><a data-doc href="accessibility.html">הצהרת נגישות</a> · <a data-doc href="privacy.html">פרטיות ותנאי שימוש</a></p>
 </div></section>
 </main>
 </body>
