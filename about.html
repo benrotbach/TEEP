@@ -52,12 +52,12 @@ h2{font-weight:900;font-size:clamp(30px,4.2vw,46px);line-height:1.12;margin:6px 
 .end{padding:clamp(56px,8vw,96px) 0;border-top:8px solid var(--accent)}
 .end ol{list-style:none;margin:24px 0 32px;max-width:36em}
 .end li{padding:16px 0;border-top:1px solid var(--line-d)}.end li b{display:block;font-size:20px}.end li span{color:var(--muted-d)}
-.end .sm{color:var(--muted-d);font-size:15px;margin-top:24px;max-width:40em}
+.end .sm a{color:var(--ink-d);text-underline-offset:4px;display:inline-block;padding:6px 0}.end .sm{color:var(--muted-d);font-size:15px;margin-top:24px;max-width:40em}
 @media (max-width:760px){.hero .wrap,.ft .wrap{grid-template-columns:1fr}.go{width:100%}}
 .only .go,.only .end h2,.only .end ol{display:none}.only .end{padding:32px 0}.only .end .sm{margin-top:0}
 </style>
 <script>/* about.html?only = the page alone, with no way into the app */
-if(new URLSearchParams(location.search).has("only"))document.documentElement.classList.add("only");addEventListener("DOMContentLoaded",()=>{if(document.documentElement.classList.contains("only"))document.querySelectorAll(".go,.end ol,.end h2").forEach(e=>e.remove())})</script>
+if(new URLSearchParams(location.search).has("only"))document.documentElement.classList.add("only");addEventListener("DOMContentLoaded",()=>{if(document.documentElement.classList.contains("only")){document.querySelectorAll(".go,.end ol,.end h2").forEach(e=>e.remove());document.getElementById("acc").href="accessibility.html?only"}})</script>
 </head>
 <body>
 <main>
@@ -104,7 +104,7 @@ if(new URLSearchParams(location.search).has("only"))document.documentElement.cla
     <li><b>מקבלים שבוע ומתאמנים</b><span>אחרי כל אימון מסמנים מה עשיתם.</span></li>
   </ol>
   <a class="go" href="./">לבנות תוכנית</a>
-  <p class="sm">בחינם ובלי הרשמה. הנתונים נשמרים רק במכשיר שלכם. הצילומים בדף הם עם נתונים לדוגמה. האימונים הם הצעה ולא ייעוץ רפואי.</p>
+  <p class="sm">בחינם ובלי הרשמה. הנתונים נשמרים רק במכשיר שלכם. הצילומים בדף הם עם נתונים לדוגמה. האימונים הם הצעה ולא ייעוץ רפואי.<br><a id="acc" href="accessibility.html">הצהרת נגישות</a></p>
 </div></section>
 </main>
 </body>

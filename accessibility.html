@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>הצהרת נגישות · TEEP</title>
+<meta name="theme-color" content="#0D0C0A">
+<meta name="description" content="מה נגיש ב־TEEP, מה עדיין לא, ואיך מדווחים על בעיית נגישות.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+/* fonts served from this site (SIL Open Font License, see fonts/) */
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:700 900;font-display:swap;src:url(fonts/big-shoulders-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/heebo-hebrew.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/heebo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+:root{--bg:#0D0C0A;--ink-d:#EFEBE0;--paper:#F1EFE8;--ink:#0D0C0A;--muted:#5F5B52;--line:#D4CFC4;--accent:#D7FF2E}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:"Heebo",system-ui,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:800px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}header :focus-visible{outline-color:var(--accent)}
+header{background:var(--bg);color:var(--ink-d);padding:24px 0 40px;border-bottom:8px solid var(--accent)}
+header .logo{font-family:"Big Shoulders Display","Heebo",sans-serif;font-weight:900;font-size:32px;line-height:1;color:var(--ink-d);display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+h1{font-weight:900;font-size:clamp(34px,5.4vw,52px);line-height:1.1;margin:24px 0 12px}
+main{padding:40px 0 64px}
+section+section{margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
+h2{font-weight:900;font-size:26px;line-height:1.2;margin-bottom:10px}
+p+p,ul+p{margin-top:10px}
+ul{padding-inline-start:22px}li{margin-top:6px}
+main a{color:var(--ink);font-weight:700;text-underline-offset:4px}
+.go{text-align:center;display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 28px;margin-top:18px;background:var(--bg);color:var(--ink-d);text-decoration:none;width:fit-content}
+main a.go{color:var(--ink-d)}
+.n{direction:ltr;unicode-bidi:isolate;display:inline-block}
+@media (max-width:760px){.go{width:100%}}
+</style>
+<script>/* accessibility.html?only = no way into the app, like about.html?only */
+if(new URLSearchParams(location.search).has("only"))addEventListener("DOMContentLoaded",()=>{document.querySelector(".logo").href="about.html?only"})</script>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="./" aria-label="TEEP, חזרה לאפליקציה">TEEP</a><h1>הצהרת נגישות</h1><p>עודכנה ב־<span class="n">20.12.2026</span></p></div></header>
+<main><div class="wrap">
+<section><p>TEEP אמורה לעבוד לכולם, גם למי שמשתמש בקורא מסך, במקלדת בלבד או בהגדלה. ההתאמות נעשו לפי ההנחיות של תקן ישראלי <span class="n">5568</span>, שמבוסס על <span class="n">WCAG 2.0</span>, ברמה <span class="n">AA</span>.</p>
+<p>הבדיקה נעשתה על ידי מי שבנה את האתר, בדפדפן Chrome, ולא על ידי מורשה נגישות. לכן ייתכן שנשארו בעיות שלא מצאנו. אם נתקלתם באחת, נשמח לדעת ולתקן.</p></section>
+<section><h2>מה הותאם</h2><ul>
+<li>אפשר להפעיל את האתר במקלדת: Tab כדי לעבור, Enter או רווח כדי לבחור, Esc כדי לסגור חלון. המקום שבו נמצאים מסומן במסגרת.</li>
+<li>לכפתורים, לשדות ולתמונות יש שם שקורא מסך יכול להקריא.</li>
+<li>לכל גרף יש גם תיאור במילים, עם כל הנתונים. במקלדת עוברים בין הנקודות בחצים ימינה ושמאלה.</li>
+<li>הניגודיות בין הטקסט לרקע נבדקה בכל המסכים הראשיים.</li>
+<li>אפשר להגדיל את התצוגה עד <span class="n">400%</span> בלי גלילה לצדדים.</li>
+<li>סוגי האימונים מסומנים באותיות ובצורות, ולא רק בצבע.</li>
+<li>מי שביקש במכשיר להפחית תנועה לא יראה אנימציות באפליקציה.</li>
+<li>סוף המנוחה במצב חדר כושר מוצג על המסך, מושמע בצליל ונשלח לקורא המסך.</li>
+</ul></section>
+<section><h2>מה עדיין לא נגיש לגמרי</h2><ul>
+<li>לא נעשתה עדיין בדיקה מלאה עם קוראי מסך כמו VoiceOver, TalkBack ו־NVDA.</li>
+<li>כשהמסך של הטלפון נעול, אין התראה על סוף המנוחה. האפליקציה מבקשת מהמסך להישאר דולק בזמן האימון.</li>
+<li>טופס המשוב נמצא ב־Google Forms, והנגישות שלו תלויה ב־Google.</li>
+<li>בסרטון התדמית אין קריינות. התיאור שלו כתוב כאן למטה.</li>
+</ul></section>
+<section><h2>מה רואים בסרטון</h2><p>סרטון של <span class="n">25</span> שניות עם מוזיקה ובלי דיבור. האותיות של האפליקציה הן הדמויות: R רצה, B גדולה וכבדה, ו־MT היא הענף הנוסף. B ו־MT נוחתות על R ומועכות אותה, ואז R בועטת בהן וכל אות עוברת ליום שלה בשבוע. אחר כך רואים שבוע אימונים ומסך של תרגיל סקוואט מתוך האפליקציה.</p>
+<p>הטקסט שמופיע: "רצים. מרימים. ועוד ענף. הכול בבת אחת? הכול משתלב. כל אימון ביום הנכון. TEEP משלבת את כל הענפים שלך. בעומס מבוקר. מחר לחימה? היום סט אחד פחות. דוחפת אותך קדימה." ובסוף הלוגו TEEP והסיסמה <span class="n" lang="en">PUSH FORWARD</span>.</p></section>
+<section><h2>מצאתם בעיה?</h2><p>כתבו בטופס באיזה מסך זה קרה, מה ניסיתם לעשות, ובאיזה מכשיר, דפדפן או קורא מסך השתמשתם. אם תרצו תשובה, השאירו גם דרך לחזור אליכם. אם משהו באתר לא נגיש לכם, אפשר לבקש באותו טופס את המידע בדרך אחרת.</p>
+<a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSf2tFCiIrXTODJjBP2o27vb8rFIO976f8t9OnB0MIumNJAQyQ/viewform" target="_blank" rel="noopener noreferrer">דיווח על בעיית נגישות (נפתח בחלון חדש)</a></section>
+</div></main>
+</body>
+</html>

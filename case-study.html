@@ -40,7 +40,7 @@
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--paper);color:var(--ink);font-family:var(--f-he);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-he);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip;overflow-wrap:break-word}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 ul,ol{list-style:none}
@@ -48,6 +48,7 @@ ul,ol{list-style:none}
 .mono{font-family:var(--f-mono)}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.gifx summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}.foot a{font-family:var(--f-he);color:inherit;text-underline-offset:4px;display:inline-block;padding:4px 0}
 .light :focus-visible{outline-color:var(--ink)}
 
 /* top bar */
@@ -472,7 +473,7 @@ ul,ol{list-style:none}
         <p>מוזיקה: <span class="n">Sports Highlights, Ahjay Stelino (Mixkit)</span>.</p>
       </div>
     </div>
-    <div class="gif browser"><div class="bar"><i></i><i></i><i></i><span>teepapp.com</span></div><img src="screenshots/demo.gif" width="800" height="500" loading="lazy" alt="הדגמה מונפשת: בחירת יום, שלבים לשעון, הצעת משקל, סיכום שבועי, המאמן, ההתקדמות וייצוא ליומן"></div>
+    <details class="gifx" open><summary>הדגמה מונפשת (לחיצה מסתירה אותה)</summary><div class="gif browser"><div class="bar"><i></i><i></i><i></i><span>teepapp.com</span></div><img src="screenshots/demo.gif" width="800" height="500" loading="lazy" alt="הדגמה מונפשת: בחירת יום, שלבים לשעון, הצעת משקל, סיכום שבועי, המאמן, ההתקדמות וייצוא ליומן"></div></details>
   </div>
 </section>
 
@@ -481,7 +482,7 @@ ul,ol{list-style:none}
     <p class="slogan">PUSH FORWARD.</p>
     <p>הדמו פתוח לכולם, בלי הרשמה, עם שמונה שבועות של נתונים בדויים.</p>
     <div class="cta"><a class="go" href="./?demo">לנסות את TEEP</a><a href="https://github.com/benrotbach/TEEP">הקוד ב־GitHub</a></div>
-    <div class="foot"><span>TEEP · בן רוטבך</span><span class="n">Ben Rotbach · 2026</span></div>
+    <div class="foot"><span>TEEP · בן רוטבך</span><a href="accessibility.html">הצהרת נגישות</a><span class="n">Ben Rotbach · 2026</span></div>
   </div>
 </section>
 </main>

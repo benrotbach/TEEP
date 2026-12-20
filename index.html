@@ -139,7 +139,8 @@ button:active:not(:disabled){transform:scale(.97)}
 button:disabled{opacity:.5;cursor:default}
 input,select,textarea{font-size:16px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.zone-light :focus-visible{outline-color:var(--ink)}
+.zone-light :focus-visible,dialog:not(#menuDlg) :focus-visible,.week-band :focus-visible{outline-color:var(--ink)}
+dialog summary:focus-visible,.ab-acc a:focus-visible{outline-offset:-4px}@media (min-width:1100px){.jump :focus-visible{outline-color:var(--ink)}}
 .n{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .mono{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;font-feature-settings:"zero" 1;font-variant-numeric:tabular-nums}
 .wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
@@ -160,7 +161,7 @@ input,select,textarea{font-size:16px}
 .status button{border:1px solid var(--line-d-strong);padding:2px 10px;font-size:12px;color:var(--ink-d)}
 #stFile{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#fileMsg{color:var(--accent)}.bar .brand{flex:none}#fileMsg.bad{color:var(--muted-d)}
 .panel .src{font-size:12px;color:var(--muted-d)}
-#stFile #howBtn{border:0;padding:2px 0;text-decoration:underline;text-underline-offset:3px;color:var(--muted-d);background:none}
+#stFile #howBtn{border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;color:var(--muted-d);background:none}
 #brkDlg,#resDlg{margin:auto;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:0;width:min(560px,calc(100vw - 32px));max-height:min(88vh,800px);overflow:auto;font-family:var(--f-he);letter-spacing:0;color-scheme:light}
 #brkDlg::backdrop,#resDlg::backdrop{background:rgba(13,12,10,.62)}
 #brkDlg .hd,#resDlg .hd{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:1}
@@ -197,7 +198,7 @@ input,select,textarea{font-size:16px}
 #welcome .wl-w{display:grid;grid-template-columns:repeat(7,1fr);border-block:1px solid var(--line-d);margin:32px 0}
 #welcome .wl-w span{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0;font-size:13px;color:var(--muted-d)}#welcome .wl-w b{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,5vw,44px);line-height:1;direction:ltr;color:var(--ink-d)}#welcome .wl-w .q b{color:var(--accent)}#welcome .wl-w .o b{opacity:.4}
 #welcome .wl-b{display:flex;flex-wrap:wrap;gap:12px}#welcome .wl-d{display:flex;align-items:center;justify-content:center;height:64px;padding:0 20px;color:var(--ink-d);font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:5px}
-#welcome .wl-n{font-size:14px;line-height:1.55;color:var(--muted-d);margin-top:20px}#welcome .wl-i button{min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}#welcome .wl-n button+button{margin-inline-start:12px}#welcome .wl-n button{min-height:44px;padding:0 4px;color:var(--ink-d);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#welcome .wl-n{font-size:14px;line-height:1.55;color:var(--muted-d);margin-top:20px}#welcome .wl-i button{min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}#welcome .wl-n button+button{margin-inline-start:12px}#welcome .wl-n a{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:12px;color:var(--ink-d);font-weight:600;text-decoration:underline;text-underline-offset:4px}.end a{font-family:var(--f-he);font-size:14px;letter-spacing:0;color:var(--ink);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}.ab-acc{border-top:1px solid var(--line)}.ab-acc a{display:flex;align-items:center;min-height:52px;padding:0 20px;font-weight:700;font-size:17px;color:var(--ink);text-underline-offset:4px}#welcome .wl-n button{min-height:44px;padding:0 4px;color:var(--ink-d);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var(--bg)}.bar:has(~#welcome:not([hidden])) .status{display:none}
 @media (max-width:760px){#welcome .wl-b>*{width:100%}}
 #brkDlg .go,#resDlg .go{height:50px;background:var(--ink);color:var(--accent);font-size:16px;font-weight:800;border:0}
@@ -303,7 +304,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
 .amS{display:flex;align-items:center;gap:12px}
 .panel .lab{font-family:var(--f-he);font-size:12px;letter-spacing:.06em;color:var(--muted-d)}
 .panel input{width:5.2em;height:40px;background:transparent;border:0;border-bottom:1px solid var(--line-d-strong);color:var(--ink-d);font-family:var(--f-mono);font-size:18px;text-align:center}
-.panel input:focus{border-color:var(--accent);outline:none}
+.panel input:focus{border-color:var(--accent)}
 .panel .seg{display:flex;border:1px solid var(--line-d-strong)}
 .panel .seg button{height:44px;padding:0 12px;font-size:14px;color:var(--ink-d);border-inline-start:1px solid var(--line-d-strong)}
 .panel .seg button:first-child{border-inline-start:0}
@@ -384,7 +385,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
 @media(hover:hover) and (pointer:fine){.presets button:hover{background:var(--ink);color:var(--paper)}}
 .ask{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
 .ask .q-mark{font-family:var(--f-display);font-weight:900;font-size:48px;line-height:1;color:var(--on-accent);background:var(--accent);width:68px;height:68px;display:flex;align-items:center;justify-content:center;direction:ltr}
-.ask input{background:transparent;border:0;border-bottom:2px solid var(--ink);height:68px;font-size:26px;font-weight:500;outline:none;letter-spacing:-.01em;color:var(--ink)}
+.ask input{background:transparent;border:0;border-bottom:2px solid var(--ink);height:68px;font-size:26px;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
 .ask input::placeholder{color:var(--muted)}
 .ask input:focus{border-color:var(--accent)}
 .ask button{height:68px;padding:0 44px;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:22px;letter-spacing:-.01em}
@@ -567,6 +568,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
   <details id="abAnd"><summary>התקנה באנדרואיד</summary><ol><li>פותחים את האתר ב־Chrome.</li><li>לוחצים על שלוש הנקודות ובוחרים "הוספה למסך הבית" או "התקנת האפליקציה".</li></ol></details>
   <details><summary>פרטיות</summary><div class="tx"><p>התוכנית, היומן, הדופק והפציעות נשמרים רק במכשיר שלך. אין הרשמה, אין מעקב, ואף אחד אחר לא רואה אותם, גם לא מי שבנה את TEEP.</p><p>האתר מתארח ב־GitHub. כמו בכל אתר, GitHub רואה את כתובת ה־IP של מי שנכנס.</p><p>הצד השני: אם המכשיר אבד או שהנתונים בדפדפן נמחקו, אי אפשר לשחזר בלי גיבוי. קובץ הגיבוי מכיל גם דופק ופציעות, אז שומרים אותו במקום פרטי.</p></div></details>
   <details><summary>לא ייעוץ רפואי</summary><div class="tx"><p>TEEP מציעה אימונים לפי כללים כלליים. היא לא מכירה את המצב הרפואי שלך ולא מחליפה רופא או מאמן.</p><p>כאב בחזה, סחרחורת, קוצר נשימה לא רגיל או כאב שמחמיר: עוצרים ופונים לרופא. עם מחלה, פציעה, היריון או אחרי תקופה ארוכה בלי אימונים, מתייעצים עם רופא לפני שמתחילים.</p></div></details>
+  <p class="ab-acc" data-acc hidden><a href="accessibility.html">הצהרת נגישות</a></p>
   <div class="del" id="abDel"></div>
 </dialog>
 <dialog id="fbDlg" aria-labelledby="fbT">
@@ -605,7 +607,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
       <div class="wl-w" role="img" aria-label="שבוע לדוגמה: ריצות, כוח, ענף נוסף ומנוחה"><span>א׳<b>A</b></span><span>ב׳<b>R</b></span><span>ג׳<b>MT</b></span><span>ד׳<b>B</b></span><span>ה׳<b>MT</b></span><span class="q">ו׳<b>R</b></span><span class="o">ש׳<b>—</b></span></div>
       <p class="wl-i" id="wlIos" hidden>באייפון: קודם מוסיפים את TEEP למסך הבית, ורק אז בונים תוכנית. <button type="button" id="wlHow">איך עושים את זה?</button></p>
       <div class="wl-b"><button type="button" class="pri" id="wlNew">לבנות תוכנית שלי</button><a class="wl-d" href="about.html">מה זה TEEP?</a></div>
-      <p class="wl-n">בלי הרשמה. הנתונים נשמרים רק במכשיר הזה. האימונים הם הצעה ולא ייעוץ רפואי.<br><button type="button" id="wlRes">יש לי גיבוי, לשחזר אותו</button> <button type="button" id="wlAb">התקנה ופרטיות</button> <button type="button" id="wlFb" hidden>שליחת משוב</button></p>
+      <p class="wl-n">בלי הרשמה. הנתונים נשמרים רק במכשיר הזה. האימונים הם הצעה ולא ייעוץ רפואי.<br><button type="button" id="wlRes">יש לי גיבוי, לשחזר אותו</button> <button type="button" id="wlAb">התקנה ופרטיות</button> <button type="button" id="wlFb" hidden>שליחת משוב</button> <a data-acc href="accessibility.html" hidden>הצהרת נגישות</a></p>
     </section>
     <div id="appTop" hidden>
       <div id="bakNote" role="status" hidden></div>
@@ -629,6 +631,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
 </div>
 
 <div id="gym" hidden role="dialog" aria-modal="true" aria-label="מצב חדר כושר"></div>
+<div id="gSay" class="sr" role="status"></div>
 <div id="app" hidden>
   <nav class="jump" id="jump" aria-label="קיצורי דרך"><span class="j-h">קיצורי דרך</span><button type="button" data-nav="today"><span class="j-n">01</span><span>היום</span></button><button type="button" data-nav="week"><span class="j-n">02</span><span>השבוע</span></button><button type="button" data-nav="coach"><span class="j-n">03</span><span>המאמן</span></button><button type="button" data-nav="prog"><span class="j-n" data-own="03">04</span><span>ההתקדמות</span></button><button type="button" data-nav="runs"><span class="j-n" data-own="04">05</span><span>הריצות</span></button><button type="button" class="j-d" data-nav="rules"><span class="j-n" data-own="05">06</span><span>הכללים</span></button><span class="j-ask" id="jAsk"><button type="button" data-ask="0">נתח את האימון האחרון</button><button type="button" data-ask="3">סכם לי את השבוע</button></span></nav>
   <div class="week-band" data-nav-t="week"><div class="wrap"><div class="sec-h"><b>השבוע</b><span>02</span></div></div></div>
@@ -682,7 +685,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
           <p class="foot" id="foot"></p>
         </div>
       </section>
-      <footer class="end"><span>TEEP</span><span id="endRange"></span></footer>
+      <footer class="end"><span>TEEP</span><a data-acc href="accessibility.html" hidden>הצהרת נגישות</a><span id="endRange"></span></footer>
     </div>
   </div>
 </div>
@@ -696,13 +699,13 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
     <form id="sf" novalidate>
       <fieldset>
         <legend>המטרה הראשית</legend>
-        <div class="seg2" id="fFocus"><button type="button" data-v="run">ריצה</button><button type="button" data-v="strength">כוח</button></div>
+        <div class="seg2" id="fFocus" role="group" aria-label="המטרה הראשית"><button type="button" data-v="run">ריצה</button><button type="button" data-v="strength">כוח</button></div>
         <p class="hint" id="focusHint"></p>
       </fieldset>
       <fieldset id="fsGoal">
         <legend>המטרה בריצה</legend>
         <label>שם (לא חובה)<input id="fName" autocomplete="given-name"></label>
-        <div><p class="lab">מרחק</p><div class="seg2" id="fDist"><button type="button" data-v="3">3 ק״מ</button><button type="button" data-v="5">5 ק״מ</button><button type="button" data-v="10">10 ק״מ</button><button type="button" data-v="21.1">חצי מרתון</button></div><p class="hint" id="distHint" hidden></p></div>
+        <div><p class="lab">מרחק</p><div class="seg2" id="fDist" role="group" aria-label="מרחק"><button type="button" data-v="3">3 ק״מ</button><button type="button" data-v="5">5 ק״מ</button><button type="button" data-v="10">10 ק״מ</button><button type="button" data-v="21.1">חצי מרתון</button></div><p class="hint" id="distHint" hidden></p></div>
         <div class="two">
           <label>זמן יעד (לא חובה)<input id="fGoal" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="24:00"></label>
           <label><span id="curLab">הזמן הנוכחי שלך (לא חובה)</span><input id="fCur" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="25:30"></label>
@@ -715,7 +718,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
       <fieldset>
         <legend>ימים וריצות</legend>
         <p class="lab">ימים פנויים לאימון</p>
-        <div class="chips" id="fDays"></div>
+        <div class="chips" id="fDays" role="group" aria-label="ימים פנויים לאימון"></div>
         <div class="two">
           <label>ריצות בשבוע<select id="fRuns"></select></label>
           <label id="easyBox">ריצה קלה ראשונה (ק״מ)<input id="fEasy" type="number" step="0.5" min="2" max="15" inputmode="decimal"></label>
@@ -730,8 +733,8 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
           <label>כמה בשבוע<select id="fStrN"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
           <label>איפה (לא חובה)<input id="fGym" placeholder="שם חדר הכושר"></label>
         </div>
-        <div id="sgBox"><p class="lab">המטרה בכוח</p><div class="seg2" id="fSGoal"><button type="button" data-v="size">מסה ונפח</button><button type="button" data-v="strength">כוח מרבי</button><button type="button" data-v="endur">סיבולת וחיטוב</button></div><p class="hint" id="sgHint"></p><p class="lab">עם מה אתה מתאמן</p><div class="seg2" id="fEq"><button type="button" data-v="m">מכונות</button><button type="button" data-v="f">מוט ומשקולות חופשיות</button><button type="button" data-v="x">שילוב</button></div><p class="hint" id="eqHint"></p><p class="lab">איפה רושמים אימוני כוח</p><div class="seg2" id="fLog"><button type="button" data-v="teep">ב־TEEP, עם טיימר מנוחה</button><button type="button" data-v="other">באפליקציה אחרת</button></div><p class="hint" id="logHint"></p></div>
-        <div id="splitBox"><p class="lab">איך לחלק את אימוני הכוח</p><div class="seg2" id="fSplit"><button type="button" data-v="UL">עליון / רגליים</button><button type="button" data-v="PPL">דחיפה / משיכה ורגליים</button><button type="button" data-v="own">לבחור בעצמי</button><button type="button" data-v="F">גוף מלא</button><button type="button" data-v="old" id="fSplitOld" hidden></button></div><div class="seg2" id="fGrp" hidden></div><p class="hint" id="splitHint"></p></div>
+        <div id="sgBox"><p class="lab">המטרה בכוח</p><div class="seg2" id="fSGoal" role="group" aria-label="המטרה בכוח"><button type="button" data-v="size">מסה ונפח</button><button type="button" data-v="strength">כוח מרבי</button><button type="button" data-v="endur">סיבולת וחיטוב</button></div><p class="hint" id="sgHint"></p><p class="lab">עם מה אתה מתאמן</p><div class="seg2" id="fEq" role="group" aria-label="עם מה אתה מתאמן"><button type="button" data-v="m">מכונות</button><button type="button" data-v="f">מוט ומשקולות חופשיות</button><button type="button" data-v="x">שילוב</button></div><p class="hint" id="eqHint"></p><p class="lab">איפה רושמים אימוני כוח</p><div class="seg2" id="fLog" role="group" aria-label="איפה רושמים אימוני כוח"><button type="button" data-v="teep">ב־TEEP, עם טיימר מנוחה</button><button type="button" data-v="other">באפליקציה אחרת</button></div><p class="hint" id="logHint"></p></div>
+        <div id="splitBox"><p class="lab">איך לחלק את אימוני הכוח</p><div class="seg2" id="fSplit" role="group" aria-label="איך לחלק את אימוני הכוח"><button type="button" data-v="UL">עליון / רגליים</button><button type="button" data-v="PPL">דחיפה / משיכה ורגליים</button><button type="button" data-v="own">לבחור בעצמי</button><button type="button" data-v="F">גוף מלא</button><button type="button" data-v="old" id="fSplitOld" hidden></button></div><div class="seg2" id="fGrp" role="group" aria-label="מה הולך לאימון A" hidden></div><p class="hint" id="splitHint"></p></div>
         <div id="dblBox"><label class="check"><input type="checkbox" id="fDbl"> אפשר שני אימונים ביום</label><p class="hint">כשאין מספיק ימים לכל האימונים, אימון כוח יצטרף ליום של ענף. ביום של ענף שמעמיס על הרגליים זה יהיה אימון בלי רגליים. יום מנוחה אחד נשאר תמיד. השינוי חל מהיום והלאה. ימים שעברו נשארים כמו שהיו.</p></div>
         <div class="two" id="abNames">
           <label>A (בלי רגליים)<input id="fA"></label>
@@ -765,7 +768,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
             <label>שם המגרש (לא חובה)<input id="fTName" placeholder="למשל האצטדיון העירוני"></label>
           </div>
           <p class="lab">ימים שהמגרש פתוח</p>
-          <div class="chips" id="fOpen"></div>
+          <div class="chips" id="fOpen" role="group" aria-label="ימים שהמגרש פתוח"></div>
         </div>
         <label>מסלול המבחן<input id="fRoute" placeholder="המסלול הקבוע"></label>
         <p class="hint" id="noTrackHint">בלי מגרש, את החזרות רצים ברחוב או בפארק לפי ה־GPS בשעון.</p>
@@ -2163,7 +2166,7 @@ function gymPaint(){
     '<button type="button" class="g-ok" data-g="ok"'+(c.w==null?' disabled':'')+'>✓ סיימתי סט</button>'+
     '<div class="g-sub"><button type="button" data-g="pick">דילוג / תרגיל אחר</button>'+(G.done.length?'<button type="button" data-g="undo">בטל סט אחרון</button>':'')+'<button type="button" data-g="end">סיים אימון</button></div></div>';
 }
-function gymRestTick(){clearInterval(gTick);gTick=setInterval(()=>{if(!G||!G.rest){clearInterval(gTick);return}const left=G.rest-Date.now();const was=G.beeped;if(left<=0&&!G.beeped){G.beeped=true;gymKeep();gymBeep()}
+function gymRestTick(){clearInterval(gTick);gTick=setInterval(()=>{if(!G||!G.rest){clearInterval(gTick);return}const left=G.rest-Date.now();const was=G.beeped;if(left<=0&&!G.beeped){G.beeped=true;gymKeep();gymBeep();$('gSay').textContent='המנוחה נגמרה, אפשר להתחיל.';setTimeout(()=>{$('gSay').textContent=''},5000)}
   /* only the clock moves, so a press on a button is never lost to a redraw */
   if(G.pick){if(left<-60000){G.rest=0;clearInterval(gTick)}return}
   const ck=$('gym').querySelector('.g-clock');if(ck&&was===G.beeped){const t=Math.max(0,Math.ceil(left/1000));ck.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}else gymDraw();if(left<-60000){G.rest=0;clearInterval(gTick);gymDraw()}},250)}
@@ -2482,7 +2485,7 @@ function vacPreview(){
     (a?'<br>'+fmt('האימון הראשון: '+nameOf(a[1])+', יום '+DAYS[a[0].getDay()]+' '+short(a[0])+'.'):'')+(q&&q[0]>a[0]?'<br>'+fmt('אימון האיכות הבא: '+nameOf(q[1])+', '+short(q[0])+'.'):'')+'</div>';
 }
 function drawBrk(){
-  const seg=(id,L,v)=>'<div class="sg" id="'+id+'" role="group">'+L.map(([a,t])=>'<button type="button" data-v="'+a+'" aria-pressed="'+(String(a)===String(v))+'">'+esc(t)+'</button>').join('')+'</div>';
+  const seg=(id,L,v)=>'<div class="sg" id="'+id+'" role="group" aria-label="'+({bkTab:'מה קרה',bkWk:'איזה שבוע',bkN:'כמה אימונים אפשר',ijPart:'מה כואב'}[id]||'')+'">'+L.map(([a,t])=>'<button type="button" data-v="'+a+'" aria-pressed="'+(String(a)===String(v))+'">'+esc(t)+'</button>').join('')+'</div>';
   let h=seg('bkTab',[['busy','עמוס לי'],['vac','חופשה'],['inj','פציעה']],B.tab);
   if(B.tab==='inj'){$('bkBody').innerHTML=h+injHTML(seg);return}
   if(B.tab==='busy'){
@@ -2630,11 +2633,12 @@ function pChart(o){
 function pCard(id,label,value,sub,svg,empty){
   const el=$(id);if(!el)return;
   el.innerHTML='<figcaption class="pc-l">'+esc(label)+'</figcaption>'+(value!=null?'<div class="pc-v mono">'+esc(value)+'</div>':'')+(sub?'<p class="pc-s">'+fmt(sub)+'</p>':'')+(empty?'<p class="pc-e">'+fmt(empty)+'</p>':(svg||'')+(svg?'<p class="pc-r" aria-live="polite"></p>':''));
-  const sv=el.querySelector('svg[data-hits]');if(sv){const h=JSON.parse(sv.dataset.hits);progShow(sv,h[h.length-1])}
+  const sv=el.querySelector('svg[data-hits]');if(sv){const h=JSON.parse(sv.dataset.hits);sv.setAttribute('tabindex','0');sv.setAttribute('aria-label',(sv.getAttribute('aria-label')||label)+'. '+h.map(x=>x[2]).join('; '));progShow(sv,h[h.length-1])}
 }
-function progShow(sv,b){const c=sv.querySelector('.pc-cur');if(c){c.setAttribute('x1',b[0]);c.setAttribute('x2',b[0]);c.setAttribute('visibility','visible')}const r=sv.closest('.pc').querySelector('.pc-r');if(r)r.textContent=b[2]}
+function progKey(e){const sv=e.target.closest&&e.target.closest('.pc svg[data-hits]'),s={ArrowLeft:-1,ArrowRight:1}[e.key];if(!sv||!s)return;e.preventDefault();const h=JSON.parse(sv.dataset.hits),i=sv.dataset.at==null?h.length-1:+sv.dataset.at;progShow(sv,h[Math.max(0,Math.min(h.length-1,i+s))])}
+function progShow(sv,b){sv.dataset.at=JSON.parse(sv.dataset.hits).findIndex(x=>x[0]===b[0]&&x[2]===b[2]);const c=sv.querySelector('.pc-cur');if(c){c.setAttribute('x1',b[0]);c.setAttribute('x2',b[0]);c.setAttribute('visibility','visible')}const r=sv.closest('.pc').querySelector('.pc-r');if(r)r.textContent=b[2]}
 function progPick(e){const sv=e.target.closest&&e.target.closest('.pc svg[data-hits]');if(!sv)return;const h=JSON.parse(sv.dataset.hits),r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*((sv.viewBox&&sv.viewBox.baseVal&&sv.viewBox.baseVal.width)||300);let b=h[0];for(const p of h)if(Math.abs(p[0]-x)<=Math.abs(b[0]-x))b=p;progShow(sv,b)}
-{const pr=document.getElementById('prog');if(pr){pr.addEventListener('pointerdown',progPick);pr.addEventListener('pointermove',progPick);
+{const pr=document.getElementById('prog');if(pr){pr.addEventListener('pointerdown',progPick);pr.addEventListener('pointermove',progPick);pr.addEventListener('keydown',progKey);
   pr.addEventListener('click',e=>{const b=e.target.closest('.pc-x button');if(b){progStrEx=b.dataset.ex;histAll=false;drawProg();return}if(e.target.closest('[data-hist]')){histAll=!histAll;drawProg()}});
   pr.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('pc-sel')&&e.target.value){progStrEx=e.target.value;histAll=false;drawProg()}})}}
 let progBest=null,bestBusy=false,progStrEx='';
@@ -3215,6 +3219,7 @@ function askPersist(){if(OWN&&navigator.storage&&navigator.storage.persist)navig
 if(OWN)addEventListener('storage',e=>{if(C&&e.key===KP+'train-settings'&&!e.newValue){location.reload();return}if(!e.newValue||!C)return;
   if(e.key===KP+'train-state'){S=asState(LS.get('train-state')||{});if(!$('app').hidden)drawAll()}
   else if(e.key===KP+'train-settings'){C=LS.get('train-settings')||C;if(!$('app').hidden)showApp()}});
+if(OUT)document.querySelectorAll('[data-acc]').forEach(e=>{e.hidden=false});
 $('toOwn').addEventListener('click',()=>{location.href=location.pathname});
 $('wlNew').addEventListener('click',()=>{if(F&&!C){screen('setup');if(!(history.state&&history.state.setup))history.pushState({setup:1},'');window.scrollTo(0,0)}else openSetup()});
 $('setBack').addEventListener('click',backSetup);
