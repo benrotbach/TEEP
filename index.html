@@ -210,7 +210,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
 #brkDlg .ist .two .bk{background:var(--ink);color:var(--accent)}
 #brkDlg .med{border:1.5px solid var(--bad);padding:12px;font-size:14px;line-height:1.55}
 #howDlg,#abDlg,#fbDlg,#edDlg{margin:auto;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:0;width:min(560px,calc(100vw - 32px));max-height:min(86vh,760px);overflow:auto;font-family:var(--f-he);letter-spacing:0;color-scheme:light}
-#howDlg::backdrop,#abDlg::backdrop,#fbDlg::backdrop,#edDlg::backdrop{background:rgba(13,12,10,.62)}
+#howDlg::backdrop,#abDlg::backdrop,#fbDlg::backdrop,#edDlg::backdrop{background:rgba(13,12,10,.62)}#edDlg[open]{position:fixed;inset:0;z-index:1001;display:block}#edBg{position:fixed;inset:0;z-index:1000;background:rgba(13,12,10,.62)}#edBg[hidden]{display:none}
 #howDlg .hd,#abDlg .hd,#fbDlg .hd,#edDlg .hd{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:1}
 #howDlg h2,#abDlg h2,#fbDlg h2,#edDlg h2{font-size:22px;font-weight:800;line-height:1.2;margin:0}
 #fbDlg .tx{padding:16px 20px 20px;font-size:16px;line-height:1.6;display:grid;gap:12px}#fbDlg ul{list-style:square;padding-inline-start:22px}#fbDlg .fb-t{border:1px solid var(--line-strong);padding:10px 12px;font-size:14px}#fbDlg .fb-t b{display:block}#fbDlg .fb-go{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 12px;text-align:center;line-height:1.3;background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:800;text-decoration:none}#fbDlg .fb-n{font-size:14px}
@@ -473,7 +473,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
   .bar{min-height:56px;padding:10px 0;align-items:flex-start}
   .status{flex-direction:column;gap:2px;font-size:10.5px;align-items:flex-start}
   .hero{position:absolute;width:1px;height:1px;padding:0;margin:0;border:0;overflow:hidden;clip:rect(0 0 0 0)}
-  .hero.first{display:block;padding:18px 0 0;position:static;width:auto;height:auto;overflow:visible;clip:auto}.hero.first h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hero.first .hero.first .range,.hero.first .tg-s{display:none}.hero.first .tagline{margin:0}
+  .hero.first{display:block;padding:18px 0 0;position:static;width:auto;height:auto;overflow:visible;clip:auto}.hero.first h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hero.first .range,.hero.first .tg-s{display:none}.hero.first .tagline{margin:0}
   .bar{align-items:center}
   #menuBtn:not([hidden]){display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border:1px solid var(--line-d-strong);font-size:15px;font-weight:600;color:var(--ink-d);position:relative}
   #menuBtn .mb-i{display:grid;gap:4px}#menuBtn .mb-i i{width:16px;height:2px;background:currentColor}
@@ -487,7 +487,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
   .strip button{display:grid;justify-items:center;align-content:start;gap:3px;padding:8px 0 7px;min-height:74px;color:var(--ink-d);border-inline-start:1px solid var(--line-d);touch-action:manipulation;position:relative}
   .strip button:first-child{border-inline-start:0}
   .strip .s-d{font-size:12px;color:var(--muted-d);line-height:1.2}.strip .s-c{font-family:var(--f-display);font-weight:900;font-size:26px;line-height:1;direction:ltr}.strip .s-c.rest{opacity:.45}
-  .strip .s-k{font-size:11px;line-height:1;height:11px;color:var(--accent)}.strip .s-c sup{font-size:.55em;vertical-align:.7em;margin-inline-start:1px}.d-ok.half{opacity:.85}
+  .strip .s-k{font-size:11px;line-height:1;height:11px;color:var(--accent)}.strip .s-c{white-space:nowrap}.strip .s-c:has(small){font-size:23px}.strip .s-c small{font-size:11px;font-weight:800;letter-spacing:0}@media (max-width:359px){.strip .s-c:has(small){font-size:20px}.strip .s-c small{font-size:10px}}.run-nt{flex-basis:100%;margin:0;font-size:14px;line-height:1.5;color:var(--muted-d)}.d-ok.half{opacity:.85}
   .strip .today:not([aria-pressed=true]) .s-d{color:var(--accent);font-weight:800}
   .strip [aria-pressed=true]{background:var(--accent);color:var(--on-accent)}.strip button[aria-pressed=true] span.s-d,.strip button[aria-pressed=true] span{color:var(--on-accent);opacity:1}
   .week-band .sec-h{align-items:center;padding:10px 0}.week-band .nav{width:auto;margin-inline-start:auto;border-color:var(--on-accent)}.week-band .nav button{color:var(--on-accent);font-family:var(--f-he);letter-spacing:0;padding:0 14px;font-size:14px;font-weight:700;height:44px}
@@ -893,7 +893,7 @@ function buildWeek1(C,fm,sep,fx){
   const isF=d=>T[cyc(d,0)]==='F',adj=T.some((t,d)=>t==='F'&&isF(d+1));let nF=0;
   if(adj||sep){for(;;){const two=[0,1,2,3,4,5,6].filter(d=>isF(d)&&isF(d-1)&&isF(d+1));const one=[0,1,2,3,4,5,6].filter(d=>isF(d)&&isF(d+1));if(!one.length)break;T[two.length?two[0]:one[0]+1>6?0:one[0]+1]='R'}
     nF=T.filter(t=>t==='F').length;const was=msgs.findIndex(m=>/^יש מקום רק ל־/.test(m));if(was>=0)msgs.splice(was,1);
-    if(nF<+st.n)msgs.push('יש מקום רק ל־'+(nF===1?'אימון כוח אחד':nF+' אימוני כוח')+' מתוך '+(+st.n)+', כי אימון גוף מלא לא בא יומיים ברצף.')}
+    if(nF<+st.n)msgs.push('יש מקום רק '+(nF===1?'לאימון כוח אחד':'ל־'+nF+' אימוני כוח')+' מתוך '+(+st.n)+', כי אימון גוף מלא לא בא יומיים ברצף.')}
   else nF=T.filter(t=>t==='F').length;
   for(let d=0;d<7;d++)if((T[d]==='B'||T[d]==='F')&&legs(d+1))T[d]+='W:'+cyc(d,1);
   const rd=T.map((t,j)=>t==='M'||t==='X'?j:-1).filter(j=>j>=0),dd=(a,b)=>Math.min(Math.abs(a-b),7-Math.abs(a-b));
@@ -1291,7 +1291,7 @@ $('mnX').addEventListener('click',()=>$('menuDlg').close());
 $('menuDlg').addEventListener('click',e=>{if(e.target===$('menuDlg')||e.target.id==='openSet')$('menuDlg').close()});
 function drawStrip(){
   $('strip').innerHTML=[...Array(7)].map((_,i)=>{const d=add(ws,i),p=planOf(d),[cls,txt]=codeOf(p),t=key(d)===key(today),ok=dayDone(d),sd=t?'היום':'אבגדהוש'[d.getDay()]+'׳ '+d.getDate(),c2=p&&p.also?codeOf(p.also)[1]:'';
-    return '<button type="button" data-i="'+i+'" class="'+(t?'today':'')+'" aria-pressed="'+(key(d)===key(sel))+'" aria-label="'+esc(sd+' '+txt+(c2?' + '+c2:'')+', יום '+DAYS[d.getDay()]+' '+short(d)+', '+(p?nameOf(p)+(p.also?' + '+p.also.t:''):'אין תוכנית')+(ok===2?', בוצע':ok===1?', בוצע אחד משני האימונים':''))+'"><span class="s-d">'+sd+'</span><span class="s-c '+cls+'">'+esc(txt)+(c2?'<sup>+</sup>':'')+'</span><span class="s-k">'+(ok===2?'✓':ok===1?'◐':'')+'</span></button>'}).join('')}
+    return '<button type="button" data-i="'+i+'" class="'+(t?'today':'')+'" aria-pressed="'+(key(d)===key(sel))+'" aria-label="'+esc(sd+' '+txt+(c2?' + '+c2:'')+', יום '+DAYS[d.getDay()]+' '+short(d)+', '+(p?nameOf(p)+(p.also?' + '+p.also.t:''):'אין תוכנית')+(ok===2?', בוצע':ok===1?', בוצע אחד משני האימונים':''))+'"><span class="s-d">'+sd+'</span><span class="s-c '+cls+'">'+esc(txt)+(c2?'<small>+'+esc(c2)+'</small>':'')+'</span><span class="s-k">'+(ok===2?'✓':ok===1?'◐':'')+'</span></button>'}).join('')}
 $('strip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=add(ws,+b.dataset.i);const i=b.dataset.i;drawHero();drawWeek();const n=$('strip').querySelector('[data-i="'+i+'"]');if(n)n.focus({preventScroll:true})});
 /* a day picked in the week list: bring its details into view when they are off screen */
 function showDay(){const h=hero.querySelector('h2');if(!h)return;const r=h.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)jumpTo('today')}
@@ -1562,6 +1562,7 @@ const liftPart=d=>{const k=key(d),p=planOf(d);if(partBusy||!p||!(p.c==='a'||p.c=
   const got=L.reduce((t,e)=>t+(+e.s||1),0);let pl=null;partBusy=true;try{pl=gymPlan(k,p)}catch(e){}finally{partBusy=false}
   const want=pl?pl.reduce((t,e)=>t+(+e.s||1),0):0;return want&&got*2<want?{got,want}:null};
 const partTxt=x=>'חלקי · '+x.got+' מתוך '+x.want+' סטים';
+const halfTxt=(d,p)=>{const a=isDone(d),h=!a&&liftPart(d),b=alsoDone(d,p);return [[a?2:h?1:0,nameOf(p)+(a?' בוצע':h?' '+partTxt(h):' עוד לא')],[b?2:0,p.also.t+(b?' בוצע':' עוד לא')]].sort((x,y)=>y[0]-x[0]).map(x=>x[1]).join(', ')};
 const isDone=d=>{if(S.done[key(d)])return true;const p=planOf(d);return matched(d,p).length>0||!!(p&&(p.c==='a'||p.c==='b')&&((S.lifts||{})[key(d)]||[]).length&&!liftPart(d))};
 function watchWeek(){
   if(!mcp||!E)return;
@@ -1635,7 +1636,7 @@ function drawHero(){
     act='<div class="panel">'+MX.map(a=>{const s=a.summary||{};
       if(isRun(a))return '<span class="lab">בפועל</span><span>'+fmt((+s.distance||0).toFixed(2)+' ק״מ · '+String(s.avg_pace_display||'').replace('/km',' לק״מ')+' · '+mmss(s.moving_time)+(s.relative_effort!=null?' · מאמץ '+s.relative_effort:''))+'</span>'+(p.q?repLine(a):'')+(isFileId(a.id)?fileExtra(a):'<div class="hr" data-id="'+esc(a.id)+'"></div><button type="button" class="btn hrBtn" data-id="'+esc(a.id)+'">דופק מסטרווה</button>');
       return '<span class="lab">בפועל</span><span>'+esc(a.name)+' · '+fmt(Math.round((+s.moving_time||0)/60)+' דק׳')+'</span>'+(isFileId(a.id)?fileExtra(a):'');
-    }).join('')+'</div>';
+    }).join('')+(x=>x?'<p class="run-nt">'+fmt('ריצה לא נספרת כאימון '+x+'. אם עשית גם אותו, מסמנים "בוצע" ביד.')+'</p>':'')(MX.some(isRun)?(p.c==='mt'&&!isDone(sel)?nameOf(p):p.also&&!alsoDone(sel,p)?p.also.t:''):'')+'</div>';
   }
   if(OWN&&sel<=today&&(!MX.some(isRun)||(runDraft&&runDraft.k===k)))act+=runForm(k,p);
   let tres='';
@@ -1661,7 +1662,7 @@ function drawHero(){
   const det=(p.d.length>1?'<ul>'+p.d.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul>':'<p class="sub">'+fmt(p.d[0])+'</p>')+(p.note?'<p class="note">'+fmt(p.note)+'</p>':'')+(isT&&p.c==='rest'?(n=>n&&n.c!=='rest'?'<p class="note">'+fmt('מחר: '+nameOf(n))+'</p>':'')(planOf(add(sel,1))):'')+watch;
   hero.innerHTML=bibOf(cls,txt,top)+
    '<div class="t-main"><div><div class="eyebrow">'+(isT?'היום · ':'')+'יום '+DAYS[sel.getDay()]+' <span class="n">'+short(sel)+'</span></div><h2>'+fmt(nameOf(p))+(p.also?'<span class="h-also"> + '+esc(p.also.t)+'</span>':'')+'</h2></div><div class="t-det">'+(isT?gapHTML():'')+(isT?am:'')+(isT&&!/^[VDP]$/.test(p.id)?readyCard(k,p):'')+det+alsoHTML(k,p)+mixRun(k,p)+(isT?'':readyRun(k,p))+(gone&&gone.f?goneHTML(k):'')+act+tres+lf+restLf+(isT?'':am)+'</div></div>'+
-   '<div class="actions">'+(p.c==='rest'||sel>today?'':'<label class="done"><span>'+(liftPart(sel)?partTxt(liftPart(sel)):doneTxt(M))+'</span><input type="checkbox" id="chk" aria-label="בוצע"'+(isDone(sel)?' checked':'')+(M.length?' disabled':'')+'></label>')+
+   '<div class="actions">'+(p.c==='rest'?'':sel>today?'<p class="swap-no">אפשר לסמן ולרשום את האימון ביום עצמו, או אחריו.</p>':'<label class="done"><span>'+(x=>p.also?esc(nameOf(p))+': '+x:x)(liftPart(sel)?partTxt(liftPart(sel)):doneTxt(M))+'</span><input type="checkbox" id="chk" aria-label="'+esc(p.also?nameOf(p)+': בוצע':'בוצע')+'"'+(isDone(sel)?' checked':'')+(M.length?' disabled':'')+'></label>')+
    (!inWeek&&((S.lifts||{})[k]||[]).length&&days.some(d=>key(d)===k)?'<p class="swap-no">'+fmt('ביום הזה כבר רשום אימון כוח, ולכן אי אפשר להחליף אותו עם יום אחר.')+'</p>':'')+(inWeek?'<div class="swap"><label for="mv">'+(p.also?'החלף את שני האימונים עם יום אחר':'החלף עם יום אחר')+'</label><select id="mv"><option value="">בחר יום…</option>'+opts+'</select></div>':'')+'</div>';
   const c=$('chk');if(c&&!M.length)c.addEventListener('change',()=>{if(!c.checked&&S.done[k]&&(p.c==='a'||p.c==='b')&&((S.lifts||{})[k]||[]).length){delete S.done[k];if(liftPart(sel)){save();drawWeek();drawHero();return}S.done[k]=1}if(!c.checked&&(p.c==='a'||p.c==='b')&&((S.lifts||{})[k]||[]).length){askLifts(k);return}if(c.checked)S.done[k]=1;else delete S.done[k];save();drawWeek()});
   const c2=$('chk2');if(c2&&!c2.disabled)c2.addEventListener('change',()=>{if(c2.checked)S.also[k]=1;else delete S.also[k];save();drawWeek();drawSum()});
@@ -1717,7 +1718,18 @@ function setsBack(n,k,L){
     T.push(Math.min(most,sum(A)+(lc||(mc&&mc.cut)?1:0)))}
   T.sort((a,b)=>a-b);const t=T.length===3?T[1]:T[T.length-1]||0;
   return Math.max(0,Math.min(t,20)-sum(L))}
-function liftHist(n,beforeK){return Object.entries(S.lifts||{}).filter(([d])=>d<beforeK).sort((a,b)=>a[0]<b[0]?-1:1).map(([d,L])=>{const e=L.find(x=>x.n===n);return e?{d,...e}:null}).filter(Boolean)}
+/* sets in a row at the same weight are one entry, also when the reps dropped from set to set (11, 11, 10, 8). Another weight stays its own entry: a drop set */
+function joinSets(L){const out=[];for(const e of L){const l=out.filter(x=>x.n===e.n).pop();if(l&&l.w!=null&&e.w!=null&&+l.w===+e.w)l.s=(+l.s||1)+(+e.s||1);else out.push({...e,s:+e.s||1})}return out}
+/* the usual number of sets: the lower middle of the last four times (three at least). Half weeks do not count */
+function usualSets(n,k){const T=[],all=S.lifts||{};
+  for(const d of Object.keys(all).filter(d=>d<k).sort().reverse()){if(T.length>=4)break;const A=all[d].filter(e=>e.n===n);if(!A.length)continue;const p=planOf(mk(d)),lc=p?lightCtx(d,p):null;if(lc&&lc.half)continue;T.push(A.reduce((t,e)=>t+(+e.s||1),0))}
+  return T.length<3?0:T.sort((a,b)=>a-b)[Math.ceil(T.length/2)-1]}
+/* what the next plan is built from. Far more sets than usual (half as many again, and two at least) goes back to the usual number, from the last entry backwards */
+function planRows(L,k){const out=joinSets(L);
+  for(const n of new Set(out.map(e=>e.n))){const A=out.filter(e=>e.n===n),sum=A.reduce((t,e)=>t+e.s,0),u=usualSets(n,k);if(!u||sum<u*1.5||sum<u+2)continue;
+    let x=sum-u;for(const e of A.slice().reverse()){const c=Math.min(x,e.s);e.s-=c;x-=c}A[0].cut=[sum,u]}
+  return out.filter(e=>e.s>0)}
+function liftHist(n,beforeK){return Object.entries(S.lifts||{}).filter(([d])=>d<beforeK).sort((a,b)=>a[0]<b[0]?-1:1).map(([d,L])=>{const e=joinSets(L.filter(x=>x.n===n))[0];return e?{d,...e}:null}).filter(Boolean)}
 /* double progression: same weight twice with the reps held -> add a step; 3 sessions without a new best -> a light week at 90% */
 /* running and strength take each other into account */
 const LEGRX=/סקוואט|רגל|ברכ|דדליפט|מכרע|לאנג|תאומ|ירך|ישבן|היפ|גובלט|בולגרי|סטפ/;
@@ -1831,9 +1843,9 @@ function liftNext(n,beforeK){
 }
 /* the same exercise twice in one session = a weight drop after some sets: keep the same gap from the first weight */
 function nextPlan(k,p){const pr=baseLifts(k,p);if(!pr)return null;const top={},ctx=mixCtx(k,p),lc=lightCtx(k,p),g=sgOf(C);
-  return [pr[0],exOnly(k,p,planBase(k,p,pr[1]),e=>e.n).map(e=>{const t=top[e.n];
+  return [pr[0],exOnly(k,p,planBase(k,p,planRows(pr[1],k)),e=>e.n).map(e=>{const t=top[e.n];
     if(t){const x=!e.w||t.s.w===t.e.w?e.w:wNear(Math.max(0,t.s.w-t.e.w+e.w)),d=t.s.w-x;return {n:e.n,w:x,r:t.s.r,s:lcS(e.s,lc),why:d>0?'אחרי '+(t.e.s>1?t.e.s+' הסטים הקודמים':'הסט הקודם')+' מורידים '+(x?'ל־'+x+' ק״ג':'למשקל גוף')+' וממשיכים.':'ממשיכים באותו תרגיל, כמו בפעם הקודמת.'}}
-    const x0=liftNext(e.n,k)||(e.nw?newEx(e,k,g):{...e,why:''});x0.s=(+x0.s||1)+setsBack(e.n,k,pr[1].filter(y=>y.n===e.n));if(e.miss){delete x0.miss;x0.why='לא עשית את התרגיל הזה באימון הקודם. '+x0.why}
+    const x0=liftNext(e.n,k)||(e.nw?newEx(e,k,g):{...e,why:''});if(e.cut){x0.s=e.s;delete x0.cut;x0.why+=' בפעם הקודמת נרשמו '+e.cut[0]+' סטים, והיום חוזרים ל־'+e.cut[1]+' כרגיל.'}x0.s=(+x0.s||1)+setsBack(e.n,k,pr[1].filter(y=>y.n===e.n));if(e.miss){delete x0.miss;x0.why='לא עשית את התרגיל הזה באימון הקודם. '+x0.why}
     const x=allAdj(mixAdj(x0,e,ctx&&lc?{...ctx,cut:0}:ctx),e,lc);top[e.n]={e,s:x};return x})]}
 const planTxt=e=>(e.w==null?'בוחרים משקל':e.w?e.w+' ק״ג':'משקל גוף')+' · '+(e.s>1?e.s+' סטים של ':'סט אחד של ')+(e.r>1?e.r+' חזרות':'חזרה אחת');
 /* the rule, said once above the list. Not shown on a light day, when nothing goes up */
@@ -1964,7 +1976,11 @@ function edDraw(){const K=edKinds();if(!K.some(x=>x[0]===edT))edT=K[0][0];const 
   $('edNames').innerHTML=[...new Set(liftNames().concat(exAll()))].filter(n=>!L.includes(n)).slice(0,80).map(n=>'<option value="'+esc(n)+'">').join('')}
 function edSet(L){const st=C.strength=C.strength||{};st.my={...(st.my||{}),[edT]:L.slice(0,15)};saveSettings();edDraw();drawHero()}
 {const dl=$('edDlg'),er=t=>{$('edErr').textContent=t};
-  document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ed]');if(!b||!C)return;edT=b.dataset.ed;edK=key(sel);edP=planOf(sel);er('');$('edN').value='';edDraw();dl.showModal()});
+  const bg=document.createElement('div');bg.id='edBg';bg.hidden=true;document.body.append(bg,dl);
+  const edOpen=()=>{bg.hidden=false;dl.show();document.documentElement.style.overflow='hidden';const x=$('edX');if(x)x.focus({preventScroll:true})};
+  dl.addEventListener('close',()=>{bg.hidden=true;document.documentElement.style.overflow=''});
+  dl.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();dl.close()}});bg.addEventListener('click',()=>dl.close());
+  document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ed]');if(!b||!C)return;edT=b.dataset.ed;edK=key(sel);edP=planOf(sel);er('');$('edN').value='';edDraw();edOpen()});
   $('edX').addEventListener('click',()=>dl.close());$('edOk').addEventListener('click',()=>dl.close());
   $('edTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){edT=b.dataset.t;er('');edDraw()}});
   $('edL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const L=edNow(edT);
@@ -2067,7 +2083,9 @@ function gymOpen(k,p){
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>{gWake=w}).catch(()=>{})}catch(e){}
   $('gym').hidden=false;document.body.style.overflow='hidden';gymDraw();
 }
-function gymSave(){LS.set(gymKey(G.k),{k:G.k,plan:G.plan,i:G.i,set:G.set,done:G.done,cur:G.cur,eff:G.eff,hand:G.hand,from:G.from,rest:G.rest||0,beeped:!!G.beeped,skip:G.skip});gymPut()}
+/* gymKeep: the place in the workout, on the device only. gymSave: the log of the day too */
+function gymKeep(){LS.set(gymKey(G.k),{k:G.k,plan:G.plan,i:G.i,set:G.set,done:G.done,cur:G.cur,eff:G.eff,hand:G.hand,from:G.from,rest:G.rest||0,beeped:!!G.beeped,skip:G.skip})}
+function gymSave(){gymKeep();gymPut()}
 function gymClose(fin){
   clearInterval(gTick);gTick=null;try{gWake&&gWake.release()}catch(e){}gWake=null;
   if(G){if(fin){LS.set(gymKey(G.k),{fin:1});gymPut()}else gymSave()}
@@ -2109,7 +2127,7 @@ function gymDraw(){
     '<button type="button" class="g-ok" data-g="ok"'+(c.w==null?' disabled':'')+'>✓ סיימתי סט</button>'+
     '<div class="g-sub"><button type="button" data-g="pick">דילוג / תרגיל אחר</button>'+(G.done.length?'<button type="button" data-g="undo">בטל סט אחרון</button>':'')+'<button type="button" data-g="end">סיים אימון</button></div></div>';
 }
-function gymRestTick(){clearInterval(gTick);gTick=setInterval(()=>{if(!G||!G.rest){clearInterval(gTick);return}const left=G.rest-Date.now();const was=G.beeped;if(left<=0&&!G.beeped){G.beeped=true;gymBeep()}
+function gymRestTick(){clearInterval(gTick);gTick=setInterval(()=>{if(!G||!G.rest){clearInterval(gTick);return}const left=G.rest-Date.now();const was=G.beeped;if(left<=0&&!G.beeped){G.beeped=true;gymKeep();gymBeep()}
   /* only the clock moves, so a press on a button is never lost to a redraw */
   if(G.pick){if(left<-60000){G.rest=0;clearInterval(gTick)}return}
   const ck=$('gym').querySelector('.g-clock');if(ck&&was===G.beeped){const t=Math.max(0,Math.ceil(left/1000));ck.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}else gymDraw();if(left<-60000){G.rest=0;clearInterval(gTick);gymDraw()}},250)}
@@ -2129,13 +2147,14 @@ $('gym').addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(
     else{const j=G.i,o=G.plan[j],f=gymFill()[j],e={n:nm,w,r:o.r,s:Math.max(1,o.s-f),why:'במקום '+o.n+'.'+hw};if(f>0){o.s=f;G.plan.splice(j+1,0,e);G.i=j+1}else G.plan[j]=e}
     G.set=0;G.cur=null;G.pick=false;G.askL=null;gymSave();gymDraw();return}
   if(a==='end'){if(b.dataset.armed){G.i=G.plan.length;G.rest=0;gymSave();gymDraw()}else{b.dataset.armed=1;b.textContent='לחץ שוב לסיום';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='סיים אימון'}},3000)}return}
-  if(G.rest){if(a==='plus30'){G.rest=Math.max(G.rest,Date.now())+30000;G.beeped=false}else if(a==='skipRest'){G.rest=0;clearInterval(gTick)}gymDraw();return}
+  if(G.rest){if(a==='plus30'){G.rest=Math.max(G.rest,Date.now())+30000;G.beeped=false}else if(a==='skipRest'){G.rest=0;clearInterval(gTick)}gymKeep();gymDraw();return}
   if(a==='help'){const n=G.plan[G.i].n;G.help=G.help===n?'':n;gymDraw();$('gym').querySelector('.ex-q').focus();return}
   const c=gymCur();
-  if(c.w==null&&(a==='w+'||a==='w-')){c.w=a==='w+'?10:0;gymDraw();return}
+  if(c.w==null&&(a==='w+'||a==='w-')){c.w=a==='w+'?10:0;gymKeep();gymDraw();return}
   if(a==='ok'&&c.w==null)return;
   if(a==='w+')c.w=c.w<10?Math.min(10,c.w+1):Math.round((c.w+2.5)*4)/4;else if(a==='w-')c.w=c.w<=10?Math.max(0,c.w-1):Math.max(10,Math.round((c.w-2.5)*4)/4);
   else if(a==='r+')c.r=Math.min(100,c.r+1);else if(a==='r-')c.r=Math.max(1,c.r-1);
+  if(/^[wr][+-]$/.test(a))gymKeep();
   else if(a==='ok'){G.done.push({n:c.n,w:c.w,r:c.r});gymNext();if(G.i<G.plan.length){G.rest=Date.now()+G.rs*1000;G.beeped=false;gymRestTick()}gymSave()}
   else if(a==='skipEx'){G.skip[G.plan[G.i].n]=1;gymSeek(G.i+1);gymSave()}
   else if(a==='undo'){const x=G.done.pop();if(x){if(G.hand&&G.done.length<G.from){G.from=G.done.length;const h=G.hand.map(y=>y.n===x.n&&y.w===x.w&&y.r===x.r).lastIndexOf(true);if(h>=0){if(G.hand[h].s>1)G.hand[h].s--;else G.hand.splice(h,1)}}const f=gymFill(),j=G.plan.findIndex((e,i)=>e.n===x.n&&f[i]<e.s);if(j>=0){delete G.skip[x.n];G.i=j;G.set=f[j];G.cur={n:x.n,w:x.w,r:x.r}}}{const L=gymLog();if(L.length)S.lifts[G.k]=L;else delete S.lifts[G.k]}save();gymSave()}
@@ -2246,7 +2265,7 @@ function drawWeek(){
     return '<div role="button" tabindex="0" class="day'+(isT?' today':'')+(k===key(sel)?' sel':'')+'" data-i="'+i+'" aria-pressed="'+(k===key(sel))+'"><div class="d-top"><span class="d-name">'+DAYS[d.getDay()]+'</span><span class="d-date mono">'+short(d)+'</span></div>'+
       '<div class="code '+cls+'" aria-hidden="true">'+esc(txt)+'</div>'+(p&&p.also?'<div class="code2" aria-hidden="true">+'+esc(codeOf(p.also)[1])+'</div>':'')+
       '<div class="d-bot">'+(tags?'<div class="tags">'+tags+'</div>':'')+'<div class="d-title">'+(p?fmt(nameOf(p))+(p.also?'<span class="d-also">+ '+esc(p.also.t)+'</span>':''):'—')+'</div><div class="d-place">'+(p?esc(p.s):'')+'</div>'+
-      ((v=>v===2?'<div class="d-ok">✓ '+(p&&p.also?'שניהם בוצעו':doneTxt(M))+'</div>':v===1&&!(p&&p.also)?'<div class="d-ok half">◐ '+esc(partTxt(liftPart(d)))+'</div>':v===1?'<div class="d-ok half">◐ '+esc((isDone(d)?nameOf(p):p.also.t)+' בוצע, '+(isDone(d)?p.also.t:nameOf(p))+' עוד לא')+'</div>':'')(dayDone(d)))+(S.swaps[k]?'<div class="d-mv">הוזז</div>':'')+'</div></div>';
+      ((v=>v===2?'<div class="d-ok">✓ '+(p&&p.also?'שניהם בוצעו':doneTxt(M))+'</div>':v===1&&!(p&&p.also)?'<div class="d-ok half">◐ '+esc(partTxt(liftPart(d)))+'</div>':v===1?'<div class="d-ok half">◐ '+fmt(halfTxt(d,p))+'</div>':'')(dayDone(d)))+(S.swaps[k]?'<div class="d-mv">הוזז</div>':'')+'</div></div>';
   }).join('');
   week.querySelectorAll('.day').forEach(b=>{const go=()=>{sel=add(ws,+b.dataset.i);drawHero();drawWeek();showDay();const n=week.querySelector('.day[data-i="'+b.dataset.i+'"]');if(n&&document.activeElement===document.body)n.focus({preventScroll:true})};b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
   drawStrip();drawWarns();drawSum();
@@ -2325,7 +2344,7 @@ function drawSum(){
 const alsoDone=(d,p)=>!!(p&&p.also)&&(!!(S.also||{})[key(d)]||matched(d,p.also).length>0);
 function alsoHTML(k,p){if(!p||!p.also)return '';const d=mk(k),M=matched(d,p.also),on=alsoDone(d,p);
   return '<div class="panel also"><span class="lab">'+(k===key(today)?'ועוד היום':'ועוד ביום הזה')+'</span><p class="also-t"><b>'+esc(p.also.t)+'</b>'+(p.also.s?' · '+esc(p.also.s):'')+'</p><p class="also-h">'+fmt('שני אימונים ביום אחד: עושים אותם בשעות שונות, או את הכוח מיד אחרי.')+'</p>'+
-    (d<=today?'<label class="also-ok"><input type="checkbox" id="chk2"'+(on?' checked':'')+(M.length?' disabled':'')+'><span>'+(M.length?doneTxt(M):'בוצע')+'</span></label>':'')+'</div>'}
+    (d<=today?'<label class="also-ok"><input type="checkbox" id="chk2"'+(on?' checked':'')+(M.length?' disabled':'')+'><span>'+esc(p.also.t)+': '+(M.length?doneTxt(M):'בוצע')+'</span></label>':'')+'</div>'}
 function legsSport(p){if(p&&p.c!=='mt'&&p.also)p=p.also;if(!p||p.c!=='mt')return false;const s=((p.id[0]==='O'?C.gone:C.sports)||[])[+p.id.slice(1)];return !!(s&&s.legs)}
 /* "not a regular week": a busy week (keep the sessions that matter) or a vacation (the plan waits) */
 const wName=d=>key(wk0(d))===key(wk0(today))?'השבוע':'השבוע הבא';
@@ -3180,12 +3199,12 @@ function startLocal(){
   let gotSet=false;
   const timer=setTimeout(()=>{if(!gotSet){setSync('bad','שמירה בענן: לא זמינה כרגע');setRef=stRef=null;startLocal()}},10000);
   stRef.onSnapshot(snap=>{
-    if(snap.exists){const v=snap.data()||{};S={done:{...(v.done||{})},swaps:{...(v.swaps||{})},tests:{...(v.tests||{})},morning:{...(v.morning||{})},seen:{...(v.seen||{})},lifts:{...(v.lifts||{})},files:{...(v.files||{})},skip:{...(v.skip||{})},races:{...(v.races||{})},also:{...(v.also||{})}};LS.set('train-state',localState())}
+    if(snap.exists){const v=JSON.parse(JSON.stringify(snap.data()||{}));S={done:{...(v.done||{})},swaps:{...(v.swaps||{})},tests:{...(v.tests||{})},morning:{...(v.morning||{})},seen:{...(v.seen||{})},lifts:{...(v.lifts||{})},files:{...(v.files||{})},skip:{...(v.skip||{})},races:{...(v.races||{})},also:{...(v.also||{})}};LS.set('train-state',localState())}
     if(E&&!$('app').hidden)drawAll();
   },()=>{});
   setRef.onSnapshot(snap=>{
     const first=!gotSet;gotSet=true;clearTimeout(timer);setSync('ok',DEMO?'שמירה: בדפדפן הזה':'שמירה: מסונכרן בין מכשירים');
-    if(snap.exists){C=snap.data();LS.set('train-settings',localC());if($('setupZone').hidden||first){showApp()}}
+    if(snap.exists){C=JSON.parse(JSON.stringify(snap.data()));LS.set('train-settings',localC());if($('setupZone').hidden||first){showApp()}}
     else if(first)openSetup();
   },()=>{clearTimeout(timer);setRef=stRef=null;setSync('bad','שמירה בענן נכשלה, נשמר במכשיר');if(!gotSet){gotSet=true;startLocal()}});
 })();
