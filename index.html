@@ -566,8 +566,8 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
   <div class="hd"><h2 id="abT">התקנה ופרטיות</h2><button type="button" class="x" id="abX" aria-label="סגור">✕</button></div>
   <details id="abIos"><summary>התקנה באייפון</summary><ol><li>פותחים את האתר בספארי.</li><li>לוחצים על כפתור השיתוף ובוחרים "הוספה למסך הבית".</li><li>פותחים את TEEP מהסמל החדש, ורק אז בונים את התוכנית.</li></ol><div class="tx"><p>חשוב להתקין לפני שבונים: האפליקציה במסך הבית לא רואה את מה שנשמר בספארי. כבר בנית בספארי? מורידים שם גיבוי, ומשחזרים אותו באפליקציה.</p></div></details>
   <details id="abAnd"><summary>התקנה באנדרואיד</summary><ol><li>פותחים את האתר ב־Chrome.</li><li>לוחצים על שלוש הנקודות ובוחרים "הוספה למסך הבית" או "התקנת האפליקציה".</li></ol></details>
-  <details><summary>פרטיות</summary><div class="tx"><p>התוכנית, היומן, הדופק והפציעות נשמרים רק במכשיר שלך. אין הרשמה, אין מעקב, ואף אחד אחר לא רואה אותם, גם לא מי שבנה את TEEP.</p><p>האתר מתארח ב־GitHub. כמו בכל אתר, GitHub רואה את כתובת ה־IP של מי שנכנס.</p><p>הצד השני: אם המכשיר אבד או שהנתונים בדפדפן נמחקו, אי אפשר לשחזר בלי גיבוי. קובץ הגיבוי מכיל גם דופק ופציעות, אז שומרים אותו במקום פרטי.</p></div></details>
-  <details><summary>לא ייעוץ רפואי</summary><div class="tx"><p>TEEP מציעה אימונים לפי כללים כלליים. היא לא מכירה את המצב הרפואי שלך ולא מחליפה רופא או מאמן.</p><p>כאב בחזה, סחרחורת, קוצר נשימה לא רגיל או כאב שמחמיר: עוצרים ופונים לרופא. עם מחלה, פציעה, היריון או אחרי תקופה ארוכה בלי אימונים, מתייעצים עם רופא לפני שמתחילים.</p></div></details>
+  <details><summary>פרטיות</summary><div class="tx"><p>התוכנית, היומן, הדופק והפציעות נשמרים בדפדפן שלך ולא נשלחים למי שמפעיל את TEEP. אין הרשמה ואין מעקב. מי שיש לו גישה למכשיר ולדפדפן שלך יכול לראות אותם.</p><p>האתר מתארח ב־GitHub. כמו בכל אתר, GitHub רואה את כתובת ה־IP של מי שנכנס.</p><p>הצד השני: אם המכשיר אבד או שהנתונים בדפדפן נמחקו, אי אפשר לשחזר בלי גיבוי. קובץ הגיבוי מכיל גם דופק ופציעות, אז שומרים אותו במקום פרטי.</p></div></details>
+  <details><summary>לא ייעוץ רפואי</summary><div class="tx"><p>TEEP מציעה אימונים לפי כללים כלליים. היא לא מכירה את המצב הרפואי שלך ולא מחליפה רופא או מאמן.</p><p><b>כאב בחזה או קוצר נשימה לא רגיל: עוצרים ומזעיקים עזרה רפואית מיד.</b></p><p>סחרחורת או כאב שמחמיר: עוצרים ופונים לרופא. כאב חזק, נפיחות, נימול או קושי לדרוך: לא מתאמנים ופונים לרופא.</p><p>עם מחלה, פציעה, היריון או אחרי תקופה ארוכה בלי אימונים, מתייעצים עם רופא לפני שמתחילים.</p></div></details>
   <p class="ab-acc" data-acc hidden><a href="privacy.html">פרטיות ותנאי שימוש</a></p>
   <p class="ab-acc" data-acc hidden><a href="accessibility.html">הצהרת נגישות</a></p>
   <div class="del" id="abDel"></div>
@@ -609,7 +609,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
       <div class="wl-w" role="img" aria-label="שבוע לדוגמה: ריצות, כוח, ענף נוסף ומנוחה"><span>א׳<b>A</b></span><span>ב׳<b>R</b></span><span>ג׳<b>MT</b></span><span>ד׳<b>B</b></span><span>ה׳<b>MT</b></span><span class="q">ו׳<b>R</b></span><span class="o">ש׳<b>—</b></span></div>
       <p class="wl-i" id="wlIos" hidden>באייפון: קודם מוסיפים את TEEP למסך הבית, ורק אז בונים תוכנית. <button type="button" id="wlHow">איך עושים את זה?</button></p>
       <div class="wl-b"><button type="button" class="pri" id="wlNew">לבנות תוכנית שלי</button><a class="wl-d" href="about.html">מה זה TEEP?</a></div>
-      <p class="wl-n">בלי הרשמה. הנתונים נשמרים רק במכשיר הזה. האימונים הם הצעה ולא ייעוץ רפואי.<br><button type="button" id="wlRes">יש לי גיבוי, לשחזר אותו</button> <button type="button" id="wlAb">התקנה ופרטיות</button> <button type="button" id="wlFb" hidden>שליחת משוב</button> <a data-acc href="accessibility.html" hidden>הצהרת נגישות</a> <a data-acc href="privacy.html" hidden>פרטיות ותנאי שימוש</a></p>
+      <p class="wl-n">בלי הרשמה. הנתונים נשמרים בדפדפן שלך ולא נשלחים אלינו. האימונים הם הצעה ולא ייעוץ רפואי.<br><button type="button" id="wlRes">יש לי גיבוי, לשחזר אותו</button> <button type="button" id="wlAb">התקנה ופרטיות</button> <button type="button" id="wlFb" hidden>שליחת משוב</button> <a data-acc href="accessibility.html" hidden>הצהרת נגישות</a> <a data-acc href="privacy.html" hidden>פרטיות ותנאי שימוש</a></p>
     </section>
     <div id="appTop" hidden>
       <div id="bakNote" role="status" hidden></div>
@@ -1096,6 +1096,7 @@ function makeEngine(C){
       'כללים: '+rules().join(' ')+(Z?' באינטרוולים הדופק בהתאוששות צריך לרדת ל־'+(Z[2]+1)+'.':'')+' אחרי אימון קשה (Relative Effort מעל 100) הריצה הבאה קלה.\n'+
       (x=>x?'פציעה פעילה מאז '+key(x.a)+(x.part?', אזור: '+({leg:'רגל',arm:'יד או כתף',back:'גב'}[x.part]||'אחר'):'')+'. אימונים שירדו מופיעים בתוכנית כ"ירד: פציעה". אל תאבחן, אל תציע להחזיר אותם לפני שהמתאמן מסמן "חזרתי", ואם הכאב חזק או נמשך הפנה לרופא או לפיזיותרפיסט.\n':'')(injOf(new Date(new Date().setHours(0,0,0,0))))+
       (r=>r?'המרוץ הבא: '+raceNm(r.dist)+' בתאריך '+key(r.x)+'. אל תציע להוסיף עומס בימי הורדת העומס שלפניו.\n':'')(races.find(r=>r.x>=new Date(new Date().setHours(0,0,0,0))))+
+      'אם המתאמן מדווח על כאב בחזה או קוצר נשימה לא רגיל, אמור לו לעצור ולהזעיק עזרה רפואית מיד. על סחרחורת או כאב שמחמיר, אמור לו לעצור ולפנות לרופא.\n'+
       'אם אתה מציע לשנות ימים, כתוב בדיוק אילו ימים להחליף (המתאמן מחליף ביומן בעצמו).';
   }
   return {W,Z,baseId,planId,fix,breakOf,rampOf,injOf,injRamp,catOf,blocked,isDeload,workout,rules,profile,easySec,goalSec,curSec,goalT,estSec,refSec,longD,oneRun,TD,start,D,races,raceAt,nearRace,raceNm,TAPER,RECOV,runOn,isLight};
@@ -2464,7 +2465,7 @@ function injHTML(seg){
     '<div><p class="q">מה עדיין אפשר לעשות בלי כאב?</p><p class="hint">'+(B.part==='leg'||B.part==='arm'?'סימנתי רק מה שלא אמור לגעת באזור. אפשר לשנות בנגיעה.':'לא סימנתי כלום. מסמנים רק מה שבטוח לא כואב.')+'</p><ul class="bl">'+injCats().map(([c,t])=>'<li><label><input type="checkbox" data-c="'+esc(c)+'"'+(B.ok.has(c)?' checked':'')+'><span class="'+(B.ok.has(c)?'':'off')+'">'+fmt(t)+(c==='F'&&(B.part==='leg'||B.part==='arm')?' (בלי האזור שכואב)':'')+'</span></label></li>').join('')+'</ul></div>'+
     (n?'':'<div class="dts"><label>ממתי?<input type="date" id="ijF" max="'+key(today)+'" value="'+esc(B.ifrom)+'"></label></div>')+
     '<div id="ijPv" aria-live="polite">'+injPreview()+'</div>'+
-    '<p class="med"><b>TEEP לא מאבחן.</b> כאב חזק, נפיחות, נימול או קושי לדרוך: לא מתאמנים ופונים לרופא. כאב בחזה או קוצר נשימה: עזרה רפואית מיד.</p>'+
+    '<p class="med"><b>TEEP לא מאבחנת.</b> כאב בחזה או קוצר נשימה לא רגיל: עוצרים ומזעיקים עזרה רפואית מיד. סחרחורת או כאב שמחמיר: עוצרים ופונים לרופא. כאב חזק, נפיחות, נימול או קושי לדרוך: לא מתאמנים ופונים לרופא.</p>'+
     '<button type="button" class="go" id="ijSave"'+(injErr()?' disabled':'')+'>'+(n?'לעדכן מה אפשר':'לעדכן את התוכנית')+'</button>';
   return h}
 /* which exercises a kept session may hold while something hurts */
