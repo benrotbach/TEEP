@@ -563,7 +563,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
   <div class="bd" id="rsBody"></div>
 </dialog><input type="file" id="resFile" accept=".json,application/json" hidden>
 <dialog id="abDlg" aria-labelledby="abT">
-  <div class="hd"><h2 id="abT">התקנה ופרטיות</h2><button type="button" class="x" id="abX" aria-label="סגור">✕</button></div>
+  <div class="hd"><h2 id="abT">התקנה ונתונים</h2><button type="button" class="x" id="abX" aria-label="סגור">✕</button></div>
   <details id="abIos"><summary>התקנה באייפון</summary><ol><li>פותחים את האתר בספארי.</li><li>לוחצים על כפתור השיתוף ובוחרים "הוספה למסך הבית".</li><li>פותחים את TEEP מהסמל החדש, ורק אז בונים את התוכנית.</li></ol><div class="tx"><p>חשוב להתקין לפני שבונים: האפליקציה במסך הבית לא רואה את מה שנשמר בספארי. כבר בנית בספארי? מורידים שם גיבוי, ומשחזרים אותו באפליקציה.</p></div></details>
   <details id="abAnd"><summary>התקנה באנדרואיד</summary><ol><li>פותחים את האתר ב־Chrome.</li><li>לוחצים על שלוש הנקודות ובוחרים "הוספה למסך הבית" או "התקנת האפליקציה".</li></ol></details>
   <details><summary>פרטיות</summary><div class="tx"><p>התוכנית, היומן, הדופק והפציעות נשמרים בדפדפן שלך ולא נשלחים למי שמפעיל את TEEP. אין הרשמה ואין מעקב. מי שיש לו גישה למכשיר ולדפדפן שלך יכול לראות אותם.</p><p>האתר מתארח ב־GitHub. כמו בכל אתר, GitHub רואה את כתובת ה־IP של מי שנכנס.</p><p>הצד השני: אם המכשיר אבד או שהנתונים בדפדפן נמחקו, אי אפשר לשחזר בלי גיבוי. קובץ הגיבוי מכיל גם דופק ופציעות, אז שומרים אותו במקום פרטי.</p></div></details>
@@ -609,7 +609,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
       <div class="wl-w" role="img" aria-label="שבוע לדוגמה: ריצות, כוח, ענף נוסף ומנוחה"><span>א׳<b>A</b></span><span>ב׳<b>R</b></span><span>ג׳<b>MT</b></span><span>ד׳<b>B</b></span><span>ה׳<b>MT</b></span><span class="q">ו׳<b>R</b></span><span class="o">ש׳<b>—</b></span></div>
       <p class="wl-i" id="wlIos" hidden>באייפון: קודם מוסיפים את TEEP למסך הבית, ורק אז בונים תוכנית. <button type="button" id="wlHow">איך עושים את זה?</button></p>
       <div class="wl-b"><button type="button" class="pri" id="wlNew">לבנות תוכנית שלי</button><a class="wl-d" href="about.html">מה זה TEEP?</a></div>
-      <p class="wl-n">בלי הרשמה. הנתונים נשמרים בדפדפן שלך ולא נשלחים אלינו. האימונים הם הצעה ולא ייעוץ רפואי.<br><button type="button" id="wlRes">יש לי גיבוי, לשחזר אותו</button> <button type="button" id="wlAb">התקנה ופרטיות</button> <button type="button" id="wlFb" hidden>שליחת משוב</button> <a data-acc href="accessibility.html" hidden>הצהרת נגישות</a> <a data-acc href="privacy.html" hidden>פרטיות ותנאי שימוש</a></p>
+      <p class="wl-n">בלי הרשמה. הנתונים נשמרים בדפדפן שלך ולא נשלחים אלינו. האימונים הם הצעה ולא ייעוץ רפואי.<br><button type="button" id="wlRes">יש לי גיבוי, לשחזר אותו</button> <button type="button" id="wlAb">התקנה ונתונים</button> <button type="button" id="wlFb" hidden>שליחת משוב</button> <a data-acc href="accessibility.html" hidden>הצהרת נגישות</a> <a data-acc href="privacy.html" hidden>פרטיות ותנאי שימוש</a></p>
     </section>
     <div id="appTop" hidden>
       <div id="bakNote" role="status" hidden></div>
@@ -621,7 +621,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
         <nav class="nav" id="weekNav" aria-label="ניווט שבוע"><button type="button" id="prev">&rarr; שבוע קודם</button><button type="button" id="now">היום</button><button type="button" id="next">שבוע הבא &larr;</button></nav>
         <span class="sp"></span>
         <div class="nav" id="brkBox"><button type="button" id="brkBtn">השבוע לא כרגיל</button></div>
-        <nav class="nav" id="setNav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="toCal" hidden>ייצוא ליומן</button><button type="button" id="toBak" hidden>גיבוי</button><button type="button" id="toRes" hidden>שחזור מגיבוי</button><button type="button" id="toAb" hidden>התקנה ופרטיות</button><button type="button" id="toFb" hidden>שליחת משוב</button><button type="button" id="toOwn" hidden>לתוכנית שלי</button><button type="button" id="openSet">הגדרות</button></nav>
+        <nav class="nav" id="setNav" aria-label="הגדרות"><button type="button" id="resetDemo" hidden>אפס הדגמה</button><button type="button" id="toCal" hidden>ייצוא ליומן</button><button type="button" id="toBak" hidden>גיבוי</button><button type="button" id="toRes" hidden>שחזור מגיבוי</button><button type="button" id="toAb" hidden>התקנה ונתונים</button><button type="button" id="toFb" hidden>שליחת משוב</button><button type="button" id="toOwn" hidden>לתוכנית שלי</button><button type="button" id="openSet">הגדרות</button></nav>
       </div>
       <section data-nav-t="today">
         <div class="strip" id="strip" role="group" aria-label="ימי השבוע"></div>
