@@ -2070,7 +2070,14 @@ const gymEff=()=>{const x=G.done[G.done.length-1];return x?'<div class="ef" role
 let G=null,gTick=null,gWake=null,gAudio=null;
 function gymBuzz(){try{const l=document.createElement('label'),i=document.createElement('input');l.setAttribute('aria-hidden','true');l.style.display='none';i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.body.appendChild(l);l.click();l.remove()}catch(e){}}
 function gymBeep(){const el=$('gym');el.classList.remove('g-flash');void el.offsetWidth;el.classList.add('g-flash');setTimeout(()=>el.classList.remove('g-flash'),3200);[0,300,600,900,1200].forEach(t=>setTimeout(gymBuzz,t));try{gAudio=gAudio||new (window.AudioContext||window.webkitAudioContext)();const t=gAudio.currentTime;[0,.25,.5].forEach(d=>{const o=gAudio.createOscillator(),v=gAudio.createGain();o.frequency.value=880;v.gain.setValueAtTime(.0001,t+d);v.gain.exponentialRampToValueAtTime(.4,t+d+.02);v.gain.exponentialRampToValueAtTime(.0001,t+d+.18);o.connect(v);v.connect(gAudio.destination);o.start(t+d);o.stop(t+d+.2)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200,100,300])}catch(e){}}
-function gymOpen(k,p){
+/* the screen stays on while gym mode is up. The phone drops the lock when the app leaves the screen, so it is asked for again */
+function gymAwake(){if(!G||document.hidden||(gWake&&!gWake.released))return;try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>{if(G)gWake=w;else w.release()}).catch(()=>{})}catch(e){}}
+document.addEventListener('visibilitychange',gymAwake);
+/* the phone may drop the page while the screen is off. A workout that was on the screen comes back by itself, for 3 hours from the last press */
+let gymTried=false;
+function gymBack(){if(gymTried||G||!E||$('app').hidden)return;gymTried=true;const o=LS.get('gym-open'),k=key(today);if(!o||o.k!==k||Date.now()-o.at>108e5)return;const p=planOf(today);if(p&&(p.c==='a'||p.c==='b'))gymOpen(k,p,true)}
+const gymHere=()=>LS.set('gym-open',{k:G.k,at:Date.now()});
+function gymOpen(k,p,back){
   const sv=gymLoad(k);G=sv||{k,plan:gymPlan(k,p),i:0,set:0,done:[],cur:null,rest:0};
   if(!G.plan){G=null;return}
   G.eff=G.eff||{};G.skip=G.skip||{};gymHand();
@@ -2080,8 +2087,7 @@ function gymOpen(k,p){
   try{if(navigator.audioSession)navigator.audioSession.type='transient'}catch(e){}
   try{if(gAudio&&gAudio.state==='suspended')gAudio.resume()}catch(e){}
   if(G.rest&&G.rest>Date.now()-60000)gymRestTick();else G.rest=0;
-  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>{gWake=w}).catch(()=>{})}catch(e){}
-  $('gym').hidden=false;document.body.style.overflow='hidden';gymDraw();
+  $('gym').hidden=false;document.body.style.overflow='hidden';if(!back)gymHere();gymAwake();gymDraw();
 }
 /* gymKeep: the place in the workout, on the device only. gymSave: the log of the day too */
 function gymKeep(){LS.set(gymKey(G.k),{k:G.k,plan:G.plan,i:G.i,set:G.set,done:G.done,cur:G.cur,eff:G.eff,hand:G.hand,from:G.from,rest:G.rest||0,beeped:!!G.beeped,skip:G.skip})}
@@ -2089,7 +2095,7 @@ function gymSave(){gymKeep();gymPut()}
 function gymClose(fin){
   clearInterval(gTick);gTick=null;try{gWake&&gWake.release()}catch(e){}gWake=null;
   if(G){if(fin){LS.set(gymKey(G.k),{fin:1});gymPut()}else gymSave()}
-  G=null;$('gym').hidden=true;document.body.style.overflow='';lfEdit=-1;drawAll();
+  G=null;LS.set('gym-open',null);$('gym').hidden=true;document.body.style.overflow='';lfEdit=-1;drawAll();
 }
 function gymCur(){const e=G.plan[G.i];if(!G.cur||G.cur.n!==e.n){const t=G.set?gymLog().filter(x=>x.n===e.n).pop():null;G.cur={n:e.n,w:t?t.w:e.w,r:t?t.r:e.r}}return G.cur}
 /* sets done of each exercise of the plan: the log of the day is shared out over the plan in order, so a drop set fills after the first row */
@@ -2135,6 +2141,7 @@ function gymRestTick(){clearInterval(gTick);gTick=setInterval(()=>{if(!G||!G.res
 function gymNext(){const j=G.i,c=G.cur;gymSeek(j);if(G.i===j)G.cur=c}
 $('gym').addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(!b||!G)return;const a=b.dataset.g;
   try{gAudio=gAudio||new (window.AudioContext||window.webkitAudioContext)();if(gAudio.state==='suspended')gAudio.resume()}catch(e){}
+  gymHere();gymAwake();
   if(a==='close'){gymClose(false);return}
   if(a==='finish'){gymClose(true);return}
   if(a==='eff'){const n=b.dataset.n,v=+b.dataset.v;if(G.eff[n]===v)delete G.eff[n];else G.eff[n]=v;gymSave();gymDraw();return}
@@ -3181,7 +3188,7 @@ if(OWN&&/^https:\/\//.test(FEEDBACK)){const dg=$('fbDlg'),U=navigator.userAgent,
 function asState(st){return {done:st.done||{},swaps:st.swaps||{},tests:st.tests||{},morning:st.morning||{},seen:st.seen||{},lifts:st.lifts||{},files:st.files||{},skip:st.skip||{},races:st.races||{},also:st.also||{}}}
 function startLocal(){
   const st=LS.get('train-state');if(st)S=asState(st);
-  const c=LS.get('train-settings');if(c){C=c;showApp()}else if(OWN)screen('welcome');else openSetup();
+  const c=LS.get('train-settings');if(c){C=c;showApp();gymBack()}else if(OWN)screen('welcome');else openSetup();
 }
 (async()=>{
   const Cl=DEMO?DemoPlatform:OWN?OwnPlatform:window.claude;
@@ -3196,16 +3203,18 @@ function startLocal(){
   try{const [d,u]=await Promise.all([Cl.use('db'),Cl.use('user')]);db=d;id=u?await u.id():null}catch(e){}
   if(!db||!id){startLocal();return}
   setRef=db.doc('data/users/'+id+'/settings');stRef=db.doc('data/users/'+id+'/state');
-  let gotSet=false;
+  let gotSet=false,gotSt=false;
   const timer=setTimeout(()=>{if(!gotSet){setSync('bad','שמירה בענן: לא זמינה כרגע');setRef=stRef=null;startLocal()}},10000);
   stRef.onSnapshot(snap=>{
     if(snap.exists){const v=JSON.parse(JSON.stringify(snap.data()||{}));S={done:{...(v.done||{})},swaps:{...(v.swaps||{})},tests:{...(v.tests||{})},morning:{...(v.morning||{})},seen:{...(v.seen||{})},lifts:{...(v.lifts||{})},files:{...(v.files||{})},skip:{...(v.skip||{})},races:{...(v.races||{})},also:{...(v.also||{})}};LS.set('train-state',localState())}
     if(E&&!$('app').hidden)drawAll();
+    gotSt=true;if(gotSet)gymBack();
   },()=>{});
   setRef.onSnapshot(snap=>{
     const first=!gotSet;gotSet=true;clearTimeout(timer);setSync('ok',DEMO?'שמירה: בדפדפן הזה':'שמירה: מסונכרן בין מכשירים');
     if(snap.exists){C=JSON.parse(JSON.stringify(snap.data()));LS.set('train-settings',localC());if($('setupZone').hidden||first){showApp()}}
     else if(first)openSetup();
+    if(gotSt)gymBack();
   },()=>{clearTimeout(timer);setRef=stRef=null;setSync('bad','שמירה בענן נכשלה, נשמר במכשיר');if(!gotSet){gotSet=true;startLocal()}});
 })();
 }
