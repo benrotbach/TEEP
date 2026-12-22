@@ -2245,13 +2245,13 @@ function gymPaint(){
     '<button type="button" class="g-ok" data-g="ok"'+(c.w==null?' disabled':'')+'>✓ סיימתי סט</button>'+
     gymMoreRow()+'<div class="g-sub"><button type="button" data-g="eq">להחליף ציוד</button><button type="button" data-g="pick">דילוג / תרגיל אחר</button></div><div class="g-sub">'+(G.done.length||G.hand?'<button type="button" data-g="sets">לתקן סט קודם</button>':'')+(G.done.length?'<button type="button" data-g="undo">בטל סט אחרון</button>':'')+'<button type="button" data-g="end">סיים אימון</button></div></div>';
 }
-function gymRestTick(){clearInterval(gTick);let at=Date.now();gTick=setInterval(()=>{if(!G||!G.rest){clearInterval(gTick);return}const now=Date.now(),left=G.rest-now;let was=G.beeped;
+function gymRestTick(){clearInterval(gTick);let at=Date.now();gTick=setInterval(()=>{if(!G||!G.rest){clearInterval(gTick);return}const now=Date.now(),left=G.rest-now;let re=false;
   /* the clock stood still: the app was in the background */
-  if((now-at>5000||document.hidden)&&left<=0&&!G.away){G.away=true;if(left<-60000)G.beeped=true;was=!G.beeped}at=now;
-  if(left<=0&&!G.beeped){G.beeped=true;gymKeep();gymBeep();$('gSay').textContent='המנוחה נגמרה, אפשר להתחיל.';setTimeout(()=>{$('gSay').textContent=''},5000)}
-  /* only the clock moves, so a press on a button is never lost to a redraw */
+  if((now-at>5000||document.hidden)&&left<=0&&!G.away){G.away=true;if(left<-60000)G.beeped=true;re=true}at=now;
+  if(left<=0&&!G.beeped){G.beeped=re=true;gymKeep();gymBeep();$('gSay').textContent='המנוחה נגמרה, אפשר להתחיל.';setTimeout(()=>{$('gSay').textContent=''},5000)}
+  /* only the clock moves, so a press on a button is never lost to a redraw. The screen is drawn again when the rest is over (or not any more) and it does not say so yet */
   if(G.pick||G.sets||G.sw){if(left<-60000&&!G.away){G.rest=0;clearInterval(gTick)}return}
-  const ck=$('gym').querySelector('.g-clock');if(ck&&was===G.beeped){const t=Math.max(0,Math.ceil(left/1000));ck.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}else gymDraw();if(left<-60000&&!G.away){G.rest=0;clearInterval(gTick);gymDraw()}},250)}
+  const ck=$('gym').querySelector('.g-clock');if(ck&&!re&&!!$('gym').querySelector('.g-fin')===(left<=0)){const t=Math.max(0,Math.ceil(left/1000));ck.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}else gymDraw();if(left<-60000&&!G.away){G.rest=0;clearInterval(gTick);gymDraw()}},250)}
 /* after a set: the same exercise while it has sets left (its weight stays), else the next one */
 function gymNext(){const j=G.i,c=G.cur;gymSeek(j);if(G.i===j)G.cur=c}
 $('gym').addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(!b||!G)return;const a=b.dataset.g;
