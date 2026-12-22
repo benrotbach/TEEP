@@ -2520,9 +2520,12 @@ function swUndo(){const u=swLast;swLast=null;if(!u||swState(u.a,u.b)!==u.now){dr
   for(const f of ['swaps','done','also','skip'])for(const k of [u.a,u.b]){const v=u.was[f][k];if(v!==undefined)(S[f]=S[f]||{})[k]=v;else if(S[f])delete S[f][k]}
   save();drawAll();const b=$('mv')||hero.querySelector('h2');if(b){if(b.id!=='mv')b.tabIndex=-1;b.focus({preventScroll:true})}}
 function swapHTML(d,p){return swUndoHTML(key(d))+swapBox(d,p)}
-function swapBox(d,p){const days=weekDays(),k=key(d),r=recOf(d);if(/^[VG]$/.test(p.id)||!days.some(x=>key(x)===k))return '';
+/* a day before the plan started has no workout to give back, so a swap with it would double one */
+const offPlan=d=>E.planId(d)==null;
+function swapBox(d,p){const days=weekDays().filter(x=>!offPlan(x)),k=key(d),r=recOf(d);if(/^[VG]$/.test(p.id)||!days.some(x=>key(x)===k))return '';
   if(r)return '<p class="swap-no">'+fmt(RECTXT[r])+'</p>';
-  return '<div class="swap"><label for="mv">'+(p.also?'החלף את שני האימונים עם יום אחר':'החלף עם יום אחר')+'</label><select id="mv"><option value="">בחר יום…</option>'+days.filter(x=>key(x)!==k&&!/^[VG]$/.test(idOf(x))&&!recOf(x)).map(x=>{const q=planOf(x);return '<option value="'+key(x)+'">'+esc(DAYS[x.getDay()]+' '+short(x)+' · '+(q?nameOf(q)+(q.also?' + '+q.also.t:''):'—'))+'</option>'}).join('')+'</select></div>'}
+  const to=days.filter(x=>key(x)!==k&&!/^[VG]$/.test(idOf(x))&&!recOf(x));if(!to.length)return '';
+  return '<div class="swap"><label for="mv">'+(p.also?'החלף את שני האימונים עם יום אחר':'החלף עם יום אחר')+'</label><select id="mv"><option value="">בחר יום…</option>'+to.map(x=>{const q=planOf(x);return '<option value="'+key(x)+'">'+esc(DAYS[x.getDay()]+' '+short(x)+' · '+(q?nameOf(q)+(q.also?' + '+q.also.t:''):'—'))+'</option>'}).join('')+'</select></div>'}
 function wireSwap(k){const un=$('swUn');if(un)un.addEventListener('click',swUndo);const mv=$('mv');if(mv)mv.addEventListener('change',()=>{if(mv.value)swap(k,mv.value)})}
 /* moved days that cannot go back: the recorded ones, and the days they were swapped with, so that no workout is doubled or lost */
 function resetKeep(days){const M=days.filter(d=>S.swaps[key(d)]),now=d=>S.swaps[key(d)],was=d=>E.planId(d),K=M.filter(recOf);
@@ -2533,7 +2536,7 @@ function resetKeep(days){const M=days.filter(d=>S.swaps[key(d)]),now=d=>S.swaps[
     /* strength added on a rest day has no partner. Anything else without one: leave the whole week */
     return up.every(i=>i==='R')?K:M}}
 function swap(k1,k2){
-  if(recOf(mk(k1))||recOf(mk(k2))){drawAll();return}
+  if(recOf(mk(k1))||recOf(mk(k2))||offPlan(mk(k1))||offPlan(mk(k2))){drawAll();return}
   const was=JSON.parse(JSON.stringify({swaps:S.swaps||{},done:S.done||{},also:S.also||{},skip:S.skip||{}})),a=rawId(mk(k1)),b=rawId(mk(k2)),sk=S.skip||(S.skip={}),s1=sk[k1],s2=sk[k2];
   S.swaps[k1]=b;S.swaps[k2]=a;
   /* a hand mark belongs to the workout that was there */
@@ -3073,7 +3076,10 @@ function navSync(){const j=$('jump');if(!j)return;const cb=$('coachBand'),off=!c
  j.addEventListener('click',e=>{const b=e.target.closest('button[data-nav]');if(b){hold=Date.now()+900;mark(b.dataset.nav)}else if(e.target.closest('[data-ask]')){hold=Date.now()+900;mark('coach')}});
  {const mo=new MutationObserver(navSync);mo.observe($('app'),{attributes:true,attributeFilter:['hidden']});mo.observe($('coachBand'),{attributes:true,attributeFilter:['hidden']})}
 }
-function drawAll(){setTimeout(navSync,0);if(!E)return;clearTimeout(allT);if(pressed){allT=setTimeout(drawAll,60);return}drawBakNote();if(typing()){drawWeek();drawRuns();drawProg();return}drawHero();drawWeek();drawRuns();drawProg()}
+function drawAll(){setTimeout(navSync,0);if(!E)return;clearTimeout(allT);if(pressed){allT=setTimeout(drawAll,60);return}
+  /* copies left by an old swap with a day before the plan */
+  for(const k of Object.keys(S.swaps||{}))if(k<C.start&&offPlan(mk(k)))delete S.swaps[k];
+  drawBakNote();if(typing()){drawWeek();drawRuns();drawProg();return}drawHero();drawWeek();drawRuns();drawProg()}
 
 $('prev').addEventListener('click',()=>{ws=add(ws,-7);sel=ws;drawAll();watchWeek()});
 $('next').addEventListener('click',()=>{ws=add(ws,7);sel=ws;drawAll();watchWeek()});
@@ -3166,7 +3172,7 @@ function drawForm(){
    $('curLab').textContent='הזמן הנוכחי שלך'+(hf?' ב־10 ק״מ':'')+' (לא חובה)';$('distHint').hidden=!hf;$('distHint').textContent='לפחות 2 ריצות בשבוע, ואחת מהן ארוכה ומתארכת עד '+LONG+' ק״מ. המבחן הוא על 10 ק״מ, וממנו מעריכים את הזמן לחצי.'}
   {const v=$('fRace').value,e=raceErr(v),n=v?Math.round((mk(v)-today)/864e5):0,tp={3:7,5:7,10:10,21.1:14}[F.goal.dist];$('raceX').hidden=!v;
    $('raceHint').textContent=e||(!v?'יש מרוץ? התוכנית תוריד עומס לקראתו גם בריצה וגם בכוח, ותחזור בהדרגה אחריו.':(n===0?'המרוץ היום.':n===1?'המרוץ מחר.':'עוד '+n+' ימים.')+' ב־'+tp+' הימים שלפניו יורדים בק״מ ובכוח, בלי רגליים כבדות בסוף, ויום לפני נחים.'+(n<=tp?' נשאר מעט זמן, אז מורידים עומס כבר עכשיו.':''))}
-  const zz=F.hr.zones||(+F.hr.max?[.64,.79,.87,.945].map(f=>Math.floor(f*F.hr.max)):null);
+  const zz=F.hr.zones||(+F.hr.max>=+$('fMax').min&&+F.hr.max<=+$('fMax').max?[.64,.79,.87,.945].map(f=>Math.floor(f*F.hr.max)):null);
   $('zHint').textContent=zz?'אזור 2 לריצה קלה: '+(zz[0]+1)+'–'+zz[1]+'. בהתאוששות בחזרות מחכים שהדופק ירד ל־'+(zz[2]+1)+'.':'בלי דופק, ההנחיות יהיו לפי קצב ומאמץ.';
   $('fSports').innerHTML=F.sports.map((s,i)=>'<div class="sport" data-i="'+i+'"><div class="two"><label>שם הענף<input data-k="name" value="'+esc(s.name)+'" placeholder="איגרוף תאילנדי"></label><label>הערה (לא חובה)<input data-k="note" value="'+esc(s.note||'')+'" placeholder="אימון ערב"></label></div><label>קיצור על לוח השבוע (לא חובה)<input data-k="code" dir="ltr" maxlength="3" value="'+esc(s.code||'')+'" placeholder="'+esc(sportCode({name:s.name}))+'"></label><p class="hint">כך הענף יופיע בלוח השבוע: <b class="sc-x" dir="ltr">'+esc(sportCode(s))+'</b>. עד 3 אותיות באנגלית. משאירים ריק, והאפליקציה תבחר לבד.</p><p class="lab">באילו ימים</p><div class="chips">'+chipsHTML(DAYS.map((_,d)=>(s.days||[]).includes(d)))+'</div><label class="check"><input type="checkbox" data-k="legs"'+(s.legs?' checked':'')+'> מעמיס על הרגליים</label><p class="hint">מסמנים אם הענף עובד הרבה על הרגליים, כמו כדורגל, אופניים או איגרוף תאילנדי. ככה התוכנית תשתדל לא לשים ריצה קשה צמוד אליו, ובאימון כוח שיום לפניו יהיה סט אחד פחות ברגליים.</p><button type="button" class="rm">הסר ענף</button></div>').join('');
   drawPreview();
@@ -3235,9 +3241,12 @@ $('sf').addEventListener('submit',e=>{
   const rv=$('fRace').value;if(ro&&(raceErr(rv)||$('fRace').validity.badInput))err.push('תאריך המרוץ: '+(raceErr(rv)||'התאריך לא תקין.'));
   if(F.focus==='strength'&&!+F.strength.n)err.push('במטרת כוח צריך לפחות אימון כוח אחד בשבוע.');
   if(!F.days.some(Boolean))err.push('צריך לפחות יום פנוי אחד.');
-  if(ro&&!(+F.easyStart>=2))err.push('מרחק הריצה הקלה הראשונה חסר.');
-  if(ro&&F.track.has&&!(+F.track.lap>=100))err.push('אורך ההקפה חסר.');
-  if(F.hr.zones&&!(F.hr.zones.every(x=>x>60)&&F.hr.zones.every((x,i,a)=>!i||x>a[i-1])))err.push('אזורי הדופק צריכים לעלות מאזור לאזור.');
+  /* the form is novalidate, so the limits written on the fields are checked here */
+  const off=(id,v)=>{const x=$(id);return x.validity.badInput||!(v>=+x.min&&v<=+x.max)},lim=id=>'בין '+$(id).min+' ל־'+$(id).max;
+  if(ro&&off('fEasy',+F.easyStart))err.push('הריצה הקלה הראשונה צריכה להיות '+lim('fEasy')+' ק״מ.');
+  if($('fMax').validity.badInput||$('fMax').value!==''&&off('fMax',+$('fMax').value))err.push('הדופק המקסימלי צריך להיות '+lim('fMax')+'. אפשר גם להשאיר ריק.');
+  if(ro&&F.track.has&&off('fLap',+F.track.lap))err.push('אורך ההקפה צריך להיות '+lim('fLap')+' מטר.');
+  if(F.hr.zones&&!(F.hr.zones.every(x=>x>60&&x<=+$('fMax').max)&&F.hr.zones.every((x,i,a)=>!i||x>a[i-1])))err.push('אזורי הדופק צריכים לעלות מאזור לאזור, עד '+$('fMax').max+' לכל היותר.');
   if(+F.strength.n&&F.strength.split==='AB'&&F.strength.grp==='own'&&!(F.strength.ga||[]).length)err.push('בחר לפחות קבוצת שרירים אחת לאימון A.');
   for(const s of F.sports){const nm=String(s.name||'').trim(),n=(s.days||[]).length;if(!nm&&n)err.push('לענף שהוספת חסר שם. כותבים שם, או מסירים אותו.');else if(nm&&!n)err.push('לא נבחרו ימים ל'+nm+'.')}
   if(err.length){$('sfErr').textContent=err.join(' ');return}
