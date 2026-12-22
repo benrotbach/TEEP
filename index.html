@@ -461,7 +461,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])){background:var
 .pv .code.mt{font-size:58px}
 .msg{margin-top:12px;display:grid;gap:6px}
 .msg p{border:1px solid var(--ink);padding:8px 12px;font-size:15px}
-.actions2{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.actions2{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}@media (max-width:760px){.actions2{position:sticky;bottom:0;z-index:5;background:var(--paper);margin:28px calc(-1*var(--pad)) 0;padding:12px var(--pad) max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);flex-wrap:nowrap}.actions2 .pri{flex:2;white-space:nowrap;font-size:18px;padding:0 12px}.actions2>button:not(.pri){flex:1;min-width:0}}
 .pri{height:64px;padding:0 36px;background:var(--accent);color:var(--on-accent);font-weight:900;font-size:22px;letter-spacing:-.01em}
 .sec2{height:64px;padding:0 28px;border:2px solid var(--ink);font-weight:700;font-size:18px}
 .err{color:#B42318;font-weight:700;margin-top:12px}
@@ -2473,7 +2473,10 @@ function drawSum(){
     if(p.c==='a'||p.c==='b'){sp++;if(ok)sd++}
     if(p.q)q={p,ok,d};if(p.also){plan++;if(alsoDone(d,p))done++;else miss.push(p.also.t+' ('+DAYS[d.getDay()]+')')}}
   const T=[],G=[],M=[];
-  T.push(['אימונים',done+'<small>/'+plan+'</small>',plan?(done===plan?'כל מה שתוכנן'+(cur?' עד היום':''):'בוצעו מתוך '+plan+(cur?' עד היום':'')):'עוד אין אימונים שעברו','']);
+  /* done but not in the plan (a run on a rest day): not in the count, said under it */
+  let ex=0;for(const d of days){if(d>today)continue;const p=planOf(d),m=new Set(matched(d,p).concat(p&&p.also?matched(d,p.also):[]).map(a=>a.id));ex+=(acts[key(d)]||[]).filter(a=>a.sport_type!=='Walk'&&!m.has(a.id)).length}
+  const exT=ex?(ex===1?'אימון אחד':ex+' אימונים')+' מחוץ לתוכנית':'';
+  T.push(['אימונים מהתוכנית',done+'<small>/'+plan+'</small>',(plan?(done===plan?'כל מה שתוכנן'+(cur?' עד היום':''):'בוצעו מתוך '+plan+(cur?' עד היום':'')):'עוד אין אימונים מהתוכנית שעברו')+(exT?'. ועוד '+exT:''),'']);
   const km=weekKm(ws,Object.values(acts).flat()),pk=weekKm(add(ws,-7),progActs);
   if(mcp&&(E.runOn!==false||km>0)){const dk=pk==null?null:km-pk;
     T.push(['ריצה',km.toFixed(1)+'<small style="font-family:var(--f-he)"> ק״מ</small>',dk==null?(OWN?'לפי מה שנרשם':'לפי סטרווה'):Math.abs(dk)<0.05?'כמו בשבוע הקודם':(dk>0?'עוד ':'פחות ')+Math.abs(dk).toFixed(1)+' ק״מ מהשבוע הקודם',dk>0.05?'up':''])}
@@ -2565,7 +2568,7 @@ function exOk(k,p,name){const x=E.injOf(mk(k));if(!x||!p)return true;const t=Str
 const exOnly=(k,p,L,f)=>{const o=L.filter(e=>exOk(k,p,f(e)));return o.length?o:L};
 let B=null;
 function brkOpen(tab){if(!E)return;const on=E.breakOf(today),w0=wk0(today),ij=injNow(),ip=ij&&ij.part||(ij&&ij.off.includes('arms')?'arm':'leg');
-  B={part:ip,ok:ij?new Set(injCats().map(c=>c[0]).filter(c=>!ij.off.includes(c))):injFine(ip),ifrom:key(today),tab:typeof tab==='string'?tab:on?'vac':ij?'inj':'busy',w:w0,keep:null,from:key(on?add(on.b,1):today),to:key(add(on?on.b:today,on?7:6))};if(!busyDays(w0).length)B.w=add(w0,7);busyInit();drawBrk();$('brkDlg').showModal();$('brkDlg').scrollTop=0}
+  B={part:ip,ok:ij?new Set(injCats().map(c=>c[0]).filter(c=>!ij.off.includes(c))):injFine(ip),ifrom:key(today),tab:typeof tab==='string'?tab:on?'vac':ij?'inj':'busy',w:w0,keep:null,from:key(on?add(on.b,1):today),to:key(add(on?on.b:today,on?7:6))};if(!busyDays(w0).length||(B.tab==='busy'&&ws>w0))B.w=add(w0,7);busyInit();drawBrk();$('brkDlg').showModal();$('brkDlg').scrollTop=0}
 function busyInit(){const L=busyDays(B.w),sk=S.skip||{};B.keep=L.some(x=>sk[x.k])?new Set(L.filter(x=>!sk[x.k]).map(x=>x.k)):busyPick(B.w,Math.min(2,L.length))}
 function vacErr(){const f=B.from,t=B.to;if(!f||!t)return 'בוחרים תאריך התחלה ותאריך סיום.';if(t<f)return 'תאריך הסיום לפני תאריך ההתחלה.';if(f<C.start)return 'התוכנית התחילה ב־'+short(mk(C.start))+'. בוחרים תאריך מאוחר יותר.';if((mk(t)-mk(f))/864e5>180)return 'אפשר לסמן עד חצי שנה.';return ''}
 function vacPreview(){
@@ -3047,7 +3050,9 @@ function drawPreview(){
     if(t[0]==='S'){const s=SP[+t.slice(1)];return ['mt',s?sportCode(s):'X',s?s.name:'']}
     if(t[0]==='F')return ['a','F','גוף מלא'];const ab=abNm(F.strength);return t[0]==='A'?['a','A',ab[0]]:['b','B',ab[1]]};
   $('pvWeek').innerHTML=W.T.map((t,d)=>{const [c,x,n]=lab(t,d);return '<div class="day"><div class="d-top"><span class="d-name">'+DAYS[d]+'</span></div><div class="code '+c+'" aria-hidden="true">'+esc(x)+'</div><div class="d-bot"><div class="d-title">'+esc(n)+'</div></div></div>'}).join('');
-  $('pvMsg').innerHTML=(ok?W.msgs:['סמן לפחות יום פנוי אחד.']).map(m=>'<p>'+esc(m)+'</p>').join('');
+  /* a new plan starts today: in this week only today and the days after it count */
+  const st=!C&&today.getDay()>0?'התוכנית מתחילה היום, ביום '+DAYS[today.getDay()]+'. השבוע נכנסים רק האימונים מהיום והלאה, ומיום ראשון הקרוב השבוע מלא כמו כאן.':'';
+  $('pvMsg').innerHTML=(ok?W.msgs.concat(st||[]):['סמן לפחות יום פנוי אחד.']).map(m=>'<p>'+esc(m)+'</p>').join('');
 }
 $('sf').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -3348,7 +3353,7 @@ if(OWN&&/^https:\/\//.test(FEEDBACK)){const dg=$('fbDlg'),U=navigator.userAgent,
 function asState(st){return {done:st.done||{},swaps:st.swaps||{},tests:st.tests||{},morning:st.morning||{},seen:st.seen||{},lifts:st.lifts||{},files:st.files||{},skip:st.skip||{},races:st.races||{},also:st.also||{},...(st.gym?{gym:st.gym}:{})}}
 function startLocal(){
   const st=LS.get('train-state');if(st)S=asState(st);
-  const c=LS.get('train-settings');if(c){C=c;showApp();gymBack()}else if(OWN)screen('welcome');else openSetup();
+  const c=LS.get('train-settings');if(c){C=c;showApp();gymBack()}else if(OWN&&!new URLSearchParams(location.search).has('new'))screen('welcome');else openSetup();
 }
 (async()=>{
   const Cl=DEMO?DemoPlatform:OWN?OwnPlatform:window.claude;
