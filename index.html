@@ -1466,7 +1466,9 @@ function withFiles(base){
 function trimFiles(){const L=fileList().sort((a,b)=>a.start_local<b.start_local?1:-1);L.slice(FILE_MAX).forEach(r=>{delete S.files[r.id]});if(OWN)L.slice(80,FILE_MAX).forEach(r=>{if(r.perf)r.perf.laps=[]})}
 /* runs typed by hand (own plan) are kept next to the file workouts, in the same shape, marked man */
 const isMan=id=>!!((S.files||{})[id]||{}).man;
-const doneTxt=M=>!M.length||M.every(a=>isMan(a.id))?'בוצע':M.every(a=>isFileId(a.id))?'בוצע · קובץ':'בוצע · סטרווה';
+/* runs that the iPhone app read from Apple Health */
+const isHk=id=>/^fhk0/.test(String(id));
+const doneTxt=M=>!M.length||M.every(a=>isMan(a.id))?'בוצע':M.every(a=>isHk(a.id))?'בוצע · בריאות':M.every(a=>isFileId(a.id))?'בוצע · קובץ':'בוצע · סטרווה';
 let runDraft=null;
 function runForm(k,p){
   const D=runDraft&&runDraft.k===k?runDraft:null;
@@ -1550,7 +1552,10 @@ async function importFiles(list){
 /* the last thing removed with one press, until the day changes: an exercise {k,i,e} or a run {k,f} */
 let gone=null;
 const goneHTML=k=>gone&&gone.k===k?'<div class="lf-msg" role="status"><span>'+fmt(gone.f?(isMan(gone.f.id)?'הריצה הוסרה.':'הקובץ הוסר.'):'נמחק: '+gone.e.n+'.')+'</span><button type="button" class="btn" id="goneBack">ביטול</button></div>':'';
-function removeFile(id){if(!S.files||!S.files[id])return;const man=isMan(id);gone={k:String(S.files[id].start_local||'').slice(0,10),f:S.files[id]};delete S.files[id];save();fileHooks.forEach(h=>h());drawAll();fileMsg(man?'הריצה הוסרה':'הקובץ הוסר')}
+function removeFile(id){if(!S.files||!S.files[id])return;const man=isMan(id);gone={k:String(S.files[id].start_local||'').slice(0,10),f:S.files[id]};delete S.files[id];if(isHk(id))hkOff(id,1);save();fileHooks.forEach(h=>h());drawAll();fileMsg(man||isHk(id)?'הריצה הוסרה':'הקובץ הוסר')}
+/* a run from Health that was removed here does not come back by itself */
+function hkOff(id,off){LS.set('hk-off',(LS.get('hk-off')||[]).filter(x=>x!==id).concat(off?id:[]).slice(-200))}
+
 {const up=document.getElementById('upFile');if(up)up.addEventListener('change',()=>{const L=[...up.files];up.value='';if(L.length)importFiles(L)})}
 
 const isRun=a=>/Run/.test(a.sport_type||'');
@@ -1687,7 +1692,7 @@ function drawHero(){
   if($('lf'))wireLifts(k,p);
   {const g=isT&&$('gmGo'),box=hero.querySelector('.t-det');if(g&&box&&g.dataset.on){box.prepend(g);g.addEventListener('click',()=>gymOpen(k,p))}}
   hero.querySelectorAll('[data-rs]').forEach(b=>b.addEventListener('click',()=>{S.swaps[k]=b.dataset.rs;save();drawAll()}));
-  if($('goneBack'))$('goneBack').addEventListener('click',()=>{const g=gone;gone=null;if(g.f){S.files[g.f.id]=g.f;save();fileHooks.forEach(h=>h())}else{const L=[...((S.lifts||{})[g.k]||[])];L.splice(Math.min(g.i,L.length),0,g.e);S.lifts[g.k]=L;save()}drawAll()});
+  if($('goneBack'))$('goneBack').addEventListener('click',()=>{const g=gone;gone=null;if(g.f){S.files[g.f.id]=g.f;if(isHk(g.f.id))hkOff(g.f.id,0);save();fileHooks.forEach(h=>h())}else{const L=[...((S.lifts||{})[g.k]||[])];L.splice(Math.min(g.i,L.length),0,g.e);S.lifts[g.k]=L;save()}drawAll()});
   wireGap();
   if(OWN)wireRun(k);
   hero.querySelectorAll('.hrBtn').forEach(b=>b.addEventListener('click',()=>loadHR(b)));
@@ -1696,7 +1701,7 @@ function drawHero(){
   hero.querySelectorAll('.fDel').forEach(b=>b.addEventListener('click',()=>removeFile(b.dataset.id)));
 }
 function fileExtra(a){const f=(S.files||{})[a.id],p=f&&f.perf;
-  return '<span class="src">'+(p&&p.has_heartrate?fmt('דופק ממוצע '+p.average_heartrate+(p.max_heartrate?' · מקסימום '+p.max_heartrate:''))+' · ':'')+(isMan(a.id)?'רישום ידני':'מקובץ')+'</span>'+(isMan(a.id)?'<button type="button" class="btn fEd" data-id="'+esc(a.id)+'">לתקן</button>':'')+'<button type="button" class="btn fDel" data-id="'+esc(a.id)+'">הסר</button>'}
+  return '<span class="src">'+(p&&p.has_heartrate?fmt('דופק ממוצע '+p.average_heartrate+(p.max_heartrate?' · מקסימום '+p.max_heartrate:''))+' · ':'')+(isMan(a.id)?'רישום ידני':isHk(a.id)?'מאפליקציית בריאות':'מקובץ')+'</span>'+(isMan(a.id)?'<button type="button" class="btn fEd" data-id="'+esc(a.id)+'">לתקן</button>':'')+'<button type="button" class="btn fDel" data-id="'+esc(a.id)+'">הסר</button>'}
 /* exercise log: S.lifts[day]=[{n:name,w:kg,r:reps,s:sets,l:reps left in the tank, 0 / 1 (1-2) / 3 (3 or more), only if marked, f:the exercise it stood in for, that day only}] */
 const EFF=[[0,'0','לא נשאר כוח לעוד חזרה'],[1,'1–2','נשארו עוד חזרה או שתיים'],[3,'3+','נשארו 3 חזרות ומעלה']];
 const effTxt=e=>{const x=EFF.find(v=>v[0]===e.l);return x?' · '+x[2]:''};
@@ -3127,7 +3132,20 @@ function watchIn(m){
 function morningIn(m){if(!wPort||!m||!C||!E)return 'later';newDay();const k=key(today);if(m.day!==k)return 'bad';
   const o=S.morning[k]||{},n={...o};if(!o.rhr&&Number.isInteger(m.rhr)&&m.rhr>=30&&m.rhr<=120)n.rhr=m.rhr;if(!o.sleep&&['good','ok','bad'].includes(m.sleep))n.sleep=m.sleep;
   if(n.rhr!==o.rhr||n.sleep!==o.sleep)setAm(k,n);return 'ok'}
-if(wPort){window.teepMorningIn=morningIn;window.teepWatchIn=watchIn;window.teepWatchOut=()=>{wLast='';newDay();watchOut()}}
+/* the runs of the last weeks from Apple Health: {v,runs:[{id,at,m,t,hr,top}]}. They come again on every visit, so only what is new is added. A run typed by hand gives way, a file or a run of the watch app stays */
+function runsIn(m){if(!wPort||!m||!Array.isArray(m.runs)||m.runs.length>400)return 'bad';if(!C||!E||G)return 'later';newDay();
+  const num=(x,a,b)=>typeof x==='number'&&x>=a&&x<=b,off=LS.get('hk-off')||[];let got=0;
+  for(const r of m.runs){
+    if(!r||typeof r.id!=='string'||!/^[a-z0-9]{8,24}$/.test(r.id)||typeof r.at!=='string'||!/^\d{4}-\d\d-\d\dT([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(r.at)||!num(r.m,200,120000)||!num(r.t,60,86400))continue;
+    const k=r.at.slice(0,10),d=mk(k),id='fhk0'+r.id,km=Math.round(r.m/10)/100;if(key(d)!==k||d>today||d<add(today,-90)||off.includes(id)||(S.files||{})[id])continue;
+    const same=fileList().filter(o=>isRun(o)&&o.start_local.slice(0,10)===k&&Math.abs(o.summary.distance-km)<=.2*Math.max(o.summary.distance,km)&&(!isHk(o.id)||Math.abs(new Date(o.start_local)-new Date(r.at))<=6e5));
+    if(same.some(o=>!o.man))continue;
+    S.files=S.files||{};for(const o of same)delete S.files[o.id];
+    const hr=num(r.hr,30,250)?Math.round(r.hr):null,top=num(r.top,30,250)?Math.round(r.top):null;
+    S.files[id]={id,name:FILE_NAMES.Run,sport_type:'Run',start_local:r.at,summary:{distance:km,moving_time:Math.round(r.t),avg_pace_display:mmss(r.t/km)+'/km',relative_effort:null},perf:{has_heartrate:!!hr,average_heartrate:hr,max_heartrate:top,laps:[],best_efforts:[]}};got++}
+  if(got){trimFiles();save();fileHooks.forEach(h=>h());drawAll()}
+  return 'ok'}
+if(wPort){window.teepRunsIn=runsIn;window.teepMorningIn=morningIn;window.teepWatchIn=watchIn;window.teepWatchOut=()=>{wLast='';newDay();watchOut()}}
 function drawAll(){setTimeout(navSync,0);if(wPort)setTimeout(watchOut,0);if(!E)return;clearTimeout(allT);if(pressed){allT=setTimeout(drawAll,60);return}
   /* copies left by an old swap with a day before the plan */
   for(const k of Object.keys(S.swaps||{}))if(k<C.start&&offPlan(mk(k)))delete S.swaps[k];
