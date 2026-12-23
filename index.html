@@ -1308,6 +1308,7 @@ function setStrava(c,t){if(OWN)return;$('stStrava').innerHTML='<span class="dot 
 /* with a live cloud copy, the device copy skips morning health data (resting HR, sleep) */
 const localState=()=>(stRef&&!DEMO)?{...S,morning:{}}:S;
 function save(){
+  if(wPort)setTimeout(watchOut,0);
   keep('train-state',localState());
   if(stRef){const b=JSON.parse(JSON.stringify(S));writing=writing.then(()=>stRef.set(b)).catch(()=>{LS.set('train-state',S);setSync('bad','שמירה בענן נכשלה, נשמר במכשיר')})}
 }
@@ -3076,7 +3077,58 @@ function navSync(){const j=$('jump');if(!j)return;const cb=$('coachBand'),off=!c
  j.addEventListener('click',e=>{const b=e.target.closest('button[data-nav]');if(b){hold=Date.now()+900;mark(b.dataset.nav)}else if(e.target.closest('[data-ask]')){hold=Date.now()+900;mark('coach')}});
  {const mo=new MutationObserver(navSync);mo.observe($('app'),{attributes:true,attributeFilter:['hidden']});mo.observe($('coachBand'),{attributes:true,attributeFilter:['hidden']})}
 }
-function drawAll(){setTimeout(navSync,0);if(!E)return;clearTimeout(allT);if(pressed){allT=setTimeout(drawAll,60);return}
+/* the iPhone app shows this page and passes things on to the Apple Watch: today's workout goes out, the sets that were done come back. In a browser there is no such port, and none of this runs */
+const wPort=OWN&&window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.teep||null;
+let wLast='';
+/* the steps of a run in numbers, from the same lines that "לבנות בשעון" shows. One step that cannot be read = no steps at all */
+function watchRun(p){
+  if(p.c!=='run'||!Array.isArray(p.w)||!p.w.length)return null;
+  const sec=t=>{const x=String(t).split(':');return +x[0]*60+ +x[1]},out=[];
+  const one=(x,i,of)=>{const g=String(x.g||''),a=String(x.a||''),o={n:x.n};let m;
+    if(m=g.match(/^זמן (\d+:\d\d)/))o.t=sec(m[1]);else if(m=g.match(/^מרחק ([\d.]+) (ק״מ|מ׳)/))o.m=Math.round(+m[1]*(m[2]==='מ׳'?1:1000));else return false;
+    if(m=a.match(/קצב (\d+:\d\d)–(\d+:\d\d)/)){o.lo=sec(m[1]);o.hi=sec(m[2])}if(m=a.match(/דופק עד (\d+)/))o.hr=+m[1];
+    if(of){o.i=i;o.of=of}out.push(o);return true};
+  for(const x of p.w){if(x.rep){for(let i=1;i<=x.rep;i++)for(const y of x.s)if(!one(y,i,+x.rep))return null}else if(!one(x))return null}
+  return out.length<=80?out:null}
+function watchOut(){
+  if(!wPort||!C||!E||G)return;
+  const k=key(today),p=planOf(today);if(!p)return;
+  const gym=p.c==='a'||p.c==='b',L=gym&&gymPlan(k,p)||[],R=watchRun(p);
+  const m={v:1,day:k,title:nameOf(p),kind:L.length?'strength':R?'run':p.c==='rest'?'rest':'other',done:isDone(today),rest:REST[(C.strength||{}).goal]||REST.size,
+    ex:L.map(e=>{const h=liftHist(e.n,k).pop();return {n:e.n,w:e.w,r:e.r,s:e.s,...(h?{lw:+h.w||0,lr:+h.r}:{})}}),...(R?{run:R}:{})};
+  const t=JSON.stringify(m);if(t===wLast)return;wLast=t;try{wPort.postMessage(t)}catch(e){wLast=''}}
+/* a run from the watch: {m,t,hr,top,laps:[{n,m,t}]}. Kept like the run of a watch file: it takes the place of a run typed by hand, and a file of the same run is not doubled */
+function watchRunIn(m){const r=m.run,num=(x,a,b)=>typeof x==='number'&&x>=a&&x<=b,km=r&&Math.round(r.m/10)/100;
+  if(!num(r.m,200,120000)||!num(r.t,60,86400)||(r.hr!=null&&!num(r.hr,30,250))||(r.top!=null&&!num(r.top,30,250))||!Array.isArray(r.laps)||r.laps.length>80||!r.laps.every(l=>l&&num(l.m,0,120000)&&num(l.t,1,86400)))return false;
+  const same=(a,b)=>Math.abs(a-b)<=.2*Math.max(a,b),day=fileList().filter(o=>isRun(o)&&o.start_local.slice(0,10)===m.day&&same(o.summary.distance,km));
+  if(day.some(o=>!o.man))return true;
+  S.files=S.files||{};for(const o of day)delete S.files[o.id];
+  const id='fw'+m.id.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20),L=r.laps.filter(l=>l.m>=1).map(l=>({distance:Math.round(l.m),elapsed_time:Math.round(l.t)}));
+  S.files[id]={id,name:FILE_NAMES.Run,sport_type:'Run',start_local:m.day+'T12:00:00',summary:{distance:km,moving_time:Math.round(r.t),avg_pace_display:mmss(r.t/km)+'/km',relative_effort:null},perf:{has_heartrate:!!r.hr,average_heartrate:r.hr?Math.round(r.hr):null,max_heartrate:r.top?Math.round(r.top):null,laps:L.length>1?L:[],best_efforts:[]}};
+  trimFiles();fileHooks.forEach(h=>h());return true}
+/* a workout from the watch: {v,id,day,sets:[{n,w,r}],eff:{name:0|1|3}}. Answers 'ok' when it is stored (or was before), 'later' when gym mode is open, 'bad' when it makes no sense */
+function watchIn(m){
+  if(!wPort||!m||typeof m.id!=='string'||!m.id||!/^\d{4}-\d\d-\d\d$/.test(m.day)||!Array.isArray(m.sets)||!(m.sets.length||m.run)||m.sets.length>200)return 'bad';
+  const d=mk(m.day);if(key(d)!==m.day||d>today||d<add(today,-30))return 'bad';
+  const num=(x,a,b)=>typeof x==='number'&&x>=a&&x<=b;
+  if(!m.sets.every(x=>x&&typeof x.n==='string'&&x.n.trim()&&x.n.length<=80&&num(x.w,0,500)&&num(x.r,1,200)))return 'bad';
+  if(!C||!E||G)return 'later';
+  const seen=LS.get('watch-seen')||[];if(seen.includes(m.id))return 'ok';
+  const done=()=>{save();LS.set('watch-seen',seen.concat(m.id).slice(-50));drawAll();return 'ok'};
+  if(m.run)return watchRunIn(m)?done():'bad';
+  const L=((S.lifts||{})[m.day]||[]).map(x=>({...x})),had=new Set(L.map(x=>x.n)),eff=m.eff&&typeof m.eff==='object'?m.eff:{};
+  const add1=[];for(const x of m.sets){const n=x.n.trim(),w=Math.round(x.w*4)/4,r=Math.round(x.r),l=add1[add1.length-1];if(l&&l.n===n&&l.w===w&&l.r===r)l.s++;else add1.push({n,w,r,s:1})}
+  for(const x of add1){if(!had.has(x.n)){had.add(x.n);if([0,1,3].includes(eff[x.n]))x.l=eff[x.n]}L.push(x)}
+  S.lifts=S.lifts||{};S.lifts[m.day]=L;
+  /* the workout is over: gym mode does not offer to go on with it */
+  LS.set(gymKey(m.day),{fin:1,at:Date.now()});if(m.day===key(today)||(S.gym&&S.gym.k===m.day))S.gym={k:m.day,at:Date.now(),fin:1};
+  return done()}
+/* the morning check from Apple Health: {day,rhr,sleep}. Today only, and only what is still empty */
+function morningIn(m){if(!wPort||!m||!C||!E)return 'later';newDay();const k=key(today);if(m.day!==k)return 'bad';
+  const o=S.morning[k]||{},n={...o};if(!o.rhr&&Number.isInteger(m.rhr)&&m.rhr>=30&&m.rhr<=120)n.rhr=m.rhr;if(!o.sleep&&['good','ok','bad'].includes(m.sleep))n.sleep=m.sleep;
+  if(n.rhr!==o.rhr||n.sleep!==o.sleep)setAm(k,n);return 'ok'}
+if(wPort){window.teepMorningIn=morningIn;window.teepWatchIn=watchIn;window.teepWatchOut=()=>{wLast='';newDay();watchOut()}}
+function drawAll(){setTimeout(navSync,0);if(wPort)setTimeout(watchOut,0);if(!E)return;clearTimeout(allT);if(pressed){allT=setTimeout(drawAll,60);return}
   /* copies left by an old swap with a day before the plan */
   for(const k of Object.keys(S.swaps||{}))if(k<C.start&&offPlan(mk(k)))delete S.swaps[k];
   drawBakNote();if(typing()){drawWeek();drawRuns();drawProg();return}drawHero();drawWeek();drawRuns();drawProg()}
@@ -3467,7 +3519,7 @@ $('setBack').addEventListener('click',backSetup);
   const open=ios=>{if($('menuDlg').open)$('menuDlg').close();ask();if(ios)$('abIos').open=true;dg.showModal()};
   $('toAb').addEventListener('click',()=>open());$('wlAb').addEventListener('click',()=>open());$('wlHow').addEventListener('click',()=>open(true));
   $('abX').addEventListener('click',()=>dg.close());dg.addEventListener('click',e=>{if(e.target===dg)dg.close()});
-  $('wlIos').hidden=!(OWN&&IOS&&!HOME);
+  $('wlIos').hidden=!(OWN&&IOS&&!HOME&&!wPort);
 }
 /* feedback: a link to an outside form. With no address here the buttons stay hidden. Nothing is sent by the app itself */
 const FEEDBACK='https://docs.google.com/forms/d/e/1FAIpQLSf2tFCiIrXTODJjBP2o27vb8rFIO976f8t9OnB0MIumNJAQyQ/viewform';
