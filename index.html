@@ -1347,6 +1347,7 @@ function save(){
   if(stRef){const b=JSON.parse(JSON.stringify(S));writing=writing.then(()=>stRef.set(b)).catch(()=>{LS.set('train-state',S);setSync('bad','שמירה בענן נכשלה, נשמר במכשיר')})}
 }
 function saveSettings(){
+  if(wPort)setTimeout(watchOut,0);/* another machine or a new list of exercises reaches the watch at once */
   keep('train-settings',localC());
   if(setRef){const b=JSON.parse(JSON.stringify(C));writing=writing.then(()=>setRef.set(b)).catch(()=>setSync('bad','שמירה בענן נכשלה, נשמר במכשיר'))}
 }
