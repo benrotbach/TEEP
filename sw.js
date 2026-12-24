@@ -1,7 +1,7 @@
 /* TEEP demo: offline support.
    Pages: network first, cached copy when offline.
    Static files (fonts included): cache first. */
-const VERSION = 'teep-v6';
+const VERSION = 'teep-v7';
 const CORE = [
   './',
   './index.html',
