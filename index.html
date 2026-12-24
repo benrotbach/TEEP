@@ -197,7 +197,7 @@ dialog summary:focus-visible,.ab-acc a:focus-visible{outline-offset:-4px}@media 
 #welcome .wl-s{font-size:18px;line-height:1.55;color:var(--muted-d);margin-top:16px;max-width:34em}
 #welcome .wl-w{display:grid;grid-template-columns:repeat(7,1fr);border-block:1px solid var(--line-d);margin:32px 0}
 #welcome .wl-w span{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0;font-size:13px;color:var(--muted-d)}#welcome .wl-w b{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,5vw,44px);line-height:1;direction:ltr;color:var(--ink-d)}#welcome .wl-w .q b{color:var(--accent)}#welcome .wl-w .o b{opacity:.4}
-.inapp{border:2px solid var(--accent);padding:14px 16px;font-size:16px;line-height:1.55}.inapp[hidden]{display:none}.inapp b{display:block;font-size:18px}.inapp button{display:block;width:100%;min-height:48px;margin-top:12px;background:var(--accent);color:var(--bg);font-size:16px;font-weight:800;border:0}#welcome .inapp{margin-bottom:32px}.setup .inapp{border-color:var(--ink);margin-bottom:24px}.setup .inapp button{background:var(--ink);color:var(--accent)}
+.inapp{border:2px solid var(--accent);padding:14px 16px;font-size:16px;line-height:1.55}.inapp[hidden]{display:none}.inapp b{display:block;font-size:18px}.inapp button{display:block;width:100%;min-height:48px;margin-top:12px;background:var(--accent);color:var(--bg);font-size:16px;font-weight:800;border:0}#welcome .inapp,#gate .inapp{margin-bottom:32px}.setup .inapp{border-color:var(--ink);margin-bottom:24px}.setup .inapp button{background:var(--ink);color:var(--accent)}
 .set-i{border-inline-start:4px solid var(--ink);padding-inline-start:12px;font-size:16px;line-height:1.55;margin-bottom:20px}.set-i[hidden]{display:none}.set-i button{min-height:44px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 #welcome .wl-b{display:flex;flex-wrap:wrap;gap:12px}#welcome .wl-d{display:flex;align-items:center;justify-content:center;height:64px;padding:0 20px;color:var(--ink-d);font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:5px}
 #welcome .wl-n{font-size:14px;line-height:1.55;color:var(--muted-d);margin-top:20px}#welcome .wl-i button{min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}#welcome .wl-n button+button{margin-inline-start:12px}#welcome .wl-n a{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:12px;color:var(--ink-d);font-weight:600;text-decoration:underline;text-underline-offset:4px}.end .end-l{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;padding:0 12px}.end a{font-family:var(--f-he);font-size:14px;letter-spacing:0;color:var(--ink);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}#fbDlg .fb-n a{color:var(--ink);font-weight:700;text-underline-offset:4px;padding:4px 0}.ab-acc{border-top:1px solid var(--line)}.ab-acc a{display:flex;align-items:center;min-height:52px;padding:0 20px;font-weight:700;font-size:17px;color:var(--ink);text-underline-offset:4px}#welcome .wl-n button{min-height:44px;padding:0 4px;color:var(--ink-d);font-weight:600;text-decoration:underline;text-underline-offset:4px}
@@ -614,17 +614,18 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])),html:has(#gate
     </header>
     <p class="loading" id="loading">טוען את התוכנית…</p>
     <section id="gate" aria-labelledby="gtT" hidden>
-      <h1 id="gtT" tabindex="-1">לפני שנכנסים לבטא</h1>
+      <div class="inapp" data-inapp hidden><b>לפני שבונים תוכנית: לעבור ל<span class="ia-b">דפדפן</span></b>הדף נפתח בתוך אפליקציה אחרת, ותוכנית שתיבנה כאן לא תופיע בדפדפן הרגיל. מעתיקים את הכתובת teepapp.com ופותחים אותה ב<span class="ia-b">דפדפן</span>.<button type="button">להעתיק את הכתובת</button></div><h1 id="gtT" tabindex="-1">לפני שנכנסים לבטא</h1>
       <ul>
         <li><b>זו גרסת ניסיון.</b> יכולים להיות בה באגים והמלצות שגויות.</li>
-        <li><b>הבטא הסגורה מיועדת לגיל 18 ומעלה.</b></li>
-        <li><b>TEEP היא כלי לתכנון ולמעקב בלבד.</b> היא לא מחליפה רופא או מאמן מוסמך, ולא מבטיחה שאימון מתאים או בטוח לך.</li>
+        <li><b>הבטא מיועדת לגיל 18 ומעלה.</b></li>
+        <li><b>TEEP היא כלי לתכנון ולמעקב בלבד.</b> התוכנית נבנית אוטומטית לפי מה שהזנת, ולא מחליפה רופא או מאמן מוסמך.</li>
+        <li><b>אימונים כרוכים בסיכון לפציעה.</b> TEEP לא מבטיחה שאימון מתאים או בטוח לך.</li>
         <li><b>לא משתמשים בהמלצות כדי לבדוק כשירות רפואית.</b></li>
         <li><b>מתאמנים לפי התוכנית ונותנים משוב.</b> זו מטרת הבטא: לראות איך TEEP עובדת באימונים אמיתיים, עם הנתונים שלך.</li>
         <li><b>ההחלטה אם להתאמן וכמה היא שלך.</b> אם הצעה לא מתאימה לך, לא עושים אותה. עם מחלה, פציעה, היריון או אחרי תקופה ארוכה בלי אימונים, מתייעצים עם רופא לפני שמתחילים.</li>
       </ul>
       <p class="gt-l"><a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a><a href="privacy.html#terms" target="_blank" rel="noopener">תנאי שימוש</a></p>
-      <label class="gt-c"><input type="checkbox" id="gtAge" aria-describedby="gtErr"><span>מלאו לי 18, ואני רוצה להשתמש בגרסת הניסיון.</span></label>
+      <label class="gt-c"><input type="checkbox" id="gtAge" aria-describedby="gtErr"><span>מלאו לי 18, ותנאי השימוש מקובלים עליי.</span></label>
       <p class="gt-e" id="gtErr" role="alert"></p>
       <div class="gt-b"><button type="button" class="pri" id="gtGo">להמשיך לבטא</button><button type="button" id="gtNo">לצאת</button></div>
       <div class="gt-x" id="gtBye" role="status" hidden></div>
@@ -3646,11 +3647,11 @@ if(OWN)addEventListener('storage',e=>{if(C&&e.key===KP+'train-settings'&&!e.newV
 if(OUT)document.querySelectorAll('[data-acc]').forEach(e=>{e.hidden=false});
 $('toOwn').addEventListener('click',()=>{location.href=location.pathname});
 /* the way into the beta: asked once for every version of the text, before a plan is built, restored or shown. Only the version and the date are kept, on the device */
-const BETA_V=3;let betaNow=false,gateNext=null;
+const BETA_V=4;let betaNow=false,gateNext=null;
 const betaOk=()=>!OWN||betaNow||(v=>!!v&&v.v===BETA_V)(LS.get('beta-ok'));
-function gate(next){if(betaOk()){next();return}gateNext=next;$('gtAge').checked=false;$('gtErr').textContent='';$('gtBye').hidden=true;screen('gate');window.scrollTo(0,0);$('gtT').focus({preventScroll:true})}
+function gate(next){if(betaOk()){next();return}gateNext=next;$('gtAge').checked=false;$('gtErr').textContent='';$('gtBye').hidden=true;entryNotes();screen('gate');window.scrollTo(0,0);$('gtT').focus({preventScroll:true})}
 $('gtAge').addEventListener('change',()=>{$('gtErr').textContent=''});
-$('gtGo').addEventListener('click',()=>{if(!$('gtAge').checked){$('gtErr').textContent='כדי להמשיך צריך לסמן שמלאו לך 18.';$('gtAge').focus();return}
+$('gtGo').addEventListener('click',()=>{if(!$('gtAge').checked){$('gtErr').textContent='כדי להמשיך צריך לאשר את הגיל ואת תנאי השימוש.';$('gtAge').focus();return}
   betaNow=true;LS.set('beta-ok',{v:BETA_V,at:key(today)});const n=gateNext;gateNext=null;if(n)n()});
 $('gtNo').addEventListener('click',()=>{if(!C){gateNext=null;screen('welcome');window.scrollTo(0,0);return}
   const b=$('gtBye');b.innerHTML='<p>לא נכנסת לבטא. התוכנית והיומן נשארו במכשיר הזה, ואפשר לחזור בכל רגע.</p><button type="button" id="gtAb">להוריד גיבוי או למחוק הכול</button>';b.hidden=false;$('gtAb').addEventListener('click',()=>$('toAb').click())});

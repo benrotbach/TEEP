@@ -200,7 +200,7 @@ function sinkCheck(label, sb) {
 async function inputTests() {
   // 4a. own plan: poisoned localStorage
   {
-    const sb = makeSandbox({ quiet: true, localStorage: { 'own_beta-ok': '{"v":3}', 'own_train-settings': JSON.stringify(evilSettings()), 'own_train-state': JSON.stringify(evilState()) } });
+    const sb = makeSandbox({ quiet: true, localStorage: { 'own_beta-ok': '{"v":4}', 'own_train-settings': JSON.stringify(evilSettings()), 'own_train-state': JSON.stringify(evilState()) } });
     sb.run(appJs); await sb.tick(); await sb.tick();
     renderAllDays(sb); sinkCheck('own plan, poisoned device data', sb);
   }
