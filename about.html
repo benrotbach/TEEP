@@ -54,6 +54,7 @@ h2{font-weight:900;font-size:clamp(30px,4.2vw,46px);line-height:1.12;margin:6px 
 .end li{padding:16px 0;border-top:1px solid var(--line-d)}.end li b{display:block;font-size:20px}.end li span{color:var(--muted-d)}
 .end .sm a{color:var(--ink-d);text-underline-offset:4px;display:inline-block;padding:6px 0}.end .sm{color:var(--muted-d);font-size:15px;margin-top:24px;max-width:40em}
 @media (max-width:760px){.hero .wrap,.ft .wrap{grid-template-columns:1fr}.go{width:100%}}
+.inapp{border:2px solid var(--accent);padding:14px 16px;font-size:16px;line-height:1.55}.inapp[hidden]{display:none}.inapp b{display:block;font-size:18px}.inapp button{display:block;width:100%;min-height:48px;margin-top:12px;background:var(--accent);color:var(--bg);font-size:16px;font-weight:800;font-family:inherit;border:0;cursor:pointer}.hero .inapp{color:var(--ink-d);margin-bottom:28px}
 .only .go,.only .end h2,.only .end ol{display:none}.only .end{padding:32px 0}.only .end .sm{margin-top:0}
 </style>
 <script>/* about.html?only = the page alone, with no way into the app */
@@ -63,6 +64,7 @@ if(new URLSearchParams(location.search).has("only"))document.documentElement.cla
 <main>
 <section class="hero"><div class="wrap">
   <div>
+    <div class="inapp" id="inapp" hidden><b>לפני שבונים תוכנית: לעבור ל<span class="ia-b">דפדפן</span></b>הדף נפתח בתוך אפליקציה אחרת, ותוכנית שתיבנה כאן לא תופיע בדפדפן הרגיל. מעתיקים את הכתובת teepapp.com ופותחים אותה ב<span class="ia-b">דפדפן</span>.<button type="button">להעתיק את הכתובת</button></div>
     <div class="logo">TEEP</div>
     <h1>רצים, מרימים ועושים עוד ענף? הכול בשבוע אחד.</h1>
     <p>TEEP בונה לכם שבוע אימונים שבו שום אימון לא דורך על השני, ומתאימה אותו לפי מה שבאמת עשיתם.</p>
@@ -107,5 +109,11 @@ if(new URLSearchParams(location.search).has("only"))document.documentElement.cla
   <p class="sm">בחינם ובלי הרשמה. הנתונים נשמרים בדפדפן שלכם ולא נשלחים אלינו. הצילומים בדף הם עם נתונים לדוגמה. האימונים הם הצעה ולא ייעוץ רפואי.<br><a data-doc href="accessibility.html">הצהרת נגישות</a> · <a data-doc href="privacy.html">פרטיות ותנאי שימוש</a></p>
 </div></section>
 </main>
+<script>/* opened inside Instagram or Facebook: what is kept there does not reach Safari, Chrome or the home screen */
+(()=>{const u=navigator.userAgent,e=document.getElementById("inapp");if(document.documentElement.classList.contains("only")||!/Instagram|FBA[NV]\/|FB_IAB/.test(u))return;
+const br=/iPhone|iPad|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"ספארי":"־Chrome",t="https://teepapp.com/",b=e.querySelector("button");
+e.querySelectorAll(".ia-b").forEach(x=>{x.textContent=br});e.hidden=false;b.setAttribute("aria-live","polite");
+b.addEventListener("click",async()=>{let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(x){const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{ok=document.execCommand("copy")}catch(y){}a.remove()}
+b.textContent=ok?"הכתובת הועתקה ✓":"לא הועתק. כותבים teepapp.com ב"+br})})()</script>
 </body>
 </html>
