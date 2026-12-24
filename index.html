@@ -277,6 +277,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])),html:has(#gate
 .bib .b-letter{font-family:var(--f-display);font-weight:900;font-size:260px;line-height:.78;text-align:center;direction:ltr;margin-top:6px}
 .bib .b-letter.b{color:transparent;-webkit-text-stroke:5px var(--on-accent)}
 .bib .b-letter.mt{font-size:200px;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:4px var(--on-accent);background-image:repeating-linear-gradient(-45deg,var(--on-accent) 0 4px,transparent 4px 12px);-webkit-background-clip:text;background-clip:text;paint-order:stroke fill}
+@supports(width:1cqw){.bib{container-type:inline-size}.bib .b-letter.mt{font-size:min(200px,calc(100cqw / var(--w,1.11)))}}/* --w = width of the letters in em, so any short name fits a narrow card */
 .bib .b-letter.rest{font-weight:700;opacity:.55;font-size:150px;overflow:hidden}
 .bib .b-bot{font-family:var(--f-mono);font-weight:600;font-size:15px;display:flex;justify-content:space-between;border-top:2px solid var(--on-accent);padding-top:10px;direction:ltr}
 .bib .b-bot span:last-child{font-family:var(--f-he);direction:rtl}
@@ -619,7 +620,8 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])),html:has(#gate
         <li><b>הבטא הסגורה מיועדת לגיל 18 ומעלה.</b></li>
         <li><b>TEEP היא כלי לתכנון ולמעקב בלבד.</b> היא לא מחליפה רופא או מאמן מוסמך, ולא מבטיחה שאימון מתאים או בטוח לך.</li>
         <li><b>לא משתמשים בהמלצות כדי לבדוק כשירות רפואית.</b></li>
-        <li><b>בשלב הזה בודקים איך האפליקציה עובדת, ונותנים משוב.</b> לא משנים לפיה את האימונים שעושים בפועל.</li>
+        <li><b>ההחלטה אם להתאמן וכמה היא שלך.</b> אם הצעה לא מתאימה לך, לא עושים אותה.</li>
+        <li>עם מחלה, פציעה, היריון או אחרי תקופה ארוכה בלי אימונים, מתייעצים עם רופא לפני שמתחילים.</li>
       </ul>
       <p class="gt-l"><a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a><a href="privacy.html#terms" target="_blank" rel="noopener">תנאי שימוש</a></p>
       <label class="gt-c"><input type="checkbox" id="gtAge" aria-describedby="gtErr"><span>מלאו לי 18, ואני רוצה להשתמש בגרסת הניסיון.</span></label>
@@ -1672,7 +1674,8 @@ function drawHero(){
   const onH=document.activeElement&&document.activeElement.parentNode&&(document.activeElement.tagName==='H2'||document.activeElement.id==='gmGo')&&hero.contains(document.activeElement),onG=onH&&document.activeElement.id==='gmGo';if(onH)setTimeout(()=>{const h=(onG&&$('gmGo'))||hero.querySelector('h2');if(h&&document.activeElement===document.body){if(h.id!=='gmGo')h.tabIndex=-1;h.focus({preventScroll:true})}},0);
   const p=planOf(sel),k=key(sel),isT=k===key(today);
   $('dayLbl').textContent=isT?'היום':'יום '+DAYS[sel.getDay()];
-  const bibOf=(cls,txt,top)=>'<div class="bib"><div class="b-top">'+esc(top)+'</div><div class="b-letter '+cls+'">'+esc(txt)+'</div><div class="b-bot"><span>'+dd2(sel)+'</span><span>'+DAYS[sel.getDay()]+'</span></div><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i></div>';
+  const emOf=t=>[...String(t)].reduce((n,c)=>n+(c==='W'?.78:c==='M'?.72:'TLEFZ'.includes(c)?.39:c==='I'||c==='1'?.25:.51),0).toFixed(2);
+  const bibOf=(cls,txt,top)=>'<div class="bib"><div class="b-top">'+esc(top)+'</div><div class="b-letter '+cls+'"'+(cls==='mt'?' style="--w:'+emOf(txt)+'"':'')+'>'+esc(txt)+'</div><div class="b-bot"><span>'+dd2(sel)+'</span><span>'+DAYS[sel.getDay()]+'</span></div><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i></div>';
   if(!p){hero.innerHTML=bibOf('rest','—','')+'<div class="t-main"><div><div class="eyebrow">יום '+DAYS[sel.getDay()]+' <span class="n">'+short(sel)+'</span></div><h2>אין תוכנית</h2></div></div><div class="actions"></div>';return}
   const M=matched(sel,p),[cls,txt]=codeOf(p);
   const top=cls==='a'||cls==='b'||cls==='rest'?'':p.chip;
@@ -3625,7 +3628,7 @@ if(OWN)addEventListener('storage',e=>{if(C&&e.key===KP+'train-settings'&&!e.newV
 if(OUT)document.querySelectorAll('[data-acc]').forEach(e=>{e.hidden=false});
 $('toOwn').addEventListener('click',()=>{location.href=location.pathname});
 /* the way into the beta: asked once for every version of the text, before a plan is built, restored or shown. Only the version and the date are kept, on the device */
-const BETA_V=1;let betaNow=false,gateNext=null;
+const BETA_V=2;let betaNow=false,gateNext=null;
 const betaOk=()=>!OWN||betaNow||(v=>!!v&&v.v===BETA_V)(LS.get('beta-ok'));
 function gate(next){if(betaOk()){next();return}gateNext=next;$('gtAge').checked=false;$('gtErr').textContent='';$('gtBye').hidden=true;screen('gate');window.scrollTo(0,0);$('gtT').focus({preventScroll:true})}
 $('gtAge').addEventListener('change',()=>{$('gtErr').textContent=''});
