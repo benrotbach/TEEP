@@ -1830,7 +1830,11 @@ function liftHist(n,beforeK){const tm=isTm(n);return Object.entries(S.lifts||{})
 /* double progression: same weight twice with the reps held -> add a step; 3 sessions without a new best -> a light week at 90% */
 /* running and strength take each other into account */
 const LEGRX=/סקוואט|רגל|ברכ|דדליפט|מכרע|לאנג|תאומ|ירך|ישבן|היפ|גובלט|בולגרי|סטפ/;
-const isLeg=n=>{const x=EXCM.get(n);return x&&/^(בטן|יד|חזה|כתפ)/.test(x.g)?false:LEGRX.test(String(n||''))};
+/* an exercise from the list goes by its muscle group, a typed name by its words. In the full body group everything loads the legs except LEGNOT */
+const LEGNOT=/^(תלייה|זריקת|חבלי)/;
+const isLeg=n=>{const x=EXCM.get(n),g=x?x.g:'';if(/^(ירך|שוק)/.test(g))return true;if(/^גוף/.test(g))return !LEGNOT.test(n);return /^(בטן|יד|חזה|כתפ)/.test(g)?false:LEGRX.test(String(n||''))};
+/* a leg exercise that also needs strong arms, so it is not kept while an arm hurts */
+const armToo=n=>{const x=EXCM.get(n);return !!x&&(/^גוף/.test(x.g)||/^סווינג/.test(n))};
 function runsOn(d){const k=key(d);return (acts[k]||[]).concat((progActs||[]).filter(a=>String(a.start_local||'').slice(0,10)===k&&!(acts[k]||[]).some(b=>b.id===a.id))).filter(isRun)}
 function hardRun(d){const p=planOf(d);if(p&&p.q&&(d>=today||isDone(d)))return true;return runsOn(d).some(a=>+((a.summary||{}).relative_effort)>=100)}
 /* strength day: when legs should hold back for the running (or for a sport tomorrow) */
@@ -2859,7 +2863,7 @@ function injHTML(seg){
 const CORERX=/בטן|פלאנק|crunch|plank|abs/i;
 function exOk(k,p,name){const x=E.injOf(mk(k));if(!x||!p)return true;const t=String(p.id||'')[0];
   if(x.off.includes('legs')&&(t==='A'||t==='F'))return !isLeg(name);
-  if(x.off.includes('arms')&&(t==='B'||t==='F'))return isLeg(name)||CORERX.test(name);
+  if(x.off.includes('arms')&&(t==='B'||t==='F'))return isLeg(name)&&!armToo(name)||CORERX.test(name);
   return true}
 const exOnly=(k,p,L,f)=>{return L.filter(e=>exOk(k,p,f(e)))};
 let B=null;
