@@ -743,7 +743,7 @@ html:has(#welcome:not([hidden])),body:has(#welcome:not([hidden])),html:has(#gate
           <label>זמן יעד (לא חובה)<input id="fGoal" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="24:00"></label>
           <label><span id="curLab">הזמן הנוכחי שלך (לא חובה)</span><input id="fCur" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="25:30"></label>
         </div>
-        <p class="hint">הזמן הנוכחי הוא השיא או המבחן האחרון. כותבים דקות:שניות, או שעות:דקות:שניות. בלי זמנים, התוכנית תהיה לפי מאמץ ודופק, ואחרי המבחן הראשון יהיו גם קצבים.</p>
+        <p class="hint">הזמן הנוכחי הוא השיא או המבחן האחרון. כותבים דקות:שניות, או שעות:דקות:שניות. אפשר גם בלי נקודתיים, למשל 2530. בלי זמנים, התוכנית תהיה לפי מאמץ ודופק, ואחרי המבחן הראשון יהיו גם קצבים.</p>
         <label>תאריך מרוץ (לא חובה)<input id="fRace" type="date"></label>
         <p class="hint" id="raceHint"></p>
         <button type="button" id="raceX" class="add" hidden>להסיר את המרוץ</button>
@@ -850,7 +850,9 @@ const sportCode=s=>{const c=String(s.code||'').trim().toUpperCase().replace(/[^A
 const cyc=(d,n)=>((d+n)%7+7)%7;
 /* a time for a distance: "1:50" for a half marathon means hours and minutes. Paces no one runs are refused */
 /* minutes alone ("25") are taken only at a pace people race at, up to 12 minutes a km */
-const parseD=(v,D)=>{const mo=/^\s*\d{1,3}\s*$/.test(String(v));let s=mo?+v*60:parseT(v);if(mo&&s/D>720)return null;if(!s)return null;if(s/D<150&&String(v).trim().split(/[:.,]/).length===2)s*=60;return s/D<150||s/D>1200?null:s};
+/* a phone's number keyboard may have no colon: "2530" is 25:30 and "15000" is 1:50:00 */
+const digT=(v,D)=>{const t=String(v).trim();if(!/^\d{3,6}$/.test(t))return null;const s=parseT(t.replace(/\B(?=(\d\d)+$)/g,':'));return s&&s/D>=150&&s/D<=1200?s:null};
+const parseD=(v,D)=>{const mo=/^\s*\d{1,3}\s*$/.test(String(v));let s=mo?+v*60:parseT(v);if(mo&&s/D>720)return digT(v,D);if(!s)return digT(v,D);if(s/D<150&&String(v).trim().split(/[:.,]/).length===2)s*=60;if(s/D>=150&&s/D<=1200)return s;return digT(v,D)};
 const bi=s=>'ב'+(/^ה/.test(s)?s.slice(1):s);
 
 /* strength goal: sets, rep range and rest. Reaching the top of the range on every set means: add weight */
@@ -2395,7 +2397,9 @@ function gymOpen(k,p,back){
   try{if(gAudio&&gAudio.state==='suspended')gAudio.resume()}catch(e){}
   /* the rest is told by the clock, so it goes on while the app is closed. One that ended meanwhile is shown as ended, and not skipped in silence */
   if(G.rest&&G.i<G.plan.length&&G.rest>Date.now()-108e5){G.away=G.rest<=Date.now();if(G.rest<Date.now()-60000)G.beeped=true;gymRestTick()}else G.rest=0;
-  $('gym').hidden=false;document.body.style.overflow='hidden';if(!back)gymHere();gymAwake();gymDraw();
+  $('gym').hidden=false;document.body.style.overflow='hidden';if(!back)gymHere();
+  /* the phone's back button closes the workout screen, and does not leave TEEP */
+  if(OWN&&!(history.state&&history.state.gym))history.pushState({gym:1},'');gymAwake();gymDraw();
 }
 /* gymKeep: the place in the workout, on the device only. gymSave: the log of the day too */
 function gymKeep(open=1){const g={k:G.k,at:G.at=Date.now(),open,sig:liftSig(gymLog()),plan:G.plan,i:G.i,set:G.set,done:G.done,cur:G.cur,eff:G.eff,hand:G.hand,from:G.from,rest:G.rest||0,beeped:!!G.beeped,skip:G.skip};LS.set(gymKey(G.k),g);return g}
@@ -2403,7 +2407,7 @@ function gymSave(open){S.gym=JSON.parse(JSON.stringify(gymKeep(open)));gymPut()}
 function gymClose(fin){
   holdOff();clearInterval(gTick);gTick=null;try{gWake&&gWake.release()}catch(e){}gWake=null;
   if(G){if(fin){LS.set(gymKey(G.k),{fin:1,at:Date.now()});S.gym={k:G.k,at:Date.now(),fin:1};gymPut()}else gymSave(0)}
-  G=null;LS.set('gym-open',null);$('gym').hidden=true;document.body.style.overflow='';lfEdit=-1;drawAll();
+  G=null;if(OWN&&history.state&&history.state.gym)history.back();LS.set('gym-open',null);$('gym').hidden=true;document.body.style.overflow='';lfEdit=-1;drawAll();
   {const b=$('gmGo')||hero.querySelector('h2');if(b){if(b.id!=='gmGo')b.tabIndex=-1;b.focus({preventScroll:true})}}
 }
 function gymCur(){const e=G.plan[G.i];if(!G.cur||G.cur.n!==e.n){const t=G.set?gymLog().filter(x=>x.n===e.n).pop():null;G.cur={n:e.n,w:t?t.w:e.w,r:t?t.r:e.r}}return G.cur}
@@ -3385,7 +3389,9 @@ function openSetup(){
 /* leaving the form without saving. What was typed before the first plan is kept until the page closes */
 function leaveSetup(){if(C)showApp();else{screen('welcome');window.scrollTo(0,0)}}
 const backSetup=()=>{if(OWN&&history.state&&history.state.setup)history.back();else leaveSetup()};
-if(OWN){addEventListener('popstate',()=>{if(!$('setupZone').hidden)leaveSetup()});if(history.state&&history.state.setup)history.replaceState(null,'')}
+if(OWN){addEventListener('popstate',()=>{if(G&&!(history.state&&history.state.gym))gymClose(false);if(!$('setupZone').hidden)leaveSetup()});if(history.state&&history.state.setup)history.replaceState(null,'')}
+/* show how a typed time was understood */
+for(const id of ['fGoal','fCur'])$(id).addEventListener('change',()=>{const D=+F.goal.dist,s=parseD($(id).value,id==='fGoal'?D:testDist(D));if(s)$(id).value=mmss(s)});
 let distMem={};
 /* another distance: keep what was typed for each one, and carry the current time over as an estimate */
 const nextRace=()=>(F.races||[]).find(r=>r.d>=key(today));
