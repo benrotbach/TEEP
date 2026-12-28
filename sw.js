@@ -1,7 +1,7 @@
 /* TEEP demo: offline support.
    Pages: network first, cached copy when offline.
    Static files (fonts included): cache first. */
-const VERSION = 'teep-v8';
+const VERSION = 'teep-v9';
 const CORE = [
   './',
   './index.html',
@@ -45,7 +45,7 @@ async function networkFirst(req) {
   const page = pageKey(new URL(req.url));
   const cache = await caches.open(VERSION);
   try {
-    const res = await fetch(req);
+    const res = await fetch(req, { cache: 'no-cache' }); // ask the site, not the browser's own 10 minute copy
     if (res && res.ok) cache.put(page, res.clone());
     return res;
   } catch (err) {
@@ -65,6 +65,15 @@ async function cacheFirst(req) {
     return Response.error();
   }
 }
+
+/* a page that was open in the background asks when the site last changed. Nothing about the person is sent */
+self.addEventListener('message', e => {
+  if (e.data !== 'fresh' || !e.ports[0]) return;
+  e.waitUntil(fetch('./', { method: 'HEAD', cache: 'no-store' })
+    .then(r => r.ok ? r.headers.get('last-modified') : null)
+    .catch(() => null)
+    .then(t => e.ports[0].postMessage(t)));
+});
 
 self.addEventListener('fetch', e => {
   const req = e.request;

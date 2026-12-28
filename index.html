@@ -1391,6 +1391,24 @@ function newDay(now){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)newDay()});
 for(const t of ['pageshow','focus'])addEventListener(t,()=>newDay());
+
+/* the app can stay open in the background for days, with the page of that time. On coming back, sw.js is asked when the site last changed, and a newer page is loaded.
+   Never when something was touched meanwhile, in gym mode, with a form or a window open, or with something typed and not saved yet */
+let freshAt=0;
+const inWork=()=>{const f=document.activeElement;return !!(G||pressed||!$('gym').hidden||!$('setupZone').hidden||document.querySelector('dialog[open]')||(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))||
+  [...document.querySelectorAll('input,textarea')].some(x=>!/^(checkbox|radio|file|hidden|button|submit)$/.test(x.type)&&!$('setupZone').contains(x)&&x.value!==x.defaultValue))};
+function freshen(){
+  const w=OUT&&navigator.serviceWorker&&navigator.serviceWorker.controller,t0=Date.now(),mine=document.lastModified,have=Date.parse(mine);
+  if(!w||!have||document.hidden||(t0>=freshAt&&t0-freshAt<30000))return;freshAt=t0;
+  const ch=new MessageChannel();
+  ch.port1.onmessage=e=>{ch.port1.close();const t=Date.parse(e.data);
+    if(!t||t-have<60000||lastAct>t0||Date.now()-t0>6000||document.hidden||inWork())return;
+    /* once for each old page: if the network still gives the same one, it stays */
+    try{if(sessionStorage.getItem('fresh')===mine)return;sessionStorage.setItem('fresh',mine)}catch(x){return}
+    location.reload()};
+  w.postMessage('fresh',[ch.port2]);
+}
+document.addEventListener('visibilitychange',freshen);addEventListener('pageshow',freshen);
 setInterval(newDay,30000);
 
 /* Strava */
@@ -3364,7 +3382,7 @@ function runsIn(m){if(!wPort||!m||!Array.isArray(m.runs)||m.runs.length>400)retu
   return 'ok'}
 /* the iPhone app has its own screen for Strava */
 {const h=wPort&&window.webkit.messageHandlers.teepStrava;if(h){$('toStrava').hidden=false;$('toStrava').addEventListener('click',()=>{try{h.postMessage('open')}catch(e){}})}}
-if(wPort){window.teepRunsIn=runsIn;window.teepMorningIn=morningIn;window.teepWatchIn=watchIn;window.teepWatchOut=()=>{wLast='';newDay();watchOut()}}
+if(wPort){window.teepRunsIn=runsIn;window.teepMorningIn=morningIn;window.teepWatchIn=watchIn;window.teepWatchOut=()=>{wLast='';newDay();watchOut();freshen()}}
 function drawAll(){setTimeout(navSync,0);if(wPort)setTimeout(watchOut,0);if(!E)return;clearTimeout(allT);if(pressed){allT=setTimeout(drawAll,60);return}
   xAdopt();
   /* copies left by an old swap with a day before the plan */
