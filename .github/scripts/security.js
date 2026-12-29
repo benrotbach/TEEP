@@ -270,6 +270,40 @@ async function inputTests() {
       sb.peek('(r)=>{C=r.C;S=r.S;E=makeEngine(C)}')(r); renderAllDays(sb); sinkCheck('restored hostile backup', sb);
     }
   }
+  // 4c2. names that every JavaScript object already has ("constructor") once stopped the plan from being drawn after a restore
+  {
+    const own = Object.getOwnPropertyNames(Object.prototype); let bad = 0;
+    for (const n of own) for (const where of ['log', 'plan']) {
+      const sb = makeSandbox({ quiet: true }); sb.run(appJs); await sb.tick();
+      const set = (v) => ({ n, w: 40, r: 8, s: 3, f: n, ...v });
+      const strength = { n: 3, split: 'F', goal: 'size', v: { chest: 'constructor', constructor: 'm' }, tm: JSON.parse(`{"${n}":0}`), wu: JSON.parse(`{"${n}":2}`) };
+      if (where === 'plan') { strength.my = { F: [n, 'row'] }; strength.ss = { F: [[n, 'row']] }; }
+      const file = { app: 'TEEP', kind: 'backup', v: 1, saved: new Date().toISOString(),
+        settings: { v: 1, focus: 'run', goal: { dist: 5 }, days: Array(7).fill(true), runs: 1, easyStart: 5, strength, start: day(-30) },
+        state: { lifts: { [day(-14)]: [set()], [day(-7)]: [set()], [day(-3)]: [set()] } } };
+      try {
+        const r = sb.peek('readBackup')(JSON.stringify(file));
+        if (r.err) throw new Error('refused: ' + r.err);
+        if (r.C.strength.v) throw new Error('equipment that does not exist was accepted');
+        sb.peek('(r)=>{C=r.C;S=r.S;E=makeEngine(C)}')(r); renderAllDays(sb);
+        const f = sb.peek('(()=>{for(let i=0;i<14;i++){const d=add(today,i),p=planOf(d);if(p&&(p.c==="a"||p.c==="b")){const L=gymPlan(key(d),p)||[];if(L.some(e=>!(e.s>0)))return "bad sets"}}return ""})()');
+        if (f) throw new Error(f);
+      } catch (e) { bad++; add('HIGH', 'NAMES', `an exercise called "${n}" (${where}) breaks the app after a restore: ${e.message}`); }
+    }
+    if (!bad) ok('NAMES', `${own.length} built-in object names are safe as exercise names`);
+  }
+  // 4c3. a damaged or hostile workout file: impossible numbers never reach the log
+  {
+    const sb = makeSandbox({ quiet: true }); sb.run(appJs); await sb.tick();
+    const rec = sb.peek('fileRec'), now = Math.round(Date.now() / 1000) - 86400, one = (o) => ({ sport: 'Run', pts: [], laps: [], start: now, timer: 1500, dist: 5000, ...o });
+    if (!rec(one({}))) add('HIGH', 'FILE', 'an ordinary workout file is refused');
+    const refuse = { 'endless distance': { dist: Infinity }, 'negative distance': { dist: -5 }, 'endless time': { timer: 1e308 }, 'time of 30 million years': { timer: 1e15 }, 'year 275000': { start: 8.6e12 }, 'year 1': { start: -62e9 }, 'no real date': { start: 1e300 } };
+    let bad = 0;
+    for (const [n, o] of Object.entries(refuse)) { let r; try { r = rec(one(o)); } catch (e) { r = null; } if (r) { bad++; add('HIGH', 'FILE', `workout file accepted with ${n}`); } }
+    const r = rec(one({ avgHr: 1e9, maxHr: -4, laps: [{ elapsed_time: 1e308, distance: 1 }, { elapsed_time: 60, distance: Infinity, avg_hr: NaN }, { elapsed_time: 60, distance: 200, avg_hr: 150 }] }));
+    if (!r || JSON.stringify(r) !== JSON.stringify(JSON.parse(JSON.stringify(r))) || r.perf.average_heartrate || r.perf.max_heartrate || r.perf.laps.length !== 2 || r.perf.laps[0].distance !== 0) { bad++; add('HIGH', 'FILE', 'pulse or laps of a workout file are not range-checked'); }
+    if (!bad) ok('FILE', 'impossible time, distance, date and pulse in a workout file are refused');
+  }
   // 4d. workout files: zip limits and decompression bomb
   {
     const sb = makeSandbox({ quiet: true });

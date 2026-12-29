@@ -1138,6 +1138,8 @@ function makeEngine(C){
 }
 /*END*/
 
+/* names of exercises are keys in plain objects. A name that every object already has ("constructor") would be found there although nobody logged it, so it gets a dot */
+const safeNm=n=>n in Object.prototype?n+'.':n;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const short=d=>d.getDate()+'.'+(d.getMonth()+1);
 const $=id=>document.getElementById(id);
@@ -1471,6 +1473,9 @@ function parseFIT(buf){
   return {sport,pts,laps:L,timer,dist:s[9]!=null?s[9]/100:null,start:s[2]!=null?s[2]+FIT_EPOCH:null,avgHr:s[16]!=null?s[16]:null,maxHr:s[17]!=null?s[17]:null};
 }
 const FILE_NAMES={Run:'ריצה',Walk:'הליכה',WeightTraining:'אימון כוח',Ride:'רכיבה',Workout:'אימון'};
+/* what no real workout has (a week long, 1000 km, another century) = the file is damaged, and nothing of it goes into the log */
+const fileOk=(t0,moving,dist)=>t0>=946684800&&t0<=Date.now()/1000+172800&&moving>0&&moving<=604800&&dist>=0&&dist<=1e6;
+const fileBpm=v=>v>=25&&v<=250?Math.round(v):null;
 function fileRec(x){
   const P=x.pts.slice().sort((a,b)=>a.t-b.t);
   const hasD=P.length&&P.every(p=>p.d!=null);
@@ -1481,19 +1486,19 @@ function fileRec(x){
   const dist=x.dist||(P.length?P[P.length-1].d:0)||0;
   let sport=x.sport;
   if(!sport){const pace=dist>500&&(x.timer||mov)?(x.timer||mov)/(dist/1000):0;sport=pace>=150&&pace<=600?'Run':'Workout'}
-  const moving=Math.round(x.timer||(sport==='Run'||sport==='Walk'?mov:0)||el);if(!(moving>0))return null;
+  const moving=Math.round(x.timer||(sport==='Run'||sport==='Walk'?mov:0)||el);if(!fileOk(t0,moving,dist))return null;
   let hs=0,ht=0,hm=0;for(let i=1;i<P.length;i++){const h=P[i].hr,dt=P[i].t-P[i-1].t;if(h>0&&dt>0&&dt<=30){hs+=h*dt;ht+=dt}if(h>hm)hm=h}
-  const avg=ht?hs/ht:(x.avgHr||0),mx=hm||x.maxHr||0;
+  const avg=fileBpm(ht?hs/ht:x.avgHr),mx=fileBpm(hm||x.maxHr);
   const best=[];
   if(sport==='Run'&&P.length>1)for(const [T,ty] of [[3000,'Fastest3k'],[5000,'Fastest5k'],[10000,'Fastest10k']]){if(dist<T)continue;let i=0,b=Infinity;
     for(let j=1;j<P.length;j++){while(i+1<j&&P[j].d-P[i+1].d>=T)i++;const dd=P[j].d-P[i].d;if(dd>=T){const tt=(P[j].t-P[i].t)*T/dd;if(tt<b)b=tt}}
     if(isFinite(b)&&b>0)best.push({type_value:ty,value:Math.round(b),unit:'seconds'})}
   const D=new Date(t0*1000),km=dist/1000;
-  const laps=(x.laps||[]).filter(l=>l.elapsed_time>0).slice(0,40);
+  const laps=(x.laps||[]).filter(l=>l.elapsed_time>0&&l.elapsed_time<=604800).slice(0,40).map(l=>({elapsed_time:l.elapsed_time,distance:l.distance>=0&&l.distance<=1e6?l.distance:0,avg_hr:fileBpm(l.avg_hr),max_hr:fileBpm(l.max_hr)}));
   return {id:'f'+Math.round(t0).toString(36)+Math.round(dist).toString(36),name:FILE_NAMES[sport]||'אימון',sport_type:sport,
     start_local:key(D)+'T'+pad(D.getHours())+':'+pad(D.getMinutes())+':'+pad(D.getSeconds()),
     summary:{distance:+km.toFixed(2),moving_time:moving,avg_pace_display:sport==='Run'&&km>0?mmss(moving/km)+'/km':'',relative_effort:null},
-    perf:{has_heartrate:avg>0,average_heartrate:avg?Math.round(avg):null,max_heartrate:mx||null,laps:laps.length>1?laps:[],best_efforts:best}};
+    perf:{has_heartrate:!!avg,average_heartrate:avg,max_heartrate:mx,laps:laps.length>1?laps:[],best_efforts:best}};
 }
 function fileActsIn(args){const a=String(args.range_start).slice(0,10),b=String(args.range_end).slice(0,10);
   return fileList().filter(f=>{const k=f.start_local.slice(0,10);return k>=a&&k<=b}).map(f=>({id:f.id,name:f.name,sport_type:f.sport_type,start_local:f.start_local,summary:f.summary}))}
@@ -2314,7 +2319,7 @@ function edSet(L){const st=C.strength=C.strength||{};st.my={...(st.my||{}),[edT]
     if(b.dataset.x!=null){if(L.length<2){er('צריך לפחות תרגיל אחד.');return}L.splice(+b.dataset.x,1)}
     else{const n=L[+b.dataset.i],N=edMove(L,+b.dataset.i,+b.dataset.m),i=N.indexOf(n);er('');edSet(N);const x=$('edL').querySelector('[data-m="'+b.dataset.m+'"][data-i="'+i+'"]:not(:disabled)')||$('edL').querySelector('[data-m][data-i="'+i+'"]:not(:disabled)');if(x)x.focus();return}
     er('');edSet(L)});
-  const addIt=()=>{const n=$('edN').value.trim().replace(/\s+/g,' ').slice(0,60),L=edNow(edT);if(!n){er('כותבים שם של תרגיל, או בוחרים מהרשימה.');return}if(L.includes(n)){er('התרגיל כבר ברשימה.');return}if(L.length>=15){er('עד 15 תרגילים באימון.');return}$('edN').value='';er('');setTm(n,$('edU').value==='t');edU=0;edSet(L.concat(n));$('edU').value='r'};let edU=0;
+  const addIt=()=>{const n=safeNm($('edN').value.trim().replace(/\s+/g,' ').slice(0,60)),L=edNow(edT);if(!n){er('כותבים שם של תרגיל, או בוחרים מהרשימה.');return}if(L.includes(n)){er('התרגיל כבר ברשימה.');return}if(L.length>=15){er('עד 15 תרגילים באימון.');return}$('edN').value='';er('');setTm(n,$('edU').value==='t');edU=0;edSet(L.concat(n));$('edU').value='r'};let edU=0;
   $('edN').addEventListener('input',()=>{if(!edU)$('edU').value=isTm($('edN').value.trim().replace(/\s+/g,' '))?'t':'r'});$('edU').addEventListener('change',()=>{edU=1});
   $('edAdd').addEventListener('click',addIt);$('edN').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addIt()}});
   $('edReset').addEventListener('click',()=>{const st=C.strength||{};if(st.my){delete st.my[edT];if(!Object.keys(st.my).length)delete st.my}if(st.ss)edPairs([]);er('');saveSettings();edDraw();drawHero()})}
@@ -2367,7 +2372,7 @@ function wireLifts(k,p){
     else if(b.id==='lfNx'){const np=nextPlan(k,p);if(np){const ok=np[1].filter(e=>e.w!=null),m=np[1].find(e=>e.w==null);if(ok.length)setLifts(k,ok.map(e=>({n:e.n,w:e.w,r:e.r,s:e.s,...(e.t?{t:1}:{})})),false,true);if(m&&$('lfN')){$('lfN').value=m.n;$('lfR').value=m.r;$('lfS').value=m.s;$('lfW').value='';$('lfN').dispatchEvent(new Event('input'));$('lfW').focus()}}}
     else if(b.id==='gmGo')gymOpen(k,p)});
   $('lfF').addEventListener('submit',ev=>{ev.preventDefault();
-    const n=$('lfN').value.replace(/\s+/g,' ').trim().slice(0,40),w=+String($('lfW').value).replace(',','.')||0,r=Math.round(+$('lfR').value),st=Math.round(+$('lfS').value)||1,o0=L[lfEdit],tm=!!(o0&&o0.n===n?o0.t:isTm(n));
+    const n=safeNm($('lfN').value.replace(/\s+/g,' ').trim().slice(0,40)),w=+String($('lfW').value).replace(',','.')||0,r=Math.round(+$('lfR').value),st=Math.round(+$('lfS').value)||1,o0=L[lfEdit],tm=!!(o0&&o0.n===n?o0.t:isTm(n));
     const err=!n?'כתוב את שם התרגיל.':!(w>=0&&w<=500)?'משקל בין 0 ל־500 ק״ג (0 למשקל גוף).':!(r>=1&&r<=(tm?TM.max:100))?(tm?'כמה שניות? מספר בין 1 ל־'+TM.max+'.':'כמה חזרות? מספר בין 1 ל־100.'):!(st>=1&&st<=20)?'סטים: בין 1 ל־20.':'';
     if(err){$('lfErr').textContent=err;return}
     {const top=Math.max(0,...Object.values(S.lifts||{}).flat().filter(x=>x.n===n).map(x=>+x.w||0)),sig=n+'|'+w;
@@ -2602,7 +2607,7 @@ $('gym').addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(
   if(a==='wuX'){const e=G.plan[G.i];if(e.wu)G.wd[e.n]=e.wu.length;G.cur=null;if(e.g)gymSeek(G.plan.findIndex(x=>x.g===e.g));gymSave();gymDraw();return}
   if(a==='ssX'){const g=G.plan[G.i].g;for(const e of G.plan)if(e.g===g){delete e.g;if(e.o)delete e.o.g}gymSave();gymDraw();return}
   if(a==='more'||a==='less'){if(a==='more')gymMore();else gymLess();gymSave();gymDraw();return}
-  if(a==='swapEx'||a==='addEx'){const nm=($('gPickN').value||'').trim().replace(/\s+/g,' ').slice(0,60);if(!nm){$('gPickErr').textContent='כותבים או בוחרים שם של תרגיל.';return}
+  if(a==='swapEx'||a==='addEx'){const nm=safeNm(($('gPickN').value||'').trim().replace(/\s+/g,' ').slice(0,60));if(!nm){$('gPickErr').textContent='כותבים או בוחרים שם של תרגיל.';return}
     const pu=$('gym').querySelector('[data-g="pu"][aria-pressed="true"]');if(pu)setTm(nm,pu.dataset.v==='1');
     const tm=isTm(nm)?{t:1}:{},w0=lastW(nm,G.k),w=w0==null&&(isBw(nm)||(tm.t&&tBw(nm)))?0:w0,g=sgOf(C),hw=w0==null&&w===0?'':w==null?' בוחרים משקל ב־+ וב־−.':' המשקל מהפעם האחרונה.';delete G.skip[nm];
     if(a==='addEx'){G.plan.push({n:nm,w,r:newR(nm),s:g.s,...tm,why:'תרגיל שהוספת.'+hw});G.i=G.plan.length-1}
@@ -3362,7 +3367,7 @@ function watchIn(m){
   if(m.run)return watchRunIn(m)?done():'bad';
   if(m.extra!=null&&!['A','B','F'].includes(m.extra))return 'bad';
   const K=m.extra?m.day+'+'+m.extra:m.day,L=((S.lifts||{})[K]||[]).map(x=>({...x})),had=new Set(L.map(x=>x.n)),eff=m.eff&&typeof m.eff==='object'?m.eff:{};
-  const add1=[];for(const x of m.sets){const n=x.n.trim(),w=Math.round(x.w*4)/4,r=Math.round(x.r),t=x.t==null?isTm(n):x.t===1,l=add1[add1.length-1];if(l&&l.n===n&&l.w===w&&l.r===r&&!!l.t===t)l.s++;else add1.push({n,w,r,s:1,...(t?{t:1}:{})})}
+  const add1=[];for(const x of m.sets){const n=safeNm(x.n.trim()),w=Math.round(x.w*4)/4,r=Math.round(x.r),t=x.t==null?isTm(n):x.t===1,l=add1[add1.length-1];if(l&&l.n===n&&l.w===w&&l.r===r&&!!l.t===t)l.s++;else add1.push({n,w,r,s:1,...(t?{t:1}:{})})}
   for(const x of add1){if(!had.has(x.n)){had.add(x.n);if([0,1,3].includes(eff[x.n]))x.l=eff[x.n]}L.push(x)}
   S.lifts=S.lifts||{};S.lifts[K]=L;if(!m.extra)gymFin(m.day);
   return done()}
@@ -3721,10 +3726,10 @@ function readBackup(txt){
   if(st.log==='other'||st.log==='teep')C2.strength.log=st.log;
   if(['m','f','x'].includes(st.eq))C2.strength.eq=st.eq;if(['UL','PPL','own'].includes(st.grp))C2.strength.grp=st.grp;
   {const ga=arr(st.ga).filter(g=>GRP.some(x=>x[0]===g));if(ga.length)C2.strength.ga=[...new Set(ga)]}
-  {const v={};for(const [k,e] of Object.entries(obj(st.v)))if(EXS[k]&&EXS[k].v[e])v[k]=e;if(Object.keys(v).length)C2.strength.v=v}
-  {const tm={};for(const [k,v] of Object.entries(obj(st.tm)).slice(0,200)){const n=k.trim().replace(/\s+/g,' ').slice(0,60);if(n&&n!=='__proto__'&&(v===0||v===1))tm[n]=v}if(Object.keys(tm).length)C2.strength.tm=tm}
-  {const my={};for(const t of ['A','B','F']){const L=arr(obj(st.my)[t]).filter(x=>typeof x==='string').map(x=>x.trim().replace(/\s+/g,' ').slice(0,60)).filter(Boolean);if(L.length)my[t]=[...new Set(L)].slice(0,15)}if(Object.keys(my).length)C2.strength.my=my}
-  {const nm=x=>typeof x==='string'?x.trim().replace(/\s+/g,' ').slice(0,60):'',wu={},ss={};for(const [k,v] of Object.entries(obj(st.wu)).slice(0,200)){const n=nm(k);if(n&&n!=='__proto__'&&(v===1||v===2))wu[n]=v}if(Object.keys(wu).length)C2.strength.wu=wu;
+  {const v={};const has=(o,x)=>Object.prototype.hasOwnProperty.call(o,x);for(const [k,e] of Object.entries(obj(st.v)))if(has(EXS,k)&&typeof e==='string'&&has(EXS[k].v,e))v[k]=e;if(Object.keys(v).length)C2.strength.v=v}
+  {const tm={};for(const [k,v] of Object.entries(obj(st.tm)).slice(0,200)){const n=safeNm(k.trim().replace(/\s+/g,' ').slice(0,60));if(n&&(v===0||v===1))tm[n]=v}if(Object.keys(tm).length)C2.strength.tm=tm}
+  {const my={};for(const t of ['A','B','F']){const L=arr(obj(st.my)[t]).filter(x=>typeof x==='string').map(x=>safeNm(x.trim().replace(/\s+/g,' ').slice(0,60))).filter(Boolean);if(L.length)my[t]=[...new Set(L)].slice(0,15)}if(Object.keys(my).length)C2.strength.my=my}
+  {const nm=x=>typeof x==='string'?safeNm(x.trim().replace(/\s+/g,' ').slice(0,60)):'',wu={},ss={};for(const [k,v] of Object.entries(obj(st.wu)).slice(0,200)){const n=nm(k);if(n&&(v===1||v===2))wu[n]=v}if(Object.keys(wu).length)C2.strength.wu=wu;
    for(const t of ['A','B','F']){const seen=new Set(),L=arr(obj(st.ss)[t]).map(q=>arr(q).map(nm)).filter(q=>q.length===2&&q[0]&&q[1]&&q[0]!==q[1]&&!q.some(n=>seen.has(n))&&(q.forEach(n=>seen.add(n)),true)).slice(0,7);if(L.length)ss[t]=L}if(Object.keys(ss).length)C2.strength.ss=ss}
   {const d=int(c.deload,0,4);if(d===0||d>2)C2.deload=d}
   if(day(c.distFrom))C2.distFrom=c.distFrom;
@@ -3740,7 +3745,7 @@ function readBackup(txt){
   const S2={done:map(s.done,day,flag),swaps:map(s.swaps,day,wid),tests:map(s.tests,day,sec),
     morning:map(s.morning,day,m=>{const r={},h=int(obj(m).rhr,30,120),q=one(obj(m).sleep,['good','ok','bad'],null);if(h)r.rhr=h;else if(obj(m).bad||obj(m).rhr!=null)r.bad=1;if(q)r.sleep=q;return h||q||r.bad?r:null}),
     seen:map(s.seen,k=>/^[a-z0-9]{1,40}$/i.test(k),flag),also:map(s.also,day,flag),
-    lifts:map(s.lifts,k=>day(k)||(/^.{10}\+[ABF]$/.test(k)&&day(k.slice(0,10))),L=>{const r=list(L,e=>{const nm=str(e.n,60).trim(),reps=int(e.r,1,1000);return nm&&reps?{n:nm,w:num(e.w,0,500)||0,r:reps,s:int(e.s,1,100)||1,...(e.t===1?{t:1}:{}),...([0,1,3].includes(e.l)?{l:e.l}:{}),...(str(e.f,60).trim()?{f:str(e.f,60).trim()}:{})}:null},60);return r.length?r:null}),
+    lifts:map(s.lifts,k=>day(k)||(/^.{10}\+[ABF]$/.test(k)&&day(k.slice(0,10))),L=>{const r=list(L,e=>{const nm=safeNm(str(e.n,60).trim()),reps=int(e.r,1,1000);return nm&&reps?{n:nm,w:num(e.w,0,500)||0,r:reps,s:int(e.s,1,100)||1,...(e.t===1?{t:1}:{}),...([0,1,3].includes(e.l)?{l:e.l}:{}),...(str(e.f,60).trim()?{f:safeNm(str(e.f,60).trim())}:{})}:null},60);return r.length?r:null}),
     files:map(s.files,fid,(f,id)=>{f=obj(f);const y=obj(f.summary),q=obj(f.perf),sp=one(f.sport_type,Object.keys(FILE_NAMES),null),mv=int(y.moving_time,1,172800),km=num(y.distance,0,500)||0,t=String(f.start_local||'');
       if(!sp||!mv||!day(t.slice(0,10))||!/^.{10}T\d\d:\d\d:\d\d$/.test(t))return null;const bpm=v=>int(v,25,250);
       return {id,...(f.man?{man:1}:{}),name:FILE_NAMES[sp],sport_type:sp,start_local:t,summary:{distance:km,moving_time:mv,avg_pace_display:sp==='Run'&&km>0?mmss(mv/km)+'/km':'',relative_effort:null},
