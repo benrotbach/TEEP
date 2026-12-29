@@ -1827,13 +1827,13 @@ function baseLifts(k,p){
   if(order.length<=have.length)return R[0];
   for(const [,A] of R.slice(1))for(const n of nm(A))if(have.length<order.length&&!have.includes(n)){have.push(n);L=L.concat(A.filter(e=>e.n===n).map(e=>e.tp?e:{...e,miss:1}))}
   const at=e=>{const i=order.indexOf(e.n);return i<0?99:i};return [R[0][0],L.map((e,i)=>[e,i]).sort((a,b)=>at(a[0])-at(b[0])||a[1]-b[1]).map(x=>x[0])]}
-/* sets that were left out last time: the usual number is the middle one of the last three times. Half weeks do not count, and a set the app itself took off is added back, up to the most ever done */
+/* sets that were left out last time: the usual number is the middle one of the last three times. Half weeks do not count, and a set the app itself took off is added back, up to the most ever done. Never far over the usual number: sets that were once logged twice do not come back */
 function setsBack(n,k,L){
   const T=[],all=S.lifts||{},sum=A=>A.reduce((t,e)=>t+(+e.s||1),0),most=Math.max(0,...Object.keys(all).filter(d=>d<k).map(d=>sum(all[d].filter(e=>e.n===n))));
   for(const d of Object.keys(all).filter(d=>d<k).sort().reverse()){if(T.length>=3)break;const A=all[d].filter(e=>e.n===n);if(!A.length)continue;
     const x=mk(d),p=planOf(x),lc=p?lightCtx(d,p):null,mc=p&&!lc&&isLeg(n)?mixCtx(d,p):null;if(lc&&lc.half)continue;
     T.push(Math.min(most,sum(A)+((lc&&!lc.keep)||(mc&&mc.cut)?1:0)))}
-  T.sort((a,b)=>a-b);const t=T.length===3?T[1]:T[T.length-1]||0;
+  T.sort((a,b)=>a-b);let t=T.length===3?T[1]:T[T.length-1]||0;const u=usualSets(n,k);if(u&&t>=u*1.5&&t>=u+2)t=u;
   return Math.max(0,Math.min(t,20)-sum(L))}
 /* sets in a row at the same weight are one entry, also when the reps dropped from set to set (11, 11, 10, 8). Another weight stays its own entry: a drop set */
 function joinSets(L){const out=[];for(const e of L){const l=out.filter(x=>x.n===e.n).pop();if(l&&l.w!=null&&e.w!=null&&+l.w===+e.w)l.s=(+l.s||1)+(+e.s||1);else out.push({...e,s:+e.s||1})}return out}
@@ -3327,12 +3327,17 @@ function watchMore(k,p){if(p.stop)return [];const st=C.strength||{},out=[],wait=
   if(E.runOn!==false&&!(wait&&p.c==='run')&&!E.blocked('E5',today)){let q=null;for(let i=1;i<15&&!q;i++){const x=planOf(add(today,i));if(x&&x.c==='run'&&/^E/.test(x.id))q=x}
     const R=watchRun(q||E.workout('E'+(+C.easyStart||5),today)||{});if(R)out.push({id:'E',title:'ריצה קלה',ex:[],run:R})}
   return out}
+/* the next six days, so that the watch knows its workout also on a day when the iPhone was not opened */
+function watchNext(){const out=[];for(let i=1;i<7;i++){const d=add(today,i),k=key(d),p=planOf(d);if(!p)continue;
+  const gym=!p.stop&&(p.c==='a'||p.c==='b'),L=gym&&gymPlan(k,p)||[],R=p.stop?null:watchRun(p);
+  out.push({day:k,title:nameOf(p),kind:L.length?'strength':R?'run':p.c==='rest'?'rest':'other',ex:watchEx(L,k),...(R?{run:R}:{}),...(gym?{own:kindOf(p)}:R&&/^E/.test(p.id)?{own:'E'}:{})})}
+  return out}
 function watchOut(){
   if(!wPort||!C||!E||G)return;
   const k=key(today),p=planOf(today);if(!p)return;
   const gym=!p.stop&&(p.c==='a'||p.c==='b'),L=gym&&gymPlan(k,p)||[],R=p.stop?null:watchRun(p);/* stop and check: no steps and no workouts to choose go to the watch */
   const m={v:1,day:k,title:p.stop?STOP_T:nameOf(p),kind:L.length?'strength':R?'run':p.c==='rest'?'rest':'other',done:isDone(today),rest:REST[(C.strength||{}).goal]||REST.size,
-    ex:watchEx(L,k),...(R?{run:R}:{}),...(gym?{own:kindOf(p)}:R&&/^E/.test(p.id)?{own:'E'}:{}),more:watchMore(k,p),...(p.stop?{}:{names:watchNames(k,p),cat:{r:sgOf(C).lo,s:lcS(sgOf(C).s,lightCtx(k,p)),l:EXC.map(([g,,l])=>({g,n:l}))}}),...(Array.isArray(E.Z)&&E.Z.length===4?{zones:E.Z}:{})};
+    ex:watchEx(L,k),...(R?{run:R}:{}),...(gym?{own:kindOf(p)}:R&&/^E/.test(p.id)?{own:'E'}:{}),more:watchMore(k,p),...(p.stop?{}:{names:watchNames(k,p),cat:{r:sgOf(C).lo,s:lcS(sgOf(C).s,lightCtx(k,p)),l:EXC.map(([g,,l])=>({g,n:l}))}}),...(Array.isArray(E.Z)&&E.Z.length===4?{zones:E.Z}:{}),...(p.stop?{}:{next:watchNext()})};
   const t=JSON.stringify(m);if(t===wLast)return;wLast=t;try{wPort.postMessage(t)}catch(e){wLast=''}}
 /* a run from the watch: {m,t,hr,top,laps:[{n,m,t}]}. Kept like the run of a watch file: it takes the place of a run typed by hand, and a file of the same run is not doubled */
 function watchRunIn(m){const r=m.run,num=(x,a,b)=>typeof x==='number'&&x>=a&&x<=b,km=r&&Math.round(r.m/10)/100;
