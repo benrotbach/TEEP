@@ -2753,10 +2753,17 @@ function swUndo(){const u=swLast;swLast=null;if(!u||swState(u.a,u.b)!==u.now){dr
 function swapHTML(d,p){return swUndoHTML(key(d))+swapBox(d,p)}
 /* a day before the plan started has no workout to give back, so a swap with it would double one */
 const offPlan=d=>E.planId(d)==null;
-function swapBox(d,p){const days=weekDays().filter(x=>!offPlan(x)),k=key(d),r=recOf(d);if(/^[VG]$/.test(p.id)||!days.some(x=>key(x)===k))return '';
+/* the two days on each side of a day may sit in the week before or after: Saturday's run can move to Sunday */
+const sideDays=d=>{const W=weekDays(),on=W.some(x=>key(x)===key(d));return on?[-2,-1,1,2].map(i=>add(d,i)).filter(x=>!W.some(y=>key(y)===key(x))):[]};
+/* the moved days of a week, with the days next to it that hold the other half of a swap. Without them, going back to the original plan would lose a workout or double it */
+function movedIn(days){const mv=d=>!!S.swaps[key(d)],M=days.filter(mv),near=[-2,-1,7,8].map(i=>add(days[0],i)).filter(d=>mv(d)&&!offPlan(d));if(!M.length||!near.length)return M;
+  const gap=L=>{const n={};for(const d of L){const a=E.planId(d),b=S.swaps[key(d)];n[a]=(n[a]||0)+1;n[b]=(n[b]||0)-1}return Object.values(n).reduce((t,x)=>t+Math.abs(x),0)};
+  let best=M,g=gap(M);for(let m=1;m<1<<near.length;m++){const L=M.concat(near.filter((_,i)=>m>>i&1)),x=gap(L);if(x<g||(x===g&&L.length<best.length)){best=L;g=x}}
+  return best.sort((a,b)=>a-b)}
+function swapBox(d,p){const W=weekDays(),days=W.concat(sideDays(d)).filter(x=>!offPlan(x)).sort((a,b)=>a-b),k=key(d),r=recOf(d);if(/^[VG]$/.test(p.id)||!days.some(x=>key(x)===k))return '';
   if(r)return '<p class="swap-no">'+fmt(RECTXT[r])+'</p>';
   const to=days.filter(x=>key(x)!==k&&!/^[VG]$/.test(idOf(x))&&!recOf(x));if(!to.length)return '';
-  return '<div class="swap"><label for="mv">'+(p.also?'החלף את שני האימונים עם יום אחר':'החלף עם יום אחר')+'</label><select id="mv"><option value="">בחר יום…</option>'+to.map(x=>{const q=planOf(x);return '<option value="'+key(x)+'">'+esc(DAYS[x.getDay()]+' '+short(x)+' · '+(q?nameOf(q)+(q.also?' + '+q.also.t:''):'—'))+'</option>'}).join('')+'</select></div>'}
+  return '<div class="swap"><label for="mv">'+(p.also?'החלף את שני האימונים עם יום אחר':'החלף עם יום אחר')+'</label><select id="mv"><option value="">בחר יום…</option>'+to.map(x=>{const q=planOf(x);return '<option value="'+key(x)+'">'+esc(DAYS[x.getDay()]+' '+short(x)+(x<W[0]?' (שבוע קודם)':x>W[6]?' (שבוע הבא)':'')+' · '+(q?nameOf(q)+(q.also?' + '+q.also.t:''):'—'))+'</option>'}).join('')+'</select></div>'}
 function wireSwap(k){const un=$('swUn');if(un)un.addEventListener('click',swUndo);const mv=$('mv');if(mv)mv.addEventListener('change',()=>{if(mv.value)swap(k,mv.value)})}
 /* moved days that cannot go back: the recorded ones, and the days they were swapped with, so that no workout is doubled or lost */
 function resetKeep(days){const M=days.filter(d=>S.swaps[key(d)]),now=d=>S.swaps[key(d)],was=d=>E.planId(d),K=M.filter(recOf);
@@ -3029,7 +3036,7 @@ function drawWarns(){
   else if(tm&&tp&&tp.q&&!tp.race&&days.some(d=>key(d)===tk)){const b=rhrBase(tk),up=b&&tm.rhr?tm.rhr-b:0;
     if(up>=7)Wn.push('הדופק במנוחה הבוקר גבוה ב־'+up+' מהממוצע שלך ('+b+'). שקול להחליף את אימון האיכות לריצה קלה.');
     else if(tm.sleep==='bad')Wn.push('ישנת גרוע הלילה ויש היום אימון איכות. אם אתה מרגיש כבד, עדיף להחליף לריצה קלה.')}
-  const moved=days.filter(d=>S.swaps[key(d)]).length,kept=moved?resetKeep(days).length:0;
+  const mvD=movedIn(days),moved=mvD.length,kept=moved?resetKeep(mvD).length:0;
   let h=Wn.map(w=>'<div class="warn"><span>'+fmt(w)+'</span></div>').join('');
   if(newGoalFor)h='<form class="warn" id="ngf"><span>עברת את היעד! מה היעד הבא?</span><span><label for="ngIn" class="sr">יעד חדש</label><input id="ngIn" inputmode="numeric" placeholder="23:10"> <button type="submit">קבע יעד</button> <button type="button" id="ngNo">לא עכשיו</button></span></form>'+h;
   if(moved)h+='<div class="warn"><span>השבוע שונה מהתוכנית המקורית.'+(kept<moved?(kept?' ימים שכבר רשום בהם אימון, והימים שהוחלפו איתם, יישארו כמו שהם.':''):' כבר רשום אימון בימים שהוחלפו, ולכן הם נשארים כמו שהם.')+'</span>'+(kept<moved?'<button type="button" id="reset">החזר לתוכנית המקורית</button>':'')+'</div>';
@@ -3039,7 +3046,7 @@ function drawWarns(){
   $('warns').querySelectorAll('[data-bk]').forEach(b=>b.addEventListener('click',()=>endBreak(b.dataset.f,b.dataset.bk==='1')));
   const io=$('ijOpen');if(io)io.addEventListener('click',()=>brkOpen('inj'));
   const us=$('unskip');if(us)us.addEventListener('click',()=>{for(const d of days)if(d>=today)delete (S.skip||{})[key(d)];save();drawAll()});
-  const r=$('reset');if(r)r.addEventListener('click',()=>{const K=resetKeep(days).map(key);for(const d of days)if(!K.includes(key(d)))delete S.swaps[key(d)];save();drawAll()});
+  const r=$('reset');if(r)r.addEventListener('click',()=>{const L=movedIn(days),K=resetKeep(L).map(key);for(const d of L)if(!K.includes(key(d)))delete S.swaps[key(d)];save();drawAll()});
   const f=$('ngf');if(f){f.addEventListener('submit',e=>{e.preventDefault();const s=parseD($('ngIn').value,E.D);if(!s)return;C.goals=C.goals.filter(x=>x.from!==newGoalFor).concat({from:newGoalFor,sec:s}).sort((a,b)=>a.from<b.from?-1:1);newGoalFor=null;saveSettings();E=makeEngine(C);drawStatic();drawAll()});$('ngNo').addEventListener('click',()=>{newGoalFor=null;drawWarns()})}
 }
 function drawRuns(){
